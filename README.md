@@ -16,8 +16,8 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 | Mérföldkő | Tartalom | Állapot |
 |---|---|---|
 | 1 | A kérdésbank adatfájllá alakítása, szövegellenőrzéssel | kész |
-| 2 | Adatmodell és tárolás (mentés minden válasz után, lezáratlan munkamenet) | következik |
-| 3 | Modell nélküli változat (a „B” változat vezérlése) | – |
+| 2 | Adatmodell és tárolás (mentés minden válasz után, lezáratlan munkamenet, munkanaptár) | kész |
+| 3 | Modell nélküli változat (a „B” változat vezérlése) | következik |
 | 4 | A modell bekötése („B”, majd „A” változat) | – |
 | 5 | Kimenetek: tennivalólista, munkaanyag, jelzéskatalógus | – |
 | 6 | Ügyvédi felület | – |
@@ -31,6 +31,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 | `forras/` | a jóváhagyott tervezési dokumentumok másolata (kérdésbank, adatszerkezet); ezek az irányadók |
 | `kerdesbank/` | a kérdésbank gépileg olvasható formában (generált) |
 | `asszisztens/` | az asszisztens kódja |
+| `konfiguracio/` | évente frissítendő beállítások (munkanaptár: áthelyezett pihenőnapok és munkanapok) |
 | `eszkozok/` | segédprogramok (a kérdésbank átalakítása, áttekintő táblázat) |
 | `tesztek/` | automatikus ellenőrzések |
 | `dokumentacio/` | generált áttekintések |
