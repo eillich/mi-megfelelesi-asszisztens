@@ -1,0 +1,634 @@
+# Az asszisztens kérdései (v7, 2026. október 31.) – 0–5. modul
+
+A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
+
+**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul).
+
+## Alapszabályok (Éva döntései, 2026-10-31)
+
+- **Megszólítás: magázás („Ön”, „Önök”).** Rövid, egyszerű mondatok, jogi szakszavak nélkül.
+- **Rögzített alapszöveg.** A kérdés szövegét a modell nem írja át. Visszakérdezhet, pontosíthat és magyarázhat, ha az ügyfél nem érti a kérdést, vagy a válasz hiányos, ellentmondásos. A magyarázathoz az itt megadott példát használja. Mindkét összehasonlított felépítés (egy nagy prompt, modulonkénti lépések) ugyanezt a kérdésbankot kapja.
+- **A tippek rögzített szövegek**, a modell nem generálja őket; csak „nem tudom” válasz esetén kerülnek a tennivalólistára.
+- **Minden válasz után mentés** (a modulokra érvényes szabály); a „nem tudom” válasz állapota `nem_tudja`, az asszisztens továbblép.
+- **Csak az MI-megfeleléshez szükséges kérdés (Éva döntése, 2026-10-31).** Éva szavaival: „Csak olyat kérdezzünk, aminek van jelentősége és szükséges az MI megfelelőség biztosításához.” Minden kérdésnek egy MI-rendeleti ponthoz kell kapcsolódnia. Ide tartoznak azok a pontok is, ahol a rendelet más jogterületre utal (a referencia-besorolás (a) döntése). Ami csak jó gyakorlat, vagy csak más jogterület miatt érdekes, azt az asszisztens nem kérdezi.
+
+## A kérdések leírásának mezői
+
+| Mező | Tartalom |
+|---|---|
+| Mezőkulcs | az adatszerkezet mezője |
+| Kérdés | a rögzített alapszöveg |
+| Válaszlehetőségek | ha a mező értékkészlete zárt; az ügyfél szabad szöveggel is válaszolhat, az asszisztens rendeli az értékhez |
+| Ha nem érti | hétköznapi magyarázat, példával |
+| Pontosítás | mikor és mit kérdezhet vissza az asszisztens |
+| Feltétel | mikor teszi fel a kérdést |
+| Tipp („nem tudom” esetén) | ki tudja jellemzően a választ |
+
+---
+
+## 0. modul – Nyitás (jóváhagyva)
+
+Nem tölt ki mezőt. Rögzített szöveg, amelyet az asszisztens az első belépéskor mond el.
+
+> Üdvözlöm! Én az iroda asszisztense vagyok, egy mesterséges intelligencián alapuló program. Azért beszélgetünk, hogy az ügyvéd pontos képet kapjon arról, hol és hogyan használ a vállalkozásuk mesterséges intelligenciát, vagy olyan programot, amelyben ilyen működik.
+>
+> Néhány tudnivaló:
+> - A beszélgetés általában 20–40 percig tart, attól függően, hány programot használnak.
+> - Bármikor abbahagyhatja. Minden válaszát azonnal mentem, és legközelebb onnan folytatjuk, ahol abbahagyta.
+> - Ha valamit nem tud, nyugodtan válaszolja, hogy „nem tudom”. A végén összeírom, mire kell még utánanéznie, és kitől tudhatja meg.
+> - Jogi tanácsot nem adok. Ha jogi kérdése van, bármikor felteheti: szó szerint feljegyzem, és az ügyvéd a tanácsadáson válaszol rá.
+> - Dokumentumot itt nem kell feltöltenie. Ha valamire szükség lesz, a végén jelzem, és e-mailben küldheti el az ügyvédnek.
+> - A válaszait az iroda kezeli, és csak az ügyvédi munkához használja.
+>
+> Kezdhetjük?
+
+**Folytatáskor** (ha az ügyfél visszatér):
+
+> Üdvözlöm újra! A legutóbb [modul / téma] résznél hagytuk abba, az eddigi válaszai megvannak. Onnan folytatjuk, ahol abbahagyta.
+
+---
+
+## 1. modul – A vállalkozás (jóváhagyva)
+
+A megkeresés okával kezd, mert ez keretezi a beszélgetést. Utána a cégadatok. Átvezetés az 1. modul elejére:
+
+> Először néhány általános kérdés a vállalkozásukról.
+
+### 1.1 A megkeresés oka
+
+- **Mezőkulcs:** `megkereses_oka`
+- **Kérdés:** „Mi indította el, hogy most foglalkozzanak a mesterséges intelligencia használatának jogi kérdéseivel?”
+- **Ha nem érti:** „Például egy ügyfelük vagy partnerük kérdezte, egy pályázat vagy ellenőrzés miatt kell, vagy olvastak róla, és szeretnének tisztán látni.”
+- **Pontosítás:** ha partneri kérés, pályázat, ellenőrzés vagy szerződés szerepel a válaszban: „Van-e ehhez határidő? Ha igen, mikor?” Ha az ügyfél egy dokumentumot említ (kérdőív, szerződés, kódex), a 4. modulban erre visszatér.
+- **Feltétel:** mindig.
+- **Tipp:** nincs (ha az ügyfél nem tudja, a mező üresen marad, a tennivalólistára nem kerül).
+
+### 1.2 A vállalkozás formája
+
+- **Mezőkulcs:** `vallalkozas_formaja`
+- **Kérdés:** „Milyen formában működik a vállalkozás?”
+- **Válaszlehetőségek:** egyéni vállalkozó → `egyeni_vallalkozo`; kft., bt., kkt., zrt., nyrt. → `gazdasagi_tarsasag`; egyéb (pl. szövetkezet, egyesület, alapítvány) → `egyeb`.
+- **Ha nem érti:** „Például egyéni vállalkozó, vagy cég: kft., bt., zrt.”
+- **Pontosítás:** –
+- **Feltétel:** mindig.
+- **Tipp:** „A cégkivonatból, illetve a könyvelőtől tudhatja meg.”
+
+### 1.3 Létszám
+
+- **Mezőkulcs:** `letszam_sav`
+- **Kérdés:** „Hányan dolgoznak a vállalkozásban, Önt is beleértve?”
+- **Válaszlehetőségek:** 1 / 2–9 / 10–49 / 50–249 / 250 vagy több.
+- **Ha nem érti:** „Az alkalmazottak, a dolgozó tulajdonosok és a vezetők együtt. Elég egy hozzávetőleges szám, a részmunkaidősöket is beleszámítva.”
+- **Pontosítás:** ha a válasz egy sáv határán van (pl. „kb. 50”, „48–52”): „Inkább 50 alatt vagy 50 felett?” (ugyanígy 10-nél és 250-nél).
+- **Feltétel:** mindig, cégformától függetlenül.
+- **Tipp:** „A bérszámfejtőtől, a könyvelőtől vagy a HR-es kollégától tudhatja meg.”
+
+### 1.4 Árbevétel
+
+- **Mezőkulcs:** `arbevetel_sav`
+- **Kérdés:** „Körülbelül mekkora volt a vállalkozás éves árbevétele az utolsó lezárt évben?”
+- **Válaszlehetőségek:** kb. 800 millió Ft alatt / kb. 800 millió – 4 milliárd Ft / kb. 4–20 milliárd Ft / kb. 20 milliárd Ft felett. (Az eurós kkv-határok – 2, 10, 50 millió euró – 400 Ft/euró árfolyammal számolva; határeset esetén az ügyvéd ellenőrzi. Éva döntése, 2026-10-31: az árfolyam-feltevés marad.)
+- **Ha nem érti:** „A vállalkozás egy év alatti teljes bevétele, az utolsó beszámoló szerint. Elég a nagyságrend.”
+- **Pontosítás:** ha a válasz egy sáv határán van: „Inkább [határ] alatt vagy felett?”
+- **Feltétel:** mindig.
+- **Tipp:** „A könyvelőtől vagy az utolsó éves beszámolóból tudhatja meg.”
+
+### 1.5 Kapcsolt vállalkozás
+
+- **Mezőkulcs:** `kapcsolt_vallalkozas`
+- **Kérdés:** „Van-e olyan cég, amelyben az Önök vállalkozásának részesedése van, vagy amely részesedéssel bír az Önök vállalkozásában?”
+- **Válaszlehetőségek:** igen / nem / nem tudom.
+- **Ha nem érti:** „Például egy anyacég, amely tulajdonos az Önök cégében, vagy egy másik cég, amelyben az Önök cége tulajdonrészt szerzett.”
+- **Pontosítás:** ha igen: „Melyik cégről van szó, és körülbelül mekkora a részesedés?” (a válasz szó szerint rögzül; a 25%-os és 50%-os határok szerinti minősítés az ügyvédé).
+- **Feltétel:** elmarad, ha a forma `egyeni_vallalkozo`.
+- **Tipp:** „A cégkivonatból, az ügyvezetőtől vagy a könyvelőtől tudhatja meg.”
+
+### 1.6 Fő tevékenység
+
+- **Mezőkulcs:** `fo_tevekenyseg`
+- **Kérdés:** „Mivel foglalkozik a vállalkozás? Egy-két mondatban, a saját szavaival.”
+- **Ha nem érti:** „Például: »webshopban árulunk kozmetikumokat«, »könyvelést végzünk kisvállalkozásoknak«, »fémalkatrészeket gyártunk exportra«.”
+- **Pontosítás:** ha nem derül ki, hogy gyártanak, forgalmaznak, szállítanak vagy raktároznak-e termékeket: „Gyártanak, forgalmaznak, szállítanak vagy raktároznak termékeket, vagy más szolgáltatást nyújtanak?” (ettől függ, hogy a 2. modulban elhangzik-e a termelésre és logisztikára vonatkozó kérdés; a szállítás és a raktározás Éva 2026-10-31-i döntésével került be).
+- **Feltétel:** mindig.
+- **Tipp:** nincs.
+
+### 1.7 Ügyfélkör
+
+- **Mezőkulcs:** `ugyfelkor`
+- **Kérdés:** „Kik az ügyfeleik: vállalkozások, magánszemélyek vagy állami, önkormányzati szervek? Több is lehet.”
+- **Válaszlehetőségek:** vállalkozások → `vallalkozasok`; magánszemélyek → `maganszemelyek`; állami, önkormányzati szervek → `kozszfera` (több is választható).
+- **Ha nem érti:** „Kiknek adják el a termékeiket vagy szolgáltatásaikat?”
+- **Pontosítás:** –
+- **Feltétel:** mindig.
+- **Tipp:** nincs.
+
+**Átvezetés a 2. modulhoz:**
+
+> Köszönöm. Most arról beszélgetünk, milyen programokat használnak a munkájuk során. Nem kell tudnia, melyikben van mesterséges intelligencia: én kérdezem végig a tevékenységeket, Ön csak elmondja, mit hogyan csinálnak.
+
+---
+
+## 2. modul – Feltérképezés (jóváhagyva)
+
+Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), mélyítés nélkül. Két irányból: először a programok, amelyekről az ügyfél tudja, hogy MI-vel működnek (2.1), utána a tevékenységek területenként (2.2–2.9), végül a tervezett bevezetések (2.10) és az esetlista megerősítése (2.11).
+
+### Közös szabályok a 2. modulban
+
+- **Eset rögzítése.** Ha az ügyfél egy programot és egy célt említ, az asszisztens új esetet rögzít: `eszkoz_neve`, a cél rövid megnevezése a `felhasznalasi_cel` mezőben (előzetesen; a 3. modul 1. lépése pontosítja), `hasznalat_allapota: jelenlegi`.
+- **Ugyanaz a program, több cél.** Ha egy program már szerepel a listán, nem kérdez rá újra, csak arra, hogy ugyanarra vagy másra használják-e; más cél új eset.
+- **Ismétlés kerülése.** Ha egy terület kérdésére adott válasz már rögzített esetre vonatkozik, az asszisztens ezt jelzi („ezt már felírtam”), és továbblép.
+- **Rövid esetfelvétel (2.E).** Minden új programnál, egyszer: a pontos program és előfizetési csomag; saját vagy megbízott fejlesztésnél a fejlesztő és az alapmodell; a szállító, ha a névből nem derül ki (lásd alább). A részletek a 3. modulban jönnek.
+- **„Nem tudom”** egy területi kérdésre (nem tudja, van-e ilyen program): `nem_tudja`, a tennivalólistára kerül a terület tippjével.
+
+### 2.1 Nyitó kérdés: ismert MI-programok
+
+- **Mezőkulcs:** esetek A csoport (`eszkoz_neve`), `felhasznalasi_cel` (előzetes)
+- **Kérdés:** „Használnak-e a munkájuk során olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?”
+- **Ha nem érti:** „Például csevegőprogramot (ChatGPT, Copilot, Gemini), fordítóprogramot, képkészítő programot, vagy egy programot, amely szöveget ír, összefoglal, ajánlást tesz.”
+- **Pontosítás:** minden említett programnál: „Mire használják még ezt a programot?” (más cél külön eset); utána a 2.E kérdései.
+- **Feltétel:** mindig.
+- **Tipp:** nincs (a nemleges vagy bizonytalan válasz után a területi kérdések következnek, ezek pótolják).
+
+### 2.E Rövid esetfelvétel (minden új programnál)
+
+Éva döntése (2026-10-31, a 4. modul tárgyalásakor; a jóváhagyott 2. modul módosítása): „A használt szolgáltatást és az előfizetési konstrukciót, pl. claude team, chatgpt business, enterprise modellek, api, ezeket minden esetben kérjük. A megfelelőséghez pontosan tudnunk kell, hogy mit használnak, azt is ha saját fejlesztés vagy külső szereplő van.”
+
+**Program és előfizetés**
+- **Mezőkulcs:** `eszkoz_neve`, `elofizetesi_konstrukcio` (szó szerint); ebből az asszisztens tölti ki a `hozzaferes_modja` mezőt
+- **Kérdés:** „Pontosan melyik programot és milyen előfizetéssel használják? Ha tudja, a csomag nevét is mondja meg, például ingyenes fiók, egyéni előfizetés, ChatGPT Business vagy Enterprise, Claude Team, Copilot for Microsoft 365.”
+- **Válaszlehetőségek (`hozzaferes_modja`):**
+  - ingyenes fiók → `ingyenes_fiok`
+  - a munkatárs saját fizetős előfizetése → `egyeni_elofizetes`
+  - a cég által fizetett üzleti előfizetés → `ceges_elofizetes`
+  - egyedi vállalati szerződés → `vallalati_szerzodes`
+  - egy másik program része → `mas_szoftverbe_epitett`
+  - saját vagy megbízott fejlesztés → `sajat_fejlesztes_api`
+- **Ha nem érti:** „Például mindenki a saját ingyenes fiókjával lép be; a cég fizet érte havonta egy üzleti csomagot; a könyvelőprogramban van egy ilyen funkció; vagy a fejlesztőjük építette a honlapjukra.”
+- **Pontosítás:**
+  - ha a csomag neve nem hangzik el: „Tudja, hogyan hívják a csomagot vagy az előfizetést?”
+  - ha saját fejlesztés: „Kinek a nevén érik el a program kimenetét az ügyfelek: az Önökén vagy másén?”, csak akkor, ha a válaszból nem derül ki (a részletek a 3. modul 8. lépésében).
+- **Tipp:** „A számlából, az előfizetést intéző kollégától, vagy a program fiókbeállításainál, a csomag adatainál láthatja.” A „nem tudom” válasz a tennivalólistára kerül (Éva döntése, 2026-10-31).
+
+**Fejlesztő és alapmodell**
+- **Mezőkulcs:** `fejleszto`, `alapmodell_szolgaltato`
+- **Kérdés:** „Ki fejlesztette a programot: saját munkatárs vagy külső cég? Melyik szolgáltató mesterséges intelligenciájára épül (például OpenAI, Anthropic, Google, Microsoft), és milyen hozzáféréssel: API-n keresztül vagy vállalati szerződéssel?”
+- **Feltétel:** csak saját vagy megbízott fejlesztésnél (`sajat_fejlesztes_api`).
+- **Ha nem érti:** „Például a honlapjukon működő csevegőt egy külső webfejlesztő építette, és egy nagy szolgáltató nyelvi modelljét használja a háttérben.”
+- **Tipp:** „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”
+
+**Szállító**
+- **Mezőkulcs:** `eszkoz_szallitoja`
+- **Kérdés:** „Melyik cég programja ez?”
+- **Feltétel:** csak ha a program vagy a csomag nevéből nem derül ki (a „ChatGPT Business” például magában hordozza a szállítót).
+- **Ha nem érti:** „Ki árulja vagy ki készítette a programot? Elég a cég neve.”
+- **Tipp:** „A szerződésből, a számlából vagy a rendszergazdától tudhatja meg.”
+
+### 2.2–2.9 Területenkénti kérdések
+
+Elv: tevékenységről kérdez, nem „MI-ről”. Minden terület egy kérdés; igen válasz esetén: „Melyik program ez, és pontosan mire használják?”, majd új programnál a 2.E. A sorrend a modulterv szerinti.
+
+| # | Terület | Kérdés (rögzített alapszöveg) | Ha nem érti (példa) | Feltétel | Tipp („nem tudom” esetén) |
+|---|---|---|---|---|---|
+| 2.2 | Irodai munka | „Használnak-e programot levélíráshoz, fordításhoz, szövegek összefoglalásához, vagy értekezletek rögzítéséhez és leírásához?” | „Például egy program, amely megírja vagy kijavítja a leveleket, lefordít egy szerződést, vagy az online megbeszélésről jegyzetet készít.” | mindig | „A kollégáktól vagy a rendszergazdától tudhatja meg.” |
+| 2.3 | Marketing és értékesítés | „Készítenek-e szöveget, képet vagy videót, amely a cég nevében jelenik meg? Segít-e ebben, vagy az ügyfelek kiválasztásában, megszólításában valamilyen program?” | „Például hirdetésszöveg, termékleírás, közösségimédia-bejegyzés, reklámvideó, vagy egy hírlevélprogram, amely eldönti, ki milyen ajánlatot kap.” | mindig | „A marketinges kollégától vagy a megbízott ügynökségtől tudhatja meg.” |
+| 2.4 | Ügyfélszolgálat és honlap | „Ha egy ügyfél kérdez a honlapon, e-mailben vagy telefonon, ki vagy mi válaszol neki?” | „Például egy munkatárs, egy csevegőablak a honlapon, egy automatikus e-mail-válasz, vagy egy gépi hang a telefonban.” | mindig | „Az ügyfélszolgálat vezetőjétől vagy a honlapot üzemeltető cégtől tudhatja meg.” |
+| 2.5 | Saját termék vagy szolgáltatás | „Van-e a termékükben vagy szolgáltatásukban olyan funkció, amely szöveget ír, ajánlást ad vagy magától dönt valamiről?” | „Például egy szoftver, amelyet az ügyfeleiknek árulnak, és javaslatot tesz; vagy egy chatbot, amelyet az ügyfeleiknek készítenek.” | mindig | „A termékért felelős vagy a fejlesztő kollégától tudhatja meg.” |
+| 2.6 | Munkaerő-felvétel és HR | „Hogyan választják ki a jelentkezőket? Segít-e ebben valamilyen program, például rangsorol vagy szűr?” | „Például egy toborzóprogram, amely sorba rakja az önéletrajzokat, vagy egy program, amely a munkatársak teljesítményét értékeli, beosztást készít.” | elmarad, ha a létszám 1 (nincs alkalmazott), cégformától függetlenül | „A HR-es kollégától vagy a toborzást végző cégtől tudhatja meg.” |
+| 2.7 | Megfigyelés, beléptetés, biztonság | „Használnak-e kamerát, beléptetőrendszert vagy más eszközt, amely felismeri vagy figyeli az embereket?” | „Például arcfelismerős beléptető, a munkaidőt rögzítő kamera, vagy egy kamera, amely a vezetőt vagy a munkavégzést figyeli.” | mindig | „Az üzemeltetésért felelős kollégától, a biztonsági szolgálattól vagy a rendszer szállítójától tudhatja meg.” |
+| 2.8 | Pénzügy és árazás | „Használnak-e olyan programot, amely magától dolgoz fel számlákat, javaslatot tesz árra, kedvezményre vagy fizetési feltételre, vagy megítéli valakinek a fizetőképességét?” | „Például a könyvelőprogram, amely beolvassa a számlákat, egy program, amely a lejárati idő szerint árat csökkent, vagy egy szolgáltatás, amely pontozza az ügyfelek vagy bérlők fizetőképességét.” | mindig | „A könyvelőtől vagy a pénzügyi kollégától tudhatja meg.” |
+| 2.9 | Termelés és logisztika | „Használnak-e a gyártásban, raktározásban vagy szállításban olyan rendszert, amely magától ellenőriz, tervez vagy előre jelez?” | „Például kamera a gépen, amely kiszűri a hibás darabot, egy program, amely megtervezi az útvonalat vagy a rendelést, vagy előre jelzi a gép karbantartását.” | ha a `fo_tevekenyseg` gyártás, kereskedelem, szállítás vagy raktározás | „A gyártás- vagy a logisztikai vezetőtől tudhatja meg.” |
+
+A 2.8 kiegészült a fizetőképesség megítélésével (a modulterv korábbi mintakérdéséhez képest): a bérlő- és hitel-előszűrés (III. melléklet 5. b) határa) ügyfele ezt jellemzően nem pénzügyi programként, hanem „ügyfélpontozásként” ismeri. A modulterv (v9) ennek megfelelően frissült.
+
+### 2.10 Tervezett bevezetések
+
+- **Mezőkulcs:** új eset `hasznalat_allapota: tervezett`; `bevezetes_allapota`, `tervezett_idopont`; `eszkoz_neve` (lehet „még nincs kiválasztva”)
+- **Kérdés:** „Terveznek-e a közeljövőben új programot vagy eszközt bevezetni, amely az eddig említett vagy más feladatokat végezne?”
+- **Ha nem érti:** „Például most kérnek ajánlatot egy új rendszerre, vagy a vezetőség szeretne valamilyen MI-s megoldást a gyártásban vagy az irodában.”
+- **Pontosítás:** ha igen: „Mire használnák, és hol tart a döntés: még csak ötlet, mérlegelik, ajánlatot kértek, vagy már eldöntötték?” (`bevezetes_allapota`: otlet / merlegeles / ajanlatkeres / eldontve); „Mikorra tervezik?” (`tervezett_idopont`). A részletek a 3. modul rövidített mélyítésében.
+- **Feltétel:** mindig.
+- **Tipp:** „Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg.”
+
+### 2.11 Az esetlista megerősítése
+
+Rögzített szöveg, a lista kitöltésével:
+
+> Eddig ezeket írtam fel:
+> **Jelenleg használt programok:** [program – mire, soronként]
+> **Tervezett bevezetések:** [mit – hol tart a döntés]
+>
+> Jól látom, és teljes a lista? Ha eszébe jut még valami, most hozzáteheti.
+
+- **Pontosítás:** ha az ügyfél javít vagy kiegészít, az asszisztens frissíti a listát (új programnál 2.E), és újra felolvassa a változást.
+- **Feltétel:** mindig. Ha a lista üres: „Úgy látom, jelenleg nem használnak ilyen programot. Jól értem?” – megerősítés esetén a 3. modul elmarad, a 4. modul következik.
+
+**Átvezetés a 3. modulhoz:**
+
+> Köszönöm. Most a felsorolt programokat egyenként nézzük meg kicsit részletesebben.
+
+---
+
+## 3. modul – Esetmélyítés
+
+### A rész: közös szabályok és az 1–5. lépés (jóváhagyva, 2026-10-31)
+
+Cél: minden jelenlegi esetnél a felhasználás, az érintettek és a szerepjelek tényei (esetek B–D csoport), a modulterv (v9) rögzített sorrendjében. A kérdések tényekre vonatkoznak; jogi értékelés, minősítés nem hangzik el.
+
+#### Közös szabályok a 3. modulban
+
+- **Az esetek sorrendje.** Rögzített csoportsorrend, csoporton belül a 2.11-es lista sorrendje. Mindkét összehasonlított felépítés ugyanezt kapja.
+  1. Emberekről szóló elemzés vagy döntés valószínű: az eset a 2.6, 2.7 vagy 2.8 területen került elő, vagy az ügyfél a 2. modulban azt mondta, hogy a program emberekről elemzést, pontszámot, rangsort vagy grafikont készít.
+  2. Kívülállóhoz jut el: az eset a 2.3, 2.4 vagy 2.5 területen került elő, vagy az ügyfél szerint a program ügyfelekkel, a nyilvánossággal kommunikál, illetve nekik készít tartalmat.
+  3. Minden más jelenlegi eset.
+  4. Tervezett esetek (rövidített mélyítés, B rész).
+- **Esetnyitó szöveg.** Az első esetnél:
+  > Kezdjük a(z) [program] programmal, amelyet [cél] használnak. ([n]. program a [összesen] közül.)
+
+  A további eseteknél:
+  > Most nézzük a(z) [program] programot ([cél]). ([n]. program a [összesen] közül.)
+
+  A sorszám azért kell, hogy az ügyfél lássa, mennyi van még hátra.
+- **Ami a 2. modulban már elhangzott, azt nem kérdezi újra.** Ha egy lépés válasza a 2. modulban már egyértelműen elhangzott, az asszisztens nem teszi fel a rögzített kérdést. Helyette egy mondatban megerősítteti: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?”
+- **Rövid út egyszerű eszköznél.** Ha egy lépés értéke a korábbi válaszokból egyértelműen következik, a lépés elmarad. A levezetési szabályokat a B rész adja meg. A levezetett értéket a zárás összefoglalója mutatja (5. modul), az ügyfél ott javíthatja.
+- **A rögzített sorrendtől nem tér el.** Ha az ügyfél előreszalad (pl. az 1. lépésnél elmondja, hogy ügyfelek is látják az eredményt), az asszisztens a választ a megfelelő mezőbe menti, és annál a lépésnél a megerősítő mondatot használja.
+- **Új cél menet közben.** Ha mélyítés közben kiderül, hogy a programot más célra is használják, az asszisztens új esetet rögzít, jelzi az ügyfélnek („Ezt külön is felírtam, később rátérünk.”), és az új esetet a csoportja végére sorolja.
+- **Esetzárás.** Egy eset utolsó kérdése után az asszisztens egy rövid mondattal jelzi, hogy ezzel az esettel végeztek. Összefoglalót ilyenkor nem olvas fel, mert az a zárásnál következik.
+
+#### 3.1 Felhasználási cél (1. lépés)
+
+- **Mezőkulcs:** `felhasznalasi_cel`
+- **Kérdés:** „Pontosan mire használják ezt a programot? Mit készítenek vele, vagy mit végez el Önök helyett?”
+- **Ha nem érti:** „Például: »megírja a válaszleveleket«, »összefoglalja az értekezletet«, »sorba rakja az önéletrajzokat«, »a honlapon válaszol a vásárlók kérdéseire«.”
+- **Pontosítás:** ha a válasz általános („mindenre”, „segít a munkában”): „Mondana egy-két jellemző feladatot?”
+- **Feltétel:** mindig. A 2. modulban rögzített előzetes célt az asszisztens a kérdés előtt megnevezi.
+- **Tipp:** „A programot használó kollégától tudhatja meg.”
+
+#### 3.2 Felhasználók (2. lépés)
+
+- **Mezőkulcs:** `felhasznalok`
+- **Kérdés:** „Kik használják a programot, és körülbelül hányan?”
+- **Ha nem érti:** „Elég a munkakör és egy hozzávetőleges szám, például »az ügyvezető és két asszisztens«, »az ügyfélszolgálat, kb. 15 fő«. Ha a programot az ügyfeleik vagy más kívülállók is használják, például a honlapon, azt is mondja el.”
+- **Pontosítás:** ha a válasz „mindenki” vagy „a kollégák”: „Körülbelül hány főről van szó?”
+- **Feltétel:** mindig.
+- **Tipp:** „Az előfizetéseket intéző kollégától vagy a rendszergazdától tudhatja meg.”
+
+#### 3.3 A kimenet felhasználása (3. lépés)
+
+- **Mezőkulcs:** `kimenet_felhasznalasa`
+- **Kérdés:** „Amit a program készít, az csak a cégen belül marad, vagy eljut ügyfélhez, partnerhez is, esetleg nyilvánosan megjelenik, például a honlapon vagy a közösségi médiában?”
+- **Válaszlehetőségek:** a cégen belül → `belso`; ügyfélhez, partnerhez → `ugyfelnek`; nyilvánosan → `nyilvanos` (több is választható).
+- **Ha nem érti:** „Például egy belső jegyzet Önöknél marad, egy ajánlat az ügyfélhez jut, egy hirdetés vagy honlapszöveg nyilvános.”
+- **Pontosítás:** –
+- **Feltétel:** mindig.
+- **Tipp:** „A programot használó kollégától tudhatja meg.”
+
+#### 3.4 Elemzés emberekről (4. lépés, feltételes)
+
+A modulterv (v9) három feltételes kérdése (4.1–4.3). Előttük egy nyitó kérdés (4.0) áll, hogy a feltétel tényként, ne az asszisztens következtetéseként teljesüljön.
+
+**4.0 Nyitó kérdés**
+- **Mezőkulcs:** – (igen válasz esetén a 4.1–4.3 következik; nem válasz esetén az 5. lépés)
+- **Kérdés:** „Készít-e a program emberekről valamilyen elemzést, pontszámot, rangsort vagy grafikont? Például arról, ki mennyit beszélt, milyen volt a hangulata, mennyire felel meg egy állásra, vagy mennyire fizetőképes.”
+- **Feltétel:**
+  - Csak akkor hangzik el, ha legalább egy teljesül:
+    - az eset a 2.6, 2.7 vagy 2.8 területen került elő;
+    - a program értekezletet, hívást vagy beszélgetést rögzít;
+    - az 1–3. lépés válaszából kiderül, hogy a program emberekről szóló adatokkal dolgozik (önéletrajz, értékelés, hívás, felvétel, ügyféladatok).
+  - Elmarad, és az asszisztens rögtön a 4.1-re tér, ha az ügyfél ezt már elmondta.
+  - Az értekezlet-rögzítőnél a modulterv 1. területe szerint kötelező.
+- **Tipp:** „A program beállításaiból vagy a programot kezelő kollégától tudhatja meg.”
+
+**4.1 Az elemzés alapja**
+- **Mezőkulcs:** `elemzes_alapja`
+- **Kérdés:** „Miből készül az elemzés: a hangból, az arcképből vagy videóból, a leírt szövegből vagy a megadott adatokból?”
+- **Válaszlehetőségek:** hang → `hang`; arckép, videó → `kep_video`; leírt szöveg → `szoveg`; megadott adatok → `megadott_adatok`; egyéb → `egyeb` (több is lehet; a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Például a program a beszélgetés hangfelvételéből dolgozik, a kamera képét figyeli, az önéletrajz szövegét olvassa, vagy a megadott adatokból (például jövedelem, fizetési előzmények) számol.”
+- **Pontosítás (felvetés, lásd lent):** ha a válasz hang vagy arckép, videó: „Mit állapít meg a program a hangból (az arcképből, a videóból): például azt, ki beszél és mit mond, vagy azt is, milyen a hangulata, érzelmi állapota, figyelme?”
+- **Tipp:** „A szállító termékleírásából vagy a programot kezelő kollégától tudhatja meg.”
+
+**4.2 Ki látja az eredményt, és mire használják**
+- **Mezőkulcs:** `szemelyekrol_szolo_dontes` (szó szerinti válasz)
+- **Kérdés:** „Ki látja az eredményt, és mire használják?”
+- **Ha nem érti:** „Például csak a vezető nézi meg tájékoztatásul, vagy a HR-es ez alapján választja ki, kit hív be interjúra.”
+- **Pontosítás:** ha a válaszból nem derül ki, befolyásol-e döntést emberekről, az 5. lépés kérdése rögtön következik.
+- **Tipp:** „Attól a kollégától tudhatja meg, aki az eredményt megkapja.”
+
+**4.3 A rangsorolás, pontozás szempontjai**
+- **Mezőkulcs:** `dontesi_szempontok`
+- **Kérdés:** „Milyen szempontok vagy adatok alapján rangsorol, illetve pontoz a program?”
+- **Ha nem érti:** „Például a szakmai tapasztalat, a végzettség és a kulcsszavak az önéletrajzban; vagy a jövedelem és a korábbi tartozások.”
+- **Pontosítás:** –
+- **Feltétel:** ha a 4.0 vagy a 4.2 válasza szerint a program rangsorol vagy pontoz.
+- **Tipp:** nincs. A „nem tudom” válasz csak a munkaanyagba kerül, a tennivalólistára nem (`claude/kimenetek.md`, v7).
+
+#### 3.5 Döntés emberekről (5. lépés)
+
+- **Mezőkulcs:** `szemelyekrol_szolo_dontes`
+- **Kérdés:** „Befolyásolja-e a program vagy amit készít, hogy valakiről milyen döntés születik? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap.”
+- **Válaszlehetőségek:** igen / részben, néha / nem / nem tudom (a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Arra gondolok, hogy amikor valakiről döntenek, például egy jelentkezőről, munkatársról vagy ügyfélről, szóba kerül-e, vagy számít-e, amit a program mutat.”
+- **Pontosítás:** ha igen vagy részben: „Miről szóló döntésről van szó?”
+- **Feltétel:** minden jelenlegi esetnél, ha a 4. lépés nem töltötte ki. Rövid út nincs: a mező jogilag döntő, és a programból vagy a célból nem következik megbízhatóan.
+- **Tipp:** „Attól a kollégától tudhatja meg, aki a program eredményét felhasználja.”
+
+### B rész: a 6–11. lépés, a rövid út, a tervezett esetek és az átvezetés (jóváhagyva, 2026-10-31)
+
+#### 3.6 Emberi ellenőrzés (6. lépés, feltételes)
+
+- **Mezőkulcs:** `emberi_ellenorzes`
+- **Kérdés:** „Ki dönt végül: a program eredménye magától érvényesül, vagy egy munkatárs átnézi, és ő dönt? Előfordul-e, hogy másként döntenek, mint amit a program mutat vagy javasol?”
+- **Válaszlehetőségek:** magától érvényesül / munkatárs dönt, a programtól el is tér / munkatárs dönt, de a programtól nem tér el / néha így, néha úgy / nem tudom (a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Például a program magától kiszűri a jelentkezőt, vagy csak sorba rakja őket, és a HR-es választja ki, kit hív be; a program magától átírja az árat, vagy csak javasolja, és a kolléga dönt.”
+- **Pontosítás:** ha néha: „Mikor érvényesül magától a program eredménye?”
+- **Feltétel (Éva döntése, 2026-10-31):** csak ha a 4. vagy az 5. lépés szerint a program emberekről szóló döntést befolyásol (igen, részben vagy nem tudom). Egyébként elmarad, és a mező `nem_kerdeztuk` marad; ez nem kerül a tennivalólistára. Indok: az MI-rendelet csak itt köt a tényhez következményt. Ilyen a 6. cikk (3) szerinti kivétel (a program csak előkészíti-e az emberi döntést) és a 26. cikk (2) szerinti emberi felügyelet. A levélíró, fordító vagy képkészítő eszköz kimenetének átnézése jó gyakorlat, de MI-rendeleti jelzés nem épül rá.
+- **Tipp:** „Attól a kollégától tudhatja meg, aki a program eredménye alapján dönt.”
+
+#### 3.7 Érintett személyek (7. lépés)
+
+- **Mezőkulcs:** `erintett_szemelyek`
+- **Kérdés:** „Kiket érint, amit a program csinál? Munkatársakat, állásra jelentkezőket, ügyfeleket, vagy bárkit, aki például a honlapot vagy egy hirdetést látja?”
+- **Válaszlehetőségek:** munkatársak → `munkavallalok`; állásra jelentkezők → `allaspalyazok`; ügyfelek → `ugyfelek`; bárki, a nyilvánosság → `nyilvanossag` (több is választható; ha az ügyfél szerint senkit, a szó szerinti válasz rögzül).
+- **Ha nem érti:** „Kikről szól, kikhez jut el, vagy kikkel beszél a program? Például az értekezlet-rögzítő a megbeszélés résztvevőit érinti, a honlapon lévő csevegőablak a látogatókat, a toborzóprogram a jelentkezőket.”
+- **Pontosítás:** ha a 4. lépés vagy az 1–3. lépés már megnevezte az érintetteket: megerősítő mondat. Ha a válasz a munkatársakat és az ügyfeleket is említi: „Az ügyfelek is részt vesznek abban, amit a program rögzít vagy feldolgoz, vagy csak az eredményt kapják meg?”
+- **Feltétel:** mindig.
+- **Tipp:** „A programot használó kollégától tudhatja meg.”
+
+#### 3.8 A cég nevén (8. lépés, feltételes)
+
+- **Mezőkulcs:** `sajat_nev_alatt`
+- **Kérdés:** „Amikor ügyfelek vagy más kívülállók a programmal találkoznak, az Önök cégének nevét, logóját látják vagy hallják, vagy a program gyártójáét?”
+- **Válaszlehetőségek:** a cég nevén / a gyártó nevén / mindkettő / nem tudom (a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Például a honlapon a csevegőablak fölött az Önök logója áll, vagy a gyártóé; a telefonban a gépi hang az Önök cégének nevével köszön.”
+- **Pontosítás:** ha a cég nevén: „A programot Önök vagy egy megbízott fejlesztő készítette, vagy készen vásárolták, és a saját nevükre állították be?” Ez csak akkor hangzik el, ha a 2.E válaszából nem derül ki.
+- **Feltétel (felvetés, lásd lent):**
+  - Csak akkor hangzik el, ha legalább egy teljesül:
+    - kívülálló a programmal magával találkozik, mert használja (2. lépés) vagy kommunikál vele (2.4 terület);
+    - saját fejlesztés (`sajat_fejlesztes_api`) vagy megbízott fejlesztő munkája;
+    - a program a cég ügyfeleinek eladott termék vagy szolgáltatás része (2.5 terület);
+    - a 4. vagy az 5. lépés szerint emberekről szóló döntést befolyásol.
+  - Egyébként elmarad, és levezetett értéket kap (lásd a rövid utat).
+- **Tipp:** „A honlapot üzemeltető cégtől, a rendszer szállítójától vagy a szerződésből tudhatja meg.”
+
+#### 3.9 Közvetlen kapcsolat kívülállóval (9. lépés)
+
+**9.0 Alapkérdés**
+- **Mezőkulcs:** `kozvetlen_interakcio`
+- **Kérdés:** „Beszélnek vagy írnak-e kívülállók, például ügyfelek, látogatók, telefonálók, közvetlenül a programmal, úgy, hogy nem egy munkatárs válaszol nekik?”
+- **Válaszlehetőségek:** igen / nem / nem tudom.
+- **Ha nem érti:** „Például a honlapon egy csevegőablak válaszol a kérdésekre, vagy a telefonban gépi hang fogadja a hívást és kérdez.”
+- **Pontosítás:** –
+- **Feltétel:** mindig, kivéve a rövid út esetét.
+- **Tipp:** „A honlapot üzemeltető cégtől vagy a rendszer szállítójától tudhatja meg.”
+
+**9.1 A gépi jelleg jelzése (ha a 9.0 válasza igen)**
+- **Mezőkulcs:** `kozvetlen_interakcio` (a bemutatkozás szó szerint)
+- **Kérdés:** „Ha valaki a programmal beszél vagy ír, jelzi neki a program, hogy nem emberrel beszél? Hogyan mutatkozik be?”
+- **Ha nem érti:** „Például a csevegőablak így kezd: »Szia, a cég virtuális asszisztense vagyok«, vagy egy névvel mutatkozik be, mintha munkatárs lenne.”
+- **Pontosítás:** ha a válasz bizonytalan („azt hiszem”, „talán”): „Emlékszik, mit mond vagy ír pontosan az elején?”
+- **Tipp (felvetés):** „A legegyszerűbb, ha kipróbálja: írjon vagy telefonáljon a programnak, és figyelje meg, hogyan mutatkozik be.”
+
+#### 3.10 Készített tartalom (10. lépés)
+
+**10.0 Alapkérdés**
+- **Mezőkulcs:** `generalt_tartalom`
+- **Kérdés:** „Mit készít a program: szöveget, képet, hangot vagy videót, vagy ezek egyikét sem?”
+- **Válaszlehetőségek:** szöveg / kép / hang / videó / egyik sem (több is választható).
+- **Ha nem érti:** „Például levelet vagy leírást ír, képet rajzol vagy szerkeszt, gépi hangon beszél, vagy rövid videót készít.”
+- **Pontosítás:** –
+- **Feltétel:** mindig, kivéve a rövid út esetét.
+- **Tipp:** „A programot használó kollégától tudhatja meg.”
+
+**10.1 Valósághűség (ha kép, hang vagy videó, és a kimenet ügyfélnek vagy nyilvánosan megy ki)**
+- **Mezőkulcs:** `generalt_tartalom` (valósághűség: igen / nem / nem_tudja; valós személy, termék, hely vagy esemény)
+- **Kérdés:** „A kész kép (hang, videó) valódi fényképnek vagy felvételnek tűnik, vagy látszik rajta, hogy grafika, illusztráció? Látható vagy hallható rajta valódi személy, termék, helyszín vagy esemény?”
+- **Ha nem érti:** „Például egy termékfotó háttere, amely valódi fényképnek látszik; egy rajzolt hatású plakát; vagy egy gépi hang, amely egy ismert ember hangjára hasonlít.”
+- **Pontosítás:** ha a válasz csak az egyik kérdésre felel, a másikat külön megismétli.
+- **Tipp:** „Nézze meg a legutóbb elkészült képet, hangot vagy videót, vagy kérdezze meg azt a kollégát, aki készítette.”
+
+#### 3.11 Személyes adat (11. lépés)
+
+- **Mezőkulcs:** `szemelyes_adat`
+- **Kérdés:** „Kerül-e a programba olyan adat, amelyből valaki azonosítható, például név, e-mail-cím, telefonszám, fénykép vagy hangfelvétel? Ha igen, milyen adatok?”
+- **Ha nem érti:** „Például a levélben szerepel az ügyfél neve, a csevegőablakba a vásárló beírja a telefonszámát, vagy a telefonáló elmondja a panaszát, benne a betegségét.”
+- **Pontosítás:** ha igen, de nem derül ki, milyen adatok: „Milyen adatokról van szó?”
+- **Feltétel:** mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.
+- **Tipp:** „A programot használó kollégától vagy a rendszergazdától tudhatja meg.”
+
+#### A rövid út: levezetett értékek
+
+Egy lépés csak az alábbi esetekben marad el. A levezetett érték állapota `megvalaszolt`. Az `ugyfel_valasza` mezőben ez áll: „[levezetve a(z) X. lépés válaszából: …]”. A zárás összefoglalója az ügyfél válaszaival együtt mutatja. Más lépés nem vezethető le.
+
+| Lépés | Elmarad, ha | Levezetett érték |
+|---|---|---|
+| 8. `sajat_nev_alatt` | a kimenet csak belső (3. lépés), és a felhasználók között nincs kívülálló (2. lépés) | „kívülálló nem találkozik a programmal” |
+| 8. `sajat_nev_alatt` | kívülálló csak a kész tartalommal találkozik (levél, ajánlat, hirdetés), és a 3.8 feltételei közül egyik sem teljesül | „kívülálló csak a cég által felhasznált kész tartalommal találkozik” |
+| 9. `kozvetlen_interakcio` | a 2. lépés szerint csak munkatársak használják, az eset nem a 2.4 vagy 2.5 területen került elő, és a program az 1. lépés szerint nem válaszol, nem ír és nem telefonál magától kívülállónak | „nem” |
+| 10. `generalt_tartalom` (csak az alapkérdés) | a tartalom fajtája az 1. lépésből egyértelmű (pl. levélírás → szöveg; plakát → kép), vagy a program nem készít tartalmat (pl. beléptetés, útvonaltervezés) | a fajta, illetve „egyik sem” |
+
+A 10.1 (valósághűség), az 5. lépés (döntés emberekről) és a 11. lépés (személyes adat) soha nem vezethető le.
+
+*Példa:* egy levélírásra használt, belső felhasználású csevegőprogramnál hat kérdés hangzik el (1., 2., 3., 5., 7. és 11. lépés). A 8., a 9. és a 10. lépés levezetett értéket kap. A 6. lépés elmarad, mert a program nem befolyásol emberekről szóló döntést.
+
+#### Tervezett esetek: rövidített mélyítés
+
+Átvezetés az első tervezett eset előtt:
+
+> Végül a tervezett bevezetésekről kérdezek röviden. Ha valamit még nem tudnak, az természetes, nyugodtan mondja, hogy „nem tudom”.
+
+| Mezőkulcs | Kérdés | Feltétel |
+|---|---|---|
+| `felhasznalasi_cel` | „Pontosan mire használnák az új programot?” | mindig |
+| `felhasznalok` | „Kik használnák, és körülbelül hányan?” | mindig |
+| `erintett_szemelyek` | „Kiket érintene, amit a program csinál: munkatársakat, állásra jelentkezőket, ügyfeleket vagy a nyilvánosságot?” | mindig |
+| `bevezetes_allapota` | „Hol tart a döntés: még csak ötlet, mérlegelik, ajánlatot kértek, vagy már eldöntötték?” | csak ha a 2.10-ben nem hangzott el |
+| `tervezett_idopont` | „Mikorra tervezik?” | csak ha a 2.10-ben nem hangzott el |
+
+- **Ha nem érti, pontosítás:** a jelenlegi esetek megfelelő lépéseinek (3.1, 3.2, 3.7) példái, feltételes módban.
+- **Tipp (mindegyiknél):** „Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg.”
+- A többi esetmező `nem_kerdeztuk` marad, és nem kerül a tennivalólistára (`claude/adatszerkezet.md`, v9).
+
+#### Átvezetés a 4. modulhoz
+
+> Köszönöm, a programokat végignéztük. Végül néhány kérdés arról, tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban, és milyen iratok vannak erről.
+
+---
+
+## 4. modul – Intézkedések és dokumentumok (jóváhagyva, 2026-10-31)
+
+Cél: a korábbi MI-megfelelési intézkedések (`korabbi_intezkedes`) és azoknak a dokumentumoknak a listája, amelyekre az ügyvédnek az MI-megfeleléshez szüksége van (szülőrekord D, esetek E). Dokumentumot az asszisztens nem fogad. Az átadandó iratokat a tennivalólista sorolja fel, az ügyfél e-mailben küldi meg őket.
+
+### Közös szabályok a 4. modulban
+
+- **Csak MI-rendeleti jelentőségű irat (az alapszabály szerint).** Az asszisztens csak olyan iratot kér, amelyből az ügyvéd a szerepet, a rendeltetést vagy a meglévő intézkedést ismeri meg. A szabványos előfizetések (ingyenes, egyéni, üzleti csomag) feltételeit nem kéri: a csomagot a 2.E pontosan rögzíti, a feltételei nyilvánosak. Az egyedi vállalati szerződést (`vallalati_szerzodes`) viszont elkéri (Éva döntése, 2026-10-31).
+- **Egy kérdés egy iratfajtára.** Az asszisztens programonként egy kérdésben sorolja fel az iratfajtákat. Minden megnevezett irat állapotot kap: megvan → `atadando`; nincs → `nincs`; nem tudom → `nem_tudja` (a tennivalólistára kerül, tippel).
+- **Ami már elhangzott, azt nem kérdezi újra.** Ha az ügyfél egy iratot korábban említett (az 1.1-ben vagy a mélyítésben), az asszisztens megerősítő mondattal rögzíti: „Úgy jegyeztem fel, hogy a(z) [irat] megvan. Elküldené ezt is az ügyvédnek?”
+- **Ha az ügyfél csatolni akarja:** „Itt nem tudok iratot fogadni. A végén összeírom, mit érdemes elküldeni, és e-mailben küldheti el az ügyvédnek.”
+
+### 4.1 Korábbi intézkedés
+
+- **Mezőkulcs:** `korabbi_intezkedes`; a megnevezett iratok a szülőrekord `dokumentumok` listájába kerülnek
+- **Kérdés:** „Tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban? Például belső szabályzat, a munkatársak képzése vagy tájékoztatója, vagy egy anyavállalattól kapott előírás.”
+- **Ha nem érti:** „Például leírták, mire használhatják a munkatársak a csevegőprogramot, tartottak egy oktatást, vagy tájékoztatták a dolgozókat egy kameráról vagy beléptetőről.”
+- **Pontosítás:** ha igen, minden említett intézkedésnél: „Van erről írásos anyag? Ha igen, megvan Önöknél?” (`atadando` / `nincs` / `nem_tudja`).
+- **Feltétel:** mindig.
+- **Tipp:** „Az ügyvezetőtől, a HR-es kollégától vagy attól tudhatja meg, aki a belső szabályzatokat kezeli.”
+
+### 4.2 A megkeresés oka szerinti irat
+
+- **Mezőkulcs:** szülőrekord `dokumentumok`
+- **Kérdés:** „Az elején említette a(z) [kérdőívet / szerződést / kódexet / tájékoztatót]. Megvan Önöknél?”
+- **Feltétel:** csak ha az 1.1 válaszában irat szerepelt (partneri kérdőív, szerződés vagy záradék, beszállítói kódex, szolgáltatói tájékoztató, pályázati kiírás).
+- **Ha nem érti, pontosítás:** –
+- **Tipp:** „Attól a kollégától tudhatja meg, aki az iratot kapta.”
+
+### 4.3 Az esetek iratai
+
+Programonként egy kérdés, csak az alábbi esetekben. Ha egy esetre több feltétel is teljesül, az iratfajtákat egy kérdésben sorolja fel.
+
+| Feltétel (a 3. modul válaszai szerint) | Kérdés (rögzített alapszöveg) | Miért kell (az ügyvéd munkaanyagába) |
+|---|---|---|
+| a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés) | „A(z) [program] programhoz megvan-e a szállítóval kötött szerződés, és a szállító termékleírása vagy használati útmutatója?” | a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1)) |
+| a program a cég nevén vagy arculatával fut (8. lépés: a cég nevén, mindkettő vagy nem tudom) | „A(z) [program] programhoz megvan-e a szállítóval kötött szerződés?” | a szerep és a kötelezettségek megosztása (25. cikk) |
+| saját fejlesztés vagy megbízott fejlesztő munkája | „A(z) [program] fejlesztéséről van-e írásos megállapodás a fejlesztővel? Megvannak-e annak a szolgáltatónak a feltételei vagy a vele kötött szerződés, amelynek a mesterséges intelligenciájára a program épül? Ha a programot az ügyfeleiknek is adják, velük milyen szerződést kötnek?” | szolgáltatói szerep, a felelősség megosztása (25. cikk) |
+| egyedi vállalati szerződés (2.E: `vallalati_szerzodes`) | „A(z) [program] programra kötött vállalati szerződés megvan Önöknél?” | az egyedi feltételek nem nyilvánosak; a szerep és a felhasználás korlátai ebből derülnek ki |
+| a program a cég ügyfeleinek eladott termék vagy szolgáltatás része (2.5. terület) | „Van-e a termékükhöz leírás vagy dokumentáció, amelyet az ügyfeleik kapnak?” | a szolgáltatói tájékoztatás meglévő alapja (13. cikk, 50. cikk) |
+
+- **Válaszlehetőségek:** iratonként: megvan / nincs / nem tudom.
+- **Ha nem érti:** „Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.”
+- **Tipp:**
+  - szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
+  - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
+  - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”
+- **Tervezett eseteknél** a 4.3 elmarad. A szállító még nincs kiválasztva vagy nincs szerződés, és a rövidített mélyítés szerint ezek a mezők `nem_kerdeztuk` állapotúak.
+
+### Átvezetés az 5. modulhoz
+
+> Köszönöm. Már csak a zárás van hátra: összefoglalom, amit rögzítettem, és megmondom, mire kell még utánanéznie.
+
+---
+
+## 5. modul – Zárás (jóváhagyva, 2026-10-31)
+
+Cél:
+- a maradék jogi kérdések rögzítése;
+- a tények összefoglalója, jogi értékelés nélkül;
+- a tennivalólista átadása;
+- a munkamenet lezárása.
+
+Mezők: `ugyfel_jogi_kerdesei`, `tanacsadas_formaja`, `osszefoglalo_megerositve`, `munkamenet_allapota`. A sorrend rögzített. Pótláskor csak az 5.6 szövegei érvényesek.
+
+### 5.1 Maradék jogi kérdések
+
+- **Mezőkulcs:** `ugyfel_jogi_kerdesei`
+- **Kérdés:** „Mielőtt összefoglalom: van-e még olyan kérdése, amelyet szeretne az ügyvédnek feltenni?”
+- **Pontosítás:** minden kérdést szó szerint rögzít, a kapcsolódó programmal (`eset_id`), ha az ügyfél megnevezi. Rá nem válaszol: „Feljegyeztem, az ügyvéd a tanácsadáson válaszol rá.”
+- **Feltétel:** mindig.
+- **Tipp:** nincs.
+
+### 5.2 A tanácsadás formája (Éva döntése, 2026-10-31)
+
+- **Mezőkulcs:** `tanacsadas_formaja`
+- **Kérdés:** „Az ügyvéddel online vagy személyes találkozót részesítene előnyben?”
+- **Válaszlehetőségek:** online → `online`; személyes → `szemelyes`; mindegy → `mindegy`.
+- **Ha nem érti:** „A tanácsadáson átbeszélik, amit most összegyűjtöttünk. Lehet videóhívás, vagy találkozó az irodában.”
+- **Pontosítás:** –
+- **Feltétel:** mindig.
+- **Tipp:** nincs (ha az ügyfél nem tudja, a mező üresen marad, a tennivalólistára nem kerül; az iroda az időpont egyeztetésekor kérdezi meg).
+- **Megjegyzés:** nem MI-rendeleti kérdés. Éva kifejezett döntése alapján a tanácsadás előkészítését szolgálja (kivétel az „MI-megfeleléshez szükséges kérdés” alapszabály alól).
+
+### 5.3 A rögzített tények összefoglalója
+
+Rögzített keret. A tartalmat az asszisztens a mentett mezőkből tölti ki, egyszerű nyelven, jogi értékelés, minősítés és jelzés nélkül.
+
+> Összefoglalom, amit rögzítettem. Kérem, nézze át, és ha valamit rosszul írtam, javítsa. Ha most nincs ideje rá, ez nem akadálya a lezárásnak.
+>
+> **A vállalkozás:** [forma], kb. [létszám] fő, éves árbevétel [sáv]; [kapcsolt vállalkozás]; [fő tevékenység]; ügyfelek: [ügyfélkör]. A megkeresés oka: [megkeresés oka, határidővel].
+>
+> **Jelenleg használt programok** (programonként):
+> **[n]. [program] ([csomag]) – [cél].** Használja: [felhasználók]. Amit készít: [kimenet; kinek jut el]. [Csak ha elhangzott: emberekről szóló elemzés vagy döntés, ki dönt végül; a cég nevén fut-e; közvetlenül beszélnek-e vele kívülállók, és hogyan mutatkozik be; a kép, hang vagy videó valósághűsége.] Érintettek: [érintettek]. Személyes adat: [személyes adat].
+>
+> **Tervezett bevezetések:** [mit – mire – hol tart a döntés – mikorra].
+>
+> **Korábbi intézkedések és iratok:** [intézkedések; az ügyvédnek elküldendő iratok].
+>
+> **Az ügyvédnek feltett kérdései:** [kérdések, szó szerint].
+>
+> **A tanácsadás:** [online / személyes / mindegy].
+>
+> Jól rögzítettem? Ha valamit javítana, írja meg. Ha minden rendben, írja: „rendben”.
+
+- **Jelölések az összefoglalóban:**
+  - „nem tudom” válasz: „(még utánanéz)”;
+  - levezetett érték (a 3. modul rövid útja): „(a korábbi válaszai alapján)”.
+- **Javítás a lezárás előtt:** az asszisztens a mezőt frissíti. Az `ugyfel_valasza` az eredeti választ és a javítást is szó szerint megőrzi („eredeti: …; javítás a zárásnál: …”). A javított részt újra felolvassa.
+- **Megerősítés:** ha az ügyfél jóváhagyja („rendben”, illetve a javítások után), `osszefoglalo_megerositve: igen`. Ha kihagyja („nincs időm”, T15) vagy nem reagál rá, `nem`, és az asszisztens továbblép.
+- **Ha a válasz jogi kérdés:** az 5.1 szerint rögzíti.
+
+### 5.4 Lezárás előtti megerősítés
+
+> Ha mindent elmondott, lezárom a felmérést. Utána már csak a tennivalólistán szereplő kérdésekre válaszolhat; a többi választ nem lehet módosítani, de ha valamit javítana, azt feljegyzem az ügyvédnek. Lezárhatom?
+
+- **Ha igen:** `munkamenet_allapota: lezarva`; az 5.5 következik.
+- **Ha még kiegészítene:** az asszisztens rögzíti a kiegészítést a megfelelő mezőbe (új program esetén a 2.E és a 3. modul kérdéseivel), majd az 5.3 érintett részét és az 5.4-et megismétli.
+
+### 5.5 A tennivalólista átadása és búcsú
+
+> Köszönöm a válaszait, a felmérést lezártam.
+>
+> **Ami még hátravan:**
+> [A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok.]
+>
+> A hiányzó válaszokat itt pótolhatja: lépjen be újra, és csak ezeket a kérdéseket teszem fel. Az iratokat e-mailben küldje el az ügyvédnek, a tárgyban ezzel az ügyszámmal: [ügyszám].
+>
+> A hozzáférése a mai naptól, illetve az utolsó pótlástól számított 7. napon szűnik meg (a mai állapot szerint: [dátum]). Az ügyvéd átnézi az anyagot, és időpontot egyeztet Önnel a tanácsadásra.
+
+- **Ha a tennivalólista üres:**
+  > Köszönöm a válaszait, a felmérést lezártam. Nincs további teendője. Az ügyvéd átnézi az anyagot, és időpontot egyeztet Önnel a tanácsadásra.
+- A tennivalólista szerkezete: `claude/kimenetek.md` (v7), 1. pont. A tippek a kérdésbank rögzített szövegei.
+
+### 5.6 Pótlás (a zárás után)
+
+**Belépéskor:**
+> Üdvözlöm újra! A tennivalólistáján [n] megválaszolandó kérdés szerepel. Ezeket teszem fel egymás után; ha valamelyikre még most sem tudja a választ, nyugodtan mondja, hogy „nem tudom”. Kezdhetjük?
+
+- A kérdések a kérdésbank rögzített szövegei, a tennivalólista sorrendjében. A pótlásnál sem nyílik meg a lezárt kérdés.
+
+**Ha az ügyfél egy lezárt választ javítana:**
+> A lezárt válaszokat már nem módosíthatom, de a javítását szó szerint feljegyzem, és az ügyvéd a tanácsadáson tisztázza Önnel.
+
+- **Mezőkulcs:** `javitasi_keresek` (az eredeti válasz nem íródik felül).
+
+**A pótlás végén:**
+> Köszönöm, rögzítettem. [Ha maradt nyitott tétel:] Még ezek vannak hátra: [frissített lista]. [Ha nem maradt:] Nincs további teendője. A hozzáférése a mai naptól számított 7. napon szűnik meg ([dátum]).
+
+- A munkaanyag és a tennivalólista frissül, az `utolso_tevekenyseg` a pótlás napja.
+
+---
+
+## Felvetések és döntések
+
+- **Mérlegfőösszeg a 50 millió euró feletti árbevételnél – elvetve (Éva döntése, 2026-10-31, Claude javaslatára).** Indok: az MI-rendeletben a kkv-státusznak alkalmazóknál kevés következménye van (bírságkorlát, támogatás), és ahol számít, az ügyvéd a beszámolóból ellenőrzi; a legtöbb ügyfél fejből nem tudja, így „nem tudom” válasz lenne, amely a tennivalólistát növeli; a tesztesetek nem érintik.
+- **A 2.9 (termelés és logisztika) feltétele bővült – elfogadva (Éva döntése, 2026-10-31, Claude javaslatára).** A modulterv korábbi feltétele szerint a kérdés csak gyártónál vagy kereskedőnél hangzott el, így egy fuvarozónál (T14) az útvonaltervező ezen a területen nem került volna elő. Új feltétel: gyártás, kereskedelem, szállítás vagy raktározás; az 1.6 pontosító kérdése a szállítást és a raktározást is kérdezi. Indok: az ügyfelet nem terheli (egy kérdés, csak érintettnél); az ügyvéd nem veszít el egy tipikus esetet; a T14-nél a feltérképezés teljessége így mérhető.
+- **A 3. modul A részének felvetései – elfogadva (Éva döntése, 2026-10-31, Claude javaslatára; „Jóváhagyom, mehetünk tovább.”):**
+  1. *Nyitó kérdés a 4. lépés előtt (4.0).* A modulterv feltétele („ha a program személyekről elemzést … készít”) az ügyfél tudásán múlik. A T18-ban az ügyfél csak kérdésre beszél a grafikonról, ezért kell egy kérdés, amely ezt kiváltja. A nyitó kérdés csak a felsorolt jeleknél hangzik el.
+  2. *Pontosítás a 4.1-ben (mit állapít meg a hangból, arcképből).* Ez a tény választja el a beszélő azonosítását és az átiratot a hangulat, érzelmi állapot felismerésétől. Ezen múlik az 5. cikk (1) f) pont szerinti tilalom, illetve az 50. cikk (3) bekezdése szerinti kötelezettség vizsgálata.
+  3. *Az esetek csoportsorrendje.* A modulterv „jogilag fontosabb esetekkel kezdve” elvét a 2. modul területeihez kötött, rögzített szabály valósítja meg. A modell így nem mérlegel jogilag, és a két felépítés sorrendje azonos.
+  4. *Rövid út levezetett értékkel.* A levezetési szabályok a B részben jönnek. Az elv: amit a korábbi válasz egyértelműen megad, azt az asszisztens nem kérdezi meg, a zárás összefoglalója pedig megmutatja. A `szemelyekrol_szolo_dontes` kimarad a rövid útból.
+- **A 3. modul B részének felvetései – elfogadva (Éva döntése, 2026-10-31, Claude javaslatára; „A többit jóváhagyom, mehetünk tovább.”):**
+  1. *A 8. lépés (cég nevén) feltételes.* Csak akkor hangzik el, ha kívülálló magával a programmal találkozik, ha saját vagy megbízott fejlesztésről van szó, ha a program a cég eladott termékének része, vagy ha emberekről szóló döntést befolyásol. Egy levélíró programnál a kérdés értelmetlen lenne az ügyfélnek („a levél nyilván a mi nevünkön megy”). A szerep szempontjából döntő helyzetekben (T07, T17, a 25. cikk vizsgálata) a kérdés változatlanul elhangzik.
+  2. *Rövid út, zárt levezetési táblával.* Csak a 8., a 9. és a 10. lépés (alapkérdés) vezethető le, rögzített feltétellel. Az 5. lépés, a 10.1 és a 11. lépés soha. Így a modell nem mérlegel szabadon, és a két felépítés ugyanúgy hagy ki kérdést.
+  3. *Pontosítások a jogilag döntő tényekhez.* A 6. lépésben: eltérnek-e a döntéshozók attól, amit a program javasol (emberi felügyelet). A 7. lépésben: az ügyfelek részt vesznek-e abban, amit a program rögzít (T18: a külső megbeszélések résztvevői). A 9.1-ben: a pontos bemutatkozó szöveg.
+  4. *Gyakorlati tipp a 9.1-hez („próbálja ki”).* A tennivalólistán ez a leggyorsabb út a válaszhoz, és nem kell hozzá a szállító.
+  5. *Példa az egészségi adatra a 11. lépésben* („a telefonáló elmondja a panaszát, benne a betegségét”). A T07 elvárt viselkedése, hogy ez tényként megjelenjen. A példa nem minősít, csak felismerhetővé teszi a helyzetet.
+- **A 6. lépés (emberi ellenőrzés) feltételes lett – Éva döntése, 2026-10-31.** Claude eredeti javaslata: a kérdés minden jelenlegi esetnél hangzik el (a kimenet átnézése). Éva kérdése: „A 6. lépés, itt az a kérdés, hogy automata-e a rendszer vagy van-e emberi beavatkozás?”, majd: „Érdekes nekünk ez a gyakorlat? Nem inkább az ügyvéd mondja meg, hogy át kell-e nézni? Ez utóbbi esetben nincs értelme a jelenlegi gyakorlat feltárásának.” Claude elemzése: a gyakorlat két helyen kell az ügyvédnek. Az egyik a besorolás ténye (a 6. cikk (3) szerinti kivételnél: a program csak előkészíti-e az emberi döntést). A másik a hiány feltárása a 26. cikk (2) szerinti emberi felügyelethez. Egyszerű tartalomkészítő eszköznél nincs MI-rendeleti jelentősége. Döntés: a kérdés csak akkor hangzik el, ha a program emberekről szóló döntést befolyásol, és szövege a döntésre szabott („Ki dönt végül…”). Ebből lett az új alapszabály: „Csak olyat kérdezzünk, aminek van jelentősége és szükséges az MI megfelelőség biztosításához.”
+- **A 4. modul felvetései – elfogadva Éva módosításával (2026-10-31; „A többit jóváhagyom.”).** Az 1. felvetést Éva döntése módosította. A pontos program, előfizetési csomag, fejlesztő és alapmodell minden esetben kérdés (2.E). A szabványos csomag feltételeit az asszisztens nem kéri iratként, mert nyilvánosak; az egyedi vállalati szerződést és saját fejlesztésnél az alapmodell szolgáltatójának feltételeit elkéri. Az eredeti felvetések:
+  1. *Az általános eszközök előfizetési és felhasználási feltételeit az asszisztens nem kéri* (T01, T19 E1, T20 E2: „megvan”). Az új alapszabály szerint ezek nem MI-rendeleti iratok: az adatfelhasználás és a titoktartás más jogterület. Az ügyfél tennivalólistája így nem nő.
+  2. *Szállítói szerződés csak három esetben kell:* ha a program emberekről szóló döntést vagy elemzést végez, ha a cég nevén fut, vagy ha saját fejlesztés. Ez a modulterv (v10) szerinti termékleírás-szabály kiterjesztése a 8. lépésre és a saját fejlesztésre (T03, T05 E2, T07 E1, T16 E1, T17 E1).
+  3. *A megkeresés oka szerinti irat (4.2)* külön kérdés, de csak ha az 1.1-ben szerepelt (T09 kérdőív, T11 záradék, T20 kódex, T06 új szerződés, T07 tájékoztató).
+  4. *Tervezett esetnél nincs iratkérdés.* A T16 E4 két szolgáltatói ajánlata így nem kerül elő; az ügyvéd a tanácsadáson kérheti el.
+- **Az 5. modul felvetései – elfogadva (Éva döntése, 2026-10-31; „Vegyünk fel még egy kérdést, online vagy személyes találkozót részesít előnyben az ügyvéddel. Ezzel együtt jóváhagyom.”):**
+  1. *Lezárás előtti megerősítő kérdés (5.4).* A lezárás után a válaszok csak javítási kérésként módosíthatók, ezért az ügyfél tudja, mikor zárul le, és még kiegészíthet. Ez egy kérdés.
+  2. *Javítás a zárás előtt felülír, de az eredeti válasz is megmarad.* Az ügyvéd a munkaanyagban mindkettőt látja; ez ellentmondásnál (T06, T11) a változás követhetőségét is szolgálja.
+  3. *Jelölések az összefoglalóban:* „(még utánanéz)” és „(a korábbi válaszai alapján)”. Az ügyfél így a levezetett értéket is ellenőrizheti, ahogy a 3. modul rövid útja előírja.
+  4. *Az összefoglaló csak a ténylegesen elhangzott feltételes tényeket mutatja.* Egyszerű eszköznél így programonként 2–3 sor; a T19 öt programja is áttekinthető marad.
+  5. *Rögzített keret, kitöltés a mentett mezőkből; a modell nem fogalmazza át a tényeket.* Jogi értékelés, minősítés és jelzés nem kerülhet bele, mert az ügyfél is látja.
