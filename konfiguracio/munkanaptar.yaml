@@ -9,8 +9,9 @@
 
 tovabbi_munkaszuneti_napok: []   # ha a törvény új munkaszüneti napot vezet be, ide kerül (ÉÉÉÉ-HH-NN)
 
-# Az áthelyezett pihenőnapok (pl. „hídnap”) és a ledolgozós szombatok
-# figyelembevétele Éva döntésére vár; addig be van kapcsolva.
+# Az áthelyezett pihenőnap nem munkanap, a ledolgozós szombat munkanap
+# (Éva döntése, 2026-10-31). Az 5 munkanap az utolsó mentés napját követő
+# 5. munkanapon esedékes (Éva döntése, 2026-10-31).
 athelyezes_figyelembevetele: true
 
 athelyezett_pihenonapok:
