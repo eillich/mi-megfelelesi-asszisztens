@@ -1,0 +1,16 @@
+# titkok: API-kulcsok soha nem kerülhetnek a kódtárba
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# helyi adatok (valós ügyféladat nem kerülhet a kódtárba)
+adatok/
+*.sqlite
+*.db
