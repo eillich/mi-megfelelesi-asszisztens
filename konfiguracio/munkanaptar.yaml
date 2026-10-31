@@ -1,0 +1,28 @@
+# Munkanaptár a lezáratlan munkamenet határidőihez (5 munkanap).
+#
+# Munkanap: hétfőtől péntekig, a munkaszüneti napok nélkül (claude/folyamat.md, v4).
+# A törvényi munkaszüneti napokat (Mt. 102. § (1)) a program számolja,
+# a mozgó ünnepeket (nagypéntek, húsvéthétfő, pünkösdhétfő) a húsvét dátumából.
+#
+# Évente frissítendő: az NGM-rendelet szerinti áthelyezett pihenőnapok és munkanapok,
+# valamint a törvényi munkaszüneti napok esetleges változása.
+
+tovabbi_munkaszuneti_napok: []   # ha a törvény új munkaszüneti napot vezet be, ide kerül (ÉÉÉÉ-HH-NN)
+
+# Az áthelyezett pihenőnapok (pl. „hídnap”) és a ledolgozós szombatok
+# figyelembevétele Éva döntésére vár; addig be van kapcsolva.
+athelyezes_figyelembevetele: true
+
+athelyezett_pihenonapok:
+  # 10/2025. (IV. 30.) NGM rendelet (2026); forrás ellenőrizendő
+  - 2026-01-02
+  - 2026-08-21
+  # 2026-12-24: a rendelet szerint áthelyezett pihenőnap (a dec. 12-i szombat helyett);
+  # a december 24-ét munkaszüneti nappá nyilvánító törvényjavaslat 2026 szeptemberében
+  # került a parlament elé – a végleges állapot ellenőrizendő.
+  - 2026-12-24
+
+athelyezett_munkanapok:
+  - 2026-01-10
+  - 2026-08-08
+  - 2026-12-12
