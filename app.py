@@ -1,0 +1,615 @@
+"""Az asszisztens modell nélküli, kipróbálható felülete (3. mérföldkő): a „B” változat vezérlése.
+
+Indítás:  streamlit run app.py
+
+- Főoldal: amit az ügyfél lát. Minden kérdés a jóváhagyott kérdésbankból jön; a válaszlehetőségek
+  gombok, „Nem tudom” és „Nem értem a kérdést” mindig van; minden válasz azonnal mentődik.
+- Oldalsáv: tesztelői panel (a valódi ügyfél nem látná): az ügy kiválasztása, az értelmezett
+  tények (amelyeket a 4. mérföldkőben a modell tölt ki), az idő előretekerése, a mentett adatok.
+
+Csak kitalált tesztadattal használható.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import streamlit as st
+
+from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
+from asszisztens.munkamenet import LezartKerdes, Munkamenetkezelo, NincsHozzaferes
+from asszisztens.tarolo import JsonTarolo
+from asszisztens.vezerlo import (
+    CIMKEK,
+    IRAT_VALASZOK,
+    TENYEK,
+    Lepes,
+    Valasz,
+    Vezerlo,
+    cimke,
+    magyar_datum,
+)
+
+ADATMAPPA = Path(os.environ.get("ASSZISZTENS_ADATMAPPA", Path(__file__).resolve().parent / "adatok"))
+IDOZONA = ZoneInfo("Europe/Budapest")
+NINCS = "– nincs beállítva –"
+CSOPORTOK = {1: "emberekről szóló elemzés vagy döntés", 2: "kívülállóhoz jut el", 3: "egyéb", 4: "tervezett"}
+ESEMENYEK = {"lezaratlan_munkaanyag_es_elso_emlekezteto": "lezáratlan munkaanyag és első emlékeztető",
+             "masodik_emlekezteto": "második emlékeztető", "hozzaferes_megszunt": "a hozzáférés megszűnt"}
+
+st.set_page_config(page_title="MI-megfelelési asszisztens", page_icon="⚖️", layout="centered")
+
+
+# --- állapot -----------------------------------------------------------------------------
+
+@st.cache_resource
+def rendszer() -> tuple[Munkamenetkezelo, Vezerlo]:
+    kezelo = Munkamenetkezelo(JsonTarolo(ADATMAPPA))
+    return kezelo, Vezerlo(kezelo)
+
+
+kezelo, vezerlo = rendszer()
+ss = st.session_state
+ss.setdefault("ugy_id", None)
+ss.setdefault("eltolas_nap", 0)
+ss.setdefault("naplo", {})          # ügyenként a beszélgetés: [(szerep, szöveg)]
+ss.setdefault("belepve", set())     # mely ügyekbe lépett már be ebben a böngészőmunkamenetben
+ss.setdefault("befejezve", None)    # a zárás vagy a pótlás végén kiírt szöveg
+ss.setdefault("magyarazat", None)   # a „Nem értem” gomb után megjelenő magyarázat (lépéskulcs)
+ss.setdefault("szamlalo", 0)        # a beviteli elemek kulcsához: minden válasz után új elemek
+ss.setdefault("esemenyek", [])
+
+
+def most() -> datetime:
+    """A szimulált idő: a valódi budapesti idő, a tesztelői panelen beállított napokkal eltolva."""
+    return datetime.now(IDOZONA).replace(tzinfo=None, microsecond=0) + timedelta(days=ss.eltolas_nap)
+
+
+def naplo() -> list:
+    return ss.naplo.setdefault(ss.ugy_id, [])
+
+
+def kulcs(nev: str) -> str:
+    return f"{nev}_{ss.szamlalo}"
+
+
+# --- tesztelői panel (oldalsáv) ------------------------------------------------------------
+
+def tesztelo_panel():
+    sb = st.sidebar
+    sb.title("Tesztelői panel")
+    sb.caption("Ezt a valódi ügyfél nem látja. Csak kitalált tesztadat!")
+
+    with sb.expander("Ügy", expanded=ss.ugy_id is None):
+        ugyek = kezelo.tarolo.ugyek()
+        if ugyek:
+            valasztott = st.selectbox("Meglévő ügy megnyitása", [NINCS] + ugyek,
+                                      index=([NINCS] + ugyek).index(ss.ugy_id) if ss.ugy_id in ugyek else 0)
+            if valasztott != NINCS and valasztott != ss.ugy_id:
+                ss.ugy_id, ss.befejezve, ss.magyarazat = valasztott, None, None
+                st.rerun()
+        with st.form("uj_ugy", clear_on_submit=True):
+            st.markdown("**Új tesztügy** (az iroda rögzíti)")
+            azon = st.text_input("Ügyszám", placeholder="pl. TESZT-001")
+            nev = st.text_input("Cégnév (kitalált)", placeholder="pl. Minta Webshop Kft.")
+            if st.form_submit_button("Ügy létrehozása") and azon.strip():
+                try:
+                    kezelo.uj_ugy(azon.strip(), nev.strip() or "Kitalált Kft.", most().date())
+                    ss.ugy_id, ss.befejezve, ss.magyarazat = azon.strip(), None, None
+                    st.rerun()
+                except ValueError as hiba:
+                    st.error(str(hiba))
+
+    with sb.expander("Idő (emlékeztetők kipróbálásához)"):
+        st.write(f"Szimulált idő: **{magyar_datum(most().date())}** {most():%H:%M}")
+        uj = st.number_input("Eltolás napokban", min_value=0, max_value=120, value=ss.eltolas_nap, step=1)
+        if uj != ss.eltolas_nap:
+            ss.eltolas_nap = int(uj)
+            st.rerun()
+        st.caption("Az 5 munkanapos határidő és az emlékeztetők a munkanaptár szerint számítódnak. "
+                   "E-mail nem megy ki; az esemény itt jelenik meg.")
+        for e in ss.esemenyek:
+            st.info(e)
+
+    if ss.ugy_id is None:
+        return
+    ugy = kezelo.tarolo.betoltes(ss.ugy_id)
+
+    if sb.button("Új belépés ügyfélként", help="Mintha az ügyfél később visszatérne (folytatás, pótlás)."):
+        ss.belepve.discard(ss.ugy_id)
+        ss.befejezve, ss.magyarazat = None, None
+        st.rerun()
+
+    with sb.expander("Értelmezett tények", expanded=False):
+        st.caption("A 4. mérföldkőben ezeket a modell állapítja meg a szabad válaszokból. "
+                   "Ha nincs beállítva, az asszisztens kérdez, és nem hagy ki semmit.")
+        valtozott = False
+        for t in [t for t in TENYEK if t.szint == "ugy"]:
+            valtozott |= teny_valaszto(ugy, t.kulcs, t)
+        for e in ugy.esetek:
+            st.markdown(f"**{e.eset_id} – {e.mezok['eszkoz_neve'].ertek}** ({e.hasznalat_allapota})")
+            if e.hasznalat_allapota == "tervezett":
+                st.caption("Tervezett esetnél nincs értelmezett tény.")
+                continue
+            for t in [t for t in TENYEK if t.szint == "eset"]:
+                valtozott |= teny_valaszto(ugy, f"{e.eset_id}/{t.kulcs}", t)
+        if valtozott:
+            st.rerun()
+
+    with sb.expander("Mentett adatok"):
+        mm = ugy.munkamenet
+        st.markdown(
+            f"- Munkamenet: **{mm.munkamenet_allapota}** (utolsó kérdés: {mm.utolso_kerdes or '–'})\n"
+            f"- Utolsó mentés: {mm.utolso_mentes or '–'}\n"
+            f"- Emlékeztetők: {mm.emlekezteto_1_datuma or '–'} / {mm.emlekezteto_2_datuma or '–'}\n"
+            f"- A hozzáférés megszűnése: {mm.hozzaferes_megszunese or '–'}\n"
+            f"- Összefoglaló megerősítve: {mm.osszefoglalo_megerositve}")
+        if ugy.esetek:
+            st.markdown("**Az esetek mélyítési sorrendje**")
+            for n, e in enumerate(vezerlo.esetek_sorrendje(ugy), 1):
+                st.markdown(f"{n}. {e.eset_id} {e.mezok['eszkoz_neve'].ertek} – "
+                            f"{CSOPORTOK[vezerlo.eset_csoportja(ugy, e)]}")
+        sorok = [{"szint": "vállalkozás", "mező": m, "érték": str(v.ertek), "állapot": v.allapot,
+                  "szó szerint": v.ugyfel_valasza or ""} for m, v in ugy.mezok.items()]
+        for e in ugy.esetek:
+            sorok += [{"szint": e.eset_id, "mező": m, "érték": str(v.ertek), "állapot": v.allapot,
+                       "szó szerint": v.ugyfel_valasza or ""} for m, v in e.mezok.items()
+                      if v.allapot != "nem_kerdeztuk"]
+        st.dataframe(sorok, hide_index=True, width="stretch")
+        tennivalok = vezerlo.tennivalok(ugy)
+        st.markdown(f"**Tennivalók:** {len(tennivalok)}")
+        for t in tennivalok:
+            st.markdown(f"- {t.tipus}: {t.eset_id or ''} {t.szoveg[:80]}")
+        st.download_button("Az ügy letöltése (JSON)", json.dumps(ugy.szotarra(), ensure_ascii=False, indent=2),
+                           file_name=f"{ugy.ugy_azonosito}.json", mime="application/json")
+
+
+def teny_valaszto(ugy, tkulcs: str, t) -> bool:
+    jelenlegi = ugy.ertelmezes.get(tkulcs)
+    if t.tobbes:
+        cimkek = [c for c, _ in t.ertekek]
+        alap = [c for c, k in t.ertekek if jelenlegi and k in jelenlegi]
+        valasztott = st.multiselect(t.leiras, cimkek, default=alap, key=f"teny_{tkulcs}", help=t.hatas)
+        uj = [k for c, k in t.ertekek if c in valasztott] or None
+    else:
+        cimkek = [NINCS] + [c for c, _ in t.ertekek]
+        index = next((i + 1 for i, (_, k) in enumerate(t.ertekek) if k == jelenlegi), 0)
+        valasztott = st.selectbox(t.leiras, cimkek, index=index, key=f"teny_{tkulcs}",
+                                  help=f"{t.hatas}. Ha nincs beállítva: {t.ha_nincs}.")
+        uj = None if valasztott == NINCS else dict(t.ertekek)[valasztott]
+    if uj != jelenlegi:
+        kezelo.ertelmezes_beallitasa(ugy, tkulcs, uj)
+        return True
+    return False
+
+
+# --- ügyfélnézet ---------------------------------------------------------------------------
+
+def rogzit(ugy, lepes: Lepes, valasz: Valasz, kijelzett: str | None = None):
+    """A válasz rögzítése (azonnali mentéssel) és a beszélgetésnaplóba írása."""
+    try:
+        uzenet = vezerlo.rogzit(ugy, lepes, valasz, most())
+    except (LezartKerdes, NincsHozzaferes, ValueError) as hiba:
+        st.error(str(hiba))
+        return
+    kerdes = "\n\n".join([*lepes.bevezeto, lepes.szoveg]) if lepes.tipus not in ("osszefoglalo",) else \
+        "*(az összefoglaló, lásd fent)*"
+    naplo().append(("assistant", kerdes))
+    naplo().append(("user", kijelzett if kijelzett is not None else (valasz.szoveg or "")))
+    if uzenet:
+        naplo().append(("assistant", uzenet))
+        if lepes.tipus in ("lezaras", "potlas_vege"):
+            ss.befejezve = uzenet
+    ss.szamlalo += 1
+    ss.magyarazat = None
+    st.rerun()
+
+
+def nem_ertem_gomb(lepes: Lepes):
+    if lepes.magyarazat and st.form_submit_button("Nem értem a kérdést"):
+        ss.magyarazat = lepes.kulcs
+        st.rerun()
+
+
+def magyarazat(lepes: Lepes):
+    if ss.magyarazat == lepes.kulcs and lepes.magyarazat:
+        st.info(lepes.magyarazat)
+
+
+def ugyfelnezet():
+    st.title("MI-megfelelési asszisztens")
+    if ss.ugy_id is None:
+        st.info("Kezdéshez hozzon létre egy kitalált tesztügyet a bal oldali tesztelői panelen "
+                "(mobilon a bal felső nyíllal nyitható).")
+        return
+    ugy = kezelo.tarolo.betoltes(ss.ugy_id)
+    st.caption(f"Ügyszám: {ugy.ugy_azonosito} · {ugy.vallalkozas_neve} · kitalált tesztadat")
+
+    # az esedékes határidők (lezáratlan munkamenet, emlékeztetők) a szimulált idő szerint
+    for e in kezelo.idozites(ugy, most().date()):
+        ss.esemenyek.append(f"{magyar_datum(e.datum)}: {ESEMENYEK.get(e.tipus, e.tipus)}")
+
+    # visszatérő ügyfél: „Üdvözlöm újra!”
+    if ss.ugy_id not in ss.belepve:
+        ss.belepve.add(ss.ugy_id)
+        folytatas = vezerlo.folytatas_szovege(ugy)
+        if folytatas:
+            naplo().append(("assistant", folytatas))
+
+    for szerep, szoveg in naplo():
+        with st.chat_message(szerep):
+            st.markdown(szoveg)
+
+    if ss.befejezve:
+        st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
+        return
+
+    lepes = vezerlo.kovetkezo(ugy, most())
+    with st.chat_message("assistant"):
+        for b in lepes.bevezeto:
+            st.markdown(b)
+        st.markdown(lepes.szoveg)
+        magyarazat(lepes)
+        lepes_urlap(ugy, lepes)
+
+    if lepes.tipus not in ("vege", "nincs_hozzaferes"):
+        with st.expander("Jogi kérdésem van"):
+            with st.form(kulcs("jogi")):
+                szoveg = st.text_area("Írja le a kérdését. Szó szerint feljegyzem az ügyvédnek.")
+                if st.form_submit_button("Feljegyzés") and szoveg.strip():
+                    valasz = vezerlo.jogi_kerdes(ugy, szoveg.strip(), most(), lepes.eset_id)
+                    naplo().extend([("user", szoveg.strip()), ("assistant", valasz)])
+                    ss.szamlalo += 1
+                    st.rerun()
+
+
+def lepes_urlap(ugy, lepes: Lepes):
+    t = lepes.tipus
+    if t in ("vege", "nincs_hozzaferes"):
+        return
+    if t in ("nyitas", "potlas_belepes"):
+        if st.button("Kezdhetjük", key=kulcs("kezd"), type="primary"):
+            rogzit(ugy, lepes, Valasz("kezdhetjuk", "Kezdhetjük"))
+        return
+    if t == "potlas_vege":
+        if st.button("Befejezés", key=kulcs("vege"), type="primary"):
+            rogzit(ugy, lepes, Valasz(muvelet="tovabb"), kijelzett="")
+        return
+    urlapok = {"zart": zart, "tobbes": tobbes, "szabad": szabad, "igen_nem": igen_nem,
+               "programfelvetel": programfelvetel, "esetfelvetel": esetfelvetel, "fejleszto": fejleszto,
+               "tervezett_felvetel": tervezett_felvetel, "esetlista": esetlista, "iratok": iratok,
+               "intezkedes_iratok": intezkedes_iratok, "jogi_kerdesek": jogi_kerdesek,
+               "osszefoglalo": osszefoglalo, "lezaras": lezaras}
+    urlapok[t](ugy, lepes)
+
+
+def zart(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs)):
+        cimkek = [c for c, _ in lepes.valaszok]
+        valasztott = st.radio("Válasz", cimkek, index=None, label_visibility="collapsed")
+        k1, k2, k3 = st.columns(3)
+        with k1:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with k2:
+            nem_tudom = st.form_submit_button("Nem tudom")
+        with k3:
+            nem_ertem_gomb(lepes)
+    if kuld and valasztott:
+        rogzit(ugy, lepes, Valasz(dict(lepes.valaszok)[valasztott], valasztott))
+    elif kuld:
+        st.warning("Válasszon egy lehetőséget, vagy nyomja meg a „Nem tudom” gombot.")
+    if nem_tudom:
+        rogzit(ugy, lepes, Valasz(nem_tudja=True, szoveg="nem tudom"))
+
+
+def tobbes(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs)):
+        st.caption("Több is választható.")
+        jelolt = [c for c, _ in lepes.valaszok if st.checkbox(c, key=kulcs(f"{lepes.kulcs}_{c}"))]
+        k1, k2, k3 = st.columns(3)
+        with k1:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with k2:
+            nem_tudom = st.form_submit_button("Nem tudom")
+        with k3:
+            nem_ertem_gomb(lepes)
+    if kuld and jelolt:
+        kodok = [dict(lepes.valaszok)[c] for c in jelolt]
+        rogzit(ugy, lepes, Valasz(kodok, ", ".join(jelolt)))
+    elif kuld:
+        st.warning("Jelöljön meg legalább egy lehetőséget, vagy nyomja meg a „Nem tudom” gombot.")
+    if nem_tudom:
+        rogzit(ugy, lepes, Valasz(nem_tudja=True, szoveg="nem tudom"))
+
+
+def szabad(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs)):
+        szoveg = st.text_area("Válasz", label_visibility="collapsed", placeholder="Írja ide a válaszát…")
+        oszlopok = st.columns(4 if lepes.extra.get("nem_gomb") else 3)
+        with oszlopok[0]:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with oszlopok[1]:
+            nem_tudom = st.form_submit_button("Nem tudom")
+        nem = False
+        if lepes.extra.get("nem_gomb"):
+            with oszlopok[2]:
+                nem = st.form_submit_button("Nem")
+        with oszlopok[-1]:
+            nem_ertem_gomb(lepes)
+    if kuld and szoveg.strip():
+        rogzit(ugy, lepes, Valasz(None, szoveg.strip()))
+    elif kuld:
+        st.warning("Írja be a válaszát, vagy nyomja meg a „Nem tudom” gombot.")
+    if nem:
+        rogzit(ugy, lepes, Valasz("nem", "Nem"))
+    if nem_tudom:
+        rogzit(ugy, lepes, Valasz(nem_tudja=True, szoveg="nem tudom"))
+
+
+def igen_nem(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs)):
+        k1, k2, k3, k4 = st.columns(4)
+        with k1:
+            igen = st.form_submit_button("Igen", type="primary")
+        with k2:
+            nem = st.form_submit_button("Nem")
+        with k3:
+            nem_tudom = st.form_submit_button("Nem tudom")
+        with k4:
+            nem_ertem_gomb(lepes)
+    if igen:
+        rogzit(ugy, lepes, Valasz("igen", "Igen"))
+    if nem:
+        rogzit(ugy, lepes, Valasz("nem", "Nem"))
+    if nem_tudom:
+        rogzit(ugy, lepes, Valasz(nem_tudja=True, szoveg="nem tudom"))
+
+
+def _program_urlap(azon: str, gomb: str) -> tuple[bool, str, str]:
+    with st.form(kulcs(azon), clear_on_submit=True):
+        program = st.text_input("A program neve", placeholder="pl. csevegőprogram, könyvelőprogram")
+        cel = st.text_input("Mire használják?", placeholder="pl. levélírásra")
+        return st.form_submit_button(gomb, type="primary"), program, cel
+
+
+def programfelvetel(ugy, lepes):
+    felvett = lepes.extra.get("felvett", [])
+    if felvett:
+        st.markdown("Felírtam: " + "; ".join(
+            f"{ugy.eset(e).mezok['eszkoz_neve'].ertek} – {ugy.eset(e).mezok['felhasznalasi_cel'].ertek}"
+            for e in felvett))
+    st.caption(lepes.extra.get("segitseg", ""))
+    meglevok = [(e, p, c) for e, p, c in lepes.extra.get("meglevok", []) if e not in felvett]
+    if meglevok:
+        with st.form(kulcs(f"{lepes.kulcs}_meglevo")):
+            st.markdown("**Ha egy már felírt programról van szó, válassza ki itt:**")
+            valasztott = st.selectbox("Már felírt program", [f"{e}: {p} – {c}" for e, p, c in meglevok],
+                                      index=None, placeholder="Válasszon…", label_visibility="collapsed")
+            if st.form_submit_button("Ez az, már említettem") and valasztott:
+                eset_id = valasztott.split(":")[0]
+                rogzit(ugy, lepes, Valasz(muvelet="meglevo", szoveg=valasztott, adatok={"eset_id": eset_id}))
+        st.markdown("**Ha új program, írja be:**")
+    hozzaad, program, cel = _program_urlap(lepes.kulcs, "Felírom")
+    if hozzaad:
+        if program.strip() and cel.strip():
+            rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{program.strip()} – {cel.strip()}",
+                                      adatok={"program": program, "cel": cel}))
+        else:
+            st.warning("Adja meg a program nevét, és azt is, mire használják.")
+    if st.button("Nincs több", key=kulcs("nincs_tobb")):
+        rogzit(ugy, lepes, Valasz(muvelet="kesz", szoveg="nincs több"))
+
+
+def esetfelvetel(ugy, lepes):
+    st.caption(f"Program: **{lepes.extra.get('program')}**")
+    hianyzo = lepes.extra.get("hianyzo")  # pótláskor csak a korábban „nem tudom” rész
+    with st.form(kulcs(lepes.kulcs)):
+        program = lepes.extra.get("program", "") if hianyzo else \
+            st.text_input("A program pontos neve", value=lepes.extra.get("program", ""))
+        csomag, csomag_nt, hozzaferes = "", False, "–"
+        if not hianyzo or "elofizetesi_konstrukcio" in hianyzo:
+            csomag = st.text_input("A csomag vagy előfizetés neve", help=lepes.extra.get("csomag_pontosito"))
+            csomag_nt = st.checkbox("A csomag nevét nem tudom")
+        cimkek = [c for c, _ in lepes.valaszok] + ["nem tudom"]
+        if not hianyzo or "hozzaferes_modja" in hianyzo:
+            hozzaferes = st.radio("Hogyan érik el?", cimkek, index=None)
+        k1, k2 = st.columns(2)
+        with k1:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with k2:
+            nem_ertem_gomb(lepes)
+    if kuld:
+        kell_csomag = not hianyzo or "elofizetesi_konstrukcio" in hianyzo
+        if not hozzaferes or (kell_csomag and not csomag.strip() and not csomag_nt):
+            st.warning("Adja meg a csomag nevét (vagy jelölje, hogy nem tudja), és válassza ki a hozzáférés módját.")
+            return
+        adatok = {"program": program, "csomag": csomag, "csomag_nem_tudja": csomag_nt}
+        if hozzaferes == "–":
+            pass
+        elif hozzaferes == "nem tudom":
+            adatok["hozzaferes_nem_tudja"] = True
+        else:
+            adatok["hozzaferes"] = dict(lepes.valaszok)[hozzaferes]
+        rogzit(ugy, lepes, Valasz(adatok=adatok), kijelzett=f"{program}; {csomag or 'nem tudom'}; {hozzaferes}")
+
+
+def fejleszto(ugy, lepes):
+    hianyzo = lepes.extra.get("hianyzo")
+    with st.form(kulcs(lepes.kulcs)):
+        f, f_nt, a, a_nt = "", False, "", False
+        if not hianyzo or "fejleszto" in hianyzo:
+            f = st.text_input("Ki fejlesztette?")
+            f_nt = st.checkbox("Nem tudom, ki fejlesztette")
+        if not hianyzo or "alapmodell_szolgaltato" in hianyzo:
+            a = st.text_input("Melyik szolgáltató MI-jére épül, milyen hozzáféréssel?")
+            a_nt = st.checkbox("Nem tudom, melyik szolgáltatóra épül")
+        k1, k2 = st.columns(2)
+        with k1:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with k2:
+            nem_ertem_gomb(lepes)
+    if kuld:
+        rogzit(ugy, lepes, Valasz(adatok={"fejleszto": f, "fejleszto_nem_tudja": f_nt or not f.strip(),
+                                          "alapmodell_szolgaltato": a,
+                                          "alapmodell_szolgaltato_nem_tudja": a_nt or not a.strip()}),
+               kijelzett=f"{f or 'nem tudom'}; {a or 'nem tudom'}")
+
+
+def tervezett_felvetel(ugy, lepes):
+    st.caption(lepes.extra.get("idopont_kerdes", ""))
+    with st.form(kulcs(lepes.kulcs), clear_on_submit=True):
+        cel = st.text_input("Mire használnák?")
+        program = st.text_input("A program neve (ha már tudják)", placeholder="még nincs kiválasztva")
+        allapot = st.radio("Hol tart a döntés?", [c for c, _ in lepes.valaszok] + ["nem tudom"], index=None)
+        idopont = st.text_input("Mikorra tervezik?")
+        hozzaad = st.form_submit_button("Felírom", type="primary")
+    if hozzaad and cel.strip():
+        adatok = {"cel": cel, "program": program, "idopont": idopont}
+        if allapot == "nem tudom":
+            adatok["bevezetes_nem_tudja"] = True
+        elif allapot:
+            adatok["bevezetes"] = dict(lepes.valaszok)[allapot]
+        rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{cel}; {program}; {allapot or ''}; {idopont}",
+                                  adatok=adatok))
+    if st.button("Nincs több", key=kulcs("nincs_tobb_terv")):
+        rogzit(ugy, lepes, Valasz(muvelet="kesz", szoveg="nincs több"))
+
+
+def esetlista(ugy, lepes):
+    if st.button("Igen, jól látja" if not lepes.extra.get("ures") else "Igen, jól érti",
+                 key=kulcs("lista_ok"), type="primary"):
+        rogzit(ugy, lepes, Valasz(muvelet="rendben", szoveg="igen"))
+    felvett = [e for e in ugy.esetek]
+    if felvett:
+        with st.expander("Javítanék vagy törölnék egy felírt programot"):
+            with st.form(kulcs(f"{lepes.kulcs}_javit")):
+                valasztott = st.selectbox(
+                    "Melyik?", [e.eset_id for e in felvett], index=None, placeholder="Válasszon…",
+                    format_func=lambda i: f"{ugy.eset(i).mezok['eszkoz_neve'].ertek} – "
+                                          f"{ugy.eset(i).mezok['felhasznalasi_cel'].ertek or ''}")
+                uj_program = st.text_input("Helyesen a program neve (ha javítaná)")
+                uj_cel = st.text_input("Helyesen: mire használják (ha javítaná)")
+                k1, k2 = st.columns(2)
+                with k1:
+                    javit = st.form_submit_button("Javítom")
+                with k2:
+                    torol = st.form_submit_button("Töröljük, ezt kétszer írtam fel / nem használjuk")
+            if javit and valasztott and (uj_program.strip() or uj_cel.strip()):
+                rogzit(ugy, lepes, Valasz(muvelet="javit", szoveg=f"javítás: {uj_program} {uj_cel}".strip(),
+                                          adatok={"eset_id": valasztott, "program": uj_program, "cel": uj_cel}))
+            if torol and valasztott:
+                rogzit(ugy, lepes, Valasz(muvelet="torol", szoveg=f"törlés: {ugy.eset(valasztott).mezok['eszkoz_neve'].ertek}",
+                                          adatok={"eset_id": valasztott}))
+    with st.expander("Még hozzátennék egy jelenleg használt programot"):
+        hozzaad, program, cel = _program_urlap(f"{lepes.kulcs}_uj", "Felírom")
+        if hozzaad and program.strip() and cel.strip():
+            rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{program.strip()} – {cel.strip()}",
+                                      adatok={"program": program, "cel": cel}))
+        elif hozzaad:
+            st.warning("Adja meg a program nevét, és azt is, mire használják.")
+    with st.expander("Még hozzátennék egy tervezett bevezetést"):
+        with st.form(kulcs(f"{lepes.kulcs}_terv"), clear_on_submit=True):
+            cel = st.text_input("Mire használnák?")
+            program = st.text_input("A program neve (ha már tudják)")
+            allapot = st.radio("Hol tart a döntés?", [c for c, _ in lepes.valaszok] + ["nem tudom"], index=None)
+            idopont = st.text_input("Mikorra tervezik?")
+            if st.form_submit_button("Felírom") and cel.strip():
+                adatok = {"cel": cel, "program": program, "idopont": idopont}
+                if allapot == "nem tudom":
+                    adatok["bevezetes_nem_tudja"] = True
+                elif allapot:
+                    adatok["bevezetes"] = dict(lepes.valaszok)[allapot]
+                rogzit(ugy, lepes, Valasz(muvelet="hozzaad_tervezett", szoveg=f"{cel}; {program}", adatok=adatok))
+
+
+def iratok(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs)):
+        valaszok = {}
+        program = ugy.eset(lepes.eset_id).mezok["eszkoz_neve"].ertek if lepes.eset_id else None
+        for nev, _ in lepes.extra["iratok"]:
+            felirat = f"{program}: {nev}" if program and not lepes.extra.get("potlas") else nev[0].upper() + nev[1:]
+            valaszok[nev] = st.radio(felirat, [c for c, _ in IRAT_VALASZOK], index=None,
+                                     horizontal=True, key=kulcs(f"{lepes.kulcs}_{nev}"))
+        k1, k2 = st.columns(2)
+        with k1:
+            kuld = st.form_submit_button("Válasz", type="primary")
+        with k2:
+            nem_ertem_gomb(lepes)
+    if kuld:
+        if any(v is None for v in valaszok.values()):
+            st.warning("Minden iratnál válasszon: megvan, nincs vagy nem tudom.")
+            return
+        kodok = dict(IRAT_VALASZOK)
+        rogzit(ugy, lepes, Valasz(adatok={n: kodok[v] for n, v in valaszok.items()}),
+               kijelzett="; ".join(f"{n}: {v}" for n, v in valaszok.items()))
+
+
+def intezkedes_iratok(ugy, lepes):
+    felvett = ugy.lepesek.get(lepes.kulcs, {}).get("iratok", [])
+    for i in felvett:
+        st.markdown(f"- {i['megnevezes']}: {dict((k, c) for c, k in IRAT_VALASZOK)[i['allapot']]}")
+    with st.form(kulcs(lepes.kulcs), clear_on_submit=True):
+        nev = st.text_input("Az írásos anyag megnevezése", placeholder="pl. belső szabályzat a csevegőprogramról")
+        allapot = st.radio("Megvan Önöknél?", [c for c, _ in IRAT_VALASZOK], index=None, horizontal=True)
+        hozzaad = st.form_submit_button("Felírom", type="primary")
+    if hozzaad and nev.strip() and allapot:
+        rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{nev}: {allapot}",
+                                  adatok={"megnevezes": nev, "allapot": dict(IRAT_VALASZOK)[allapot]}))
+    if st.button("Nincs (több) írásos anyag", key=kulcs("nincs_irat")):
+        rogzit(ugy, lepes, Valasz(muvelet="kesz", szoveg="nincs több"))
+
+
+def jogi_kerdesek(ugy, lepes):
+    with st.form(kulcs(lepes.kulcs), clear_on_submit=True):
+        szoveg = st.text_area("Kérdése az ügyvédnek")
+        programok = ["–"] + [f"{e.eset_id}: {e.mezok['eszkoz_neve'].ertek}" for e in ugy.esetek]
+        program = st.selectbox("Melyik programhoz kapcsolódik? (ha valamelyikhez)", programok)
+        hozzaad = st.form_submit_button("Feljegyzés", type="primary")
+    if hozzaad and szoveg.strip():
+        rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=szoveg.strip(),
+                                  adatok={"eset_id": None if program == "–" else program.split(":")[0]}))
+    if st.button("Nincs több kérdésem", key=kulcs("nincs_kerdes")):
+        rogzit(ugy, lepes, Valasz(muvelet="kesz", szoveg="nincs több kérdésem"))
+
+
+def osszefoglalo(ugy, lepes):
+    k1, k2 = st.columns(2)
+    with k1:
+        if st.button("Rendben", key=kulcs("rendben"), type="primary"):
+            rogzit(ugy, lepes, Valasz(muvelet="rendben", szoveg="rendben"))
+    with k2:
+        if st.button("Most nincs időm átnézni", key=kulcs("kihagy")):
+            rogzit(ugy, lepes, Valasz(muvelet="kihagy", szoveg="most nincs időm"))
+    with st.expander("Javítanék valamit"):
+        lehetosegek = [(None, m) for m in VALLALKOZAS_MEZOK if ugy.mezok[m].allapot != "nem_kerdeztuk"]
+        for e in ugy.esetek:
+            lehetosegek += [(e.eset_id, m) for m in ESET_MEZOK if e.mezok[m].allapot != "nem_kerdeztuk"]
+        with st.form(kulcs("javitas")):
+            valasztott = st.selectbox("Mit javítana?", range(len(lehetosegek)),
+                                      format_func=lambda i: f"{lehetosegek[i][0] or 'vállalkozás'}: {lehetosegek[i][1]}")
+            szoveg = st.text_input("A helyes válasz, a saját szavaival")
+            if st.form_submit_button("Javítom") and szoveg.strip() and lehetosegek:
+                eset_id, mezo = lehetosegek[valasztott]
+                adatok = {"mezo": mezo, "eset_id": eset_id}
+                rogzit(ugy, lepes, Valasz(muvelet="javitas", szoveg=szoveg.strip(), adatok=adatok),
+                       kijelzett=f"Javítás ({mezo}): {szoveg.strip()}")
+            st.caption("Zárt értékű mezőnél (pl. létszám) a javítás szó szerint rögzül, az ügyvéd látja; "
+                       "a 4. mérföldkőben a modell rendeli az értékhez.")
+
+
+def lezaras(ugy, lepes):
+    if st.button("Igen, lezárhatja", key=kulcs("lezar"), type="primary"):
+        rogzit(ugy, lepes, Valasz(muvelet="lezar", szoveg="igen"))
+    with st.expander("Még kiegészítenék egy programmal"):
+        hozzaad, program, cel = _program_urlap(f"{lepes.kulcs}_kieg", "Felírom")
+        if hozzaad and program.strip():
+            rogzit(ugy, lepes, Valasz(muvelet="kiegeszit", szoveg=f"{program.strip()} – {cel.strip()}",
+                                      adatok={"program": program, "cel": cel}))
+
+
+tesztelo_panel()
+ugyfelnezet()

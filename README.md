@@ -17,7 +17,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 |---|---|---|
 | 1 | A kérdésbank adatfájllá alakítása, szövegellenőrzéssel | kész |
 | 2 | Adatmodell és tárolás (mentés minden válasz után, lezáratlan munkamenet, munkanaptár) | kész |
-| 3 | Modell nélküli változat (a „B” változat vezérlése) | következik |
+| 3 | Modell nélküli változat (a „B” változat vezérlése), kipróbálható Streamlit-felület | jóváhagyásra vár |
 | 4 | A modell bekötése („B”, majd „A” változat) | – |
 | 5 | Kimenetek: tennivalólista, munkaanyag, jelzéskatalógus | – |
 | 6 | Ügyvédi felület | – |
@@ -34,7 +34,8 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 | `konfiguracio/` | évente frissítendő beállítások (munkanaptár: áthelyezett pihenőnapok és munkanapok) |
 | `eszkozok/` | segédprogramok (a kérdésbank átalakítása, áttekintő táblázat) |
 | `tesztek/` | automatikus ellenőrzések |
-| `dokumentacio/` | generált áttekintések |
+| `dokumentacio/` | generált áttekintések; a kipróbálás leírása (`kiprobalas.md`) |
+| `app.py` | a Streamlit-felület (ügyfélnézet és tesztelői panel) |
 
 ## Használat
 
@@ -45,7 +46,17 @@ pip install -r requirements.txt
 python eszkozok/kerdesbank_atalakito.py   # forras/kerdesek.md -> kerdesbank/kerdesbank.yaml
 python eszkozok/attekintes.py             # áttekintő táblázat a dokumentacio/ mappába
 python -m pytest                          # ellenőrzések
+streamlit run app.py                      # a felület (3. mérföldkő)
 ```
+
+### A felület kipróbálása
+
+Telepítés nélkül a Streamlit Community Cloudon; a lépések és a kipróbálási ötletek: [`dokumentacio/kiprobalas.md`](dokumentacio/kiprobalas.md). A felület modell nélkül fut, API-kulcs nem kell; csak kitalált tesztadattal használható.
+
+### A vezérlés felépítése
+
+- `asszisztens/vezerlo.py`: a „B” változat vezérlése. A mentett adatokból számítja ki a következő kérdést (ezért megszakítás után pontosan ott folytatódik), alkalmazza a feltételeket, az esetek csoportsorrendjét és a rövid utat.
+- Ahol egy feltétel szabad szöveg értelmezésén múlik, a vezérlő az **értelmezett tények** rétegéből olvas (`TENYEK`, 14 tény). A 3. mérföldkőben ezeket a tesztelői panelen lehet beállítani, a 4.-ben a modell tölti ki. Beállítatlan ténynél a vezérlő kérdez, és nem hagy ki semmit.
 
 ### A kérdésbank módosítása
 
