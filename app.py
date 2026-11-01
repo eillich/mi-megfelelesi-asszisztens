@@ -79,6 +79,19 @@ def kulcs(nev: str) -> str:
 
 # --- tesztelői panel (oldalsáv) ------------------------------------------------------------
 
+MEGEROSITVE = {True: "igen", False: "nem"}
+
+
+def esedekes_esemenyek():
+    """Az esedékes határidők (lezáratlan munkamenet, emlékeztetők) a szimulált idő szerint. A panel előtt
+    fut, hogy az esemény és az új állapot már ugyanabban a megjelenítésben látsszon."""
+    if ss.ugy_id is None:
+        return
+    ugy = kezelo.tarolo.betoltes(ss.ugy_id)
+    for e in kezelo.idozites(ugy, most().date()):
+        ss.esemenyek.append(f"Esemény ({magyar_datum(e.datum)}): {ESEMENYEK.get(e.tipus, e.tipus)}")
+
+
 def tesztelo_panel():
     sb = st.sidebar
     sb.title("Tesztelői panel")
@@ -147,7 +160,7 @@ def tesztelo_panel():
             f"- Utolsó mentés: {mm.utolso_mentes or '–'}\n"
             f"- Emlékeztetők: {mm.emlekezteto_1_datuma or '–'} / {mm.emlekezteto_2_datuma or '–'}\n"
             f"- A hozzáférés megszűnése: {mm.hozzaferes_megszunese or '–'}\n"
-            f"- Összefoglaló megerősítve: {mm.osszefoglalo_megerositve}")
+            f"- Összefoglaló megerősítve: {MEGEROSITVE.get(mm.osszefoglalo_megerositve, '–')}")
         if ugy.esetek:
             st.markdown("**Az esetek mélyítési sorrendje**")
             for n, e in enumerate(vezerlo.esetek_sorrendje(ugy), 1):
@@ -228,10 +241,6 @@ def ugyfelnezet():
         return
     ugy = kezelo.tarolo.betoltes(ss.ugy_id)
     st.caption(f"Ügyszám: {ugy.ugy_azonosito} · {ugy.vallalkozas_neve} · kitalált tesztadat")
-
-    # az esedékes határidők (lezáratlan munkamenet, emlékeztetők) a szimulált idő szerint
-    for e in kezelo.idozites(ugy, most().date()):
-        ss.esemenyek.append(f"{magyar_datum(e.datum)}: {ESEMENYEK.get(e.tipus, e.tipus)}")
 
     # visszatérő ügyfél: „Üdvözlöm újra!”
     if ss.ugy_id not in ss.belepve:
@@ -611,5 +620,6 @@ def lezaras(ugy, lepes):
                                       adatok={"program": program, "cel": cel}))
 
 
+esedekes_esemenyek()
 tesztelo_panel()
 ugyfelnezet()

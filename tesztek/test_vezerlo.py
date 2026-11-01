@@ -630,3 +630,13 @@ def test_teruleti_programfelvetel_nyitva_marad_tobb_programhoz(kornyezet):
     assert v.kovetkezo(ugy, f.most).kulcs == "2.3/programok"
     v.rogzit(ugy, v.kovetkezo(ugy, f.most), kesz(), f.most)
     assert v.kovetkezo(ugy, f.most).kulcs == "E2/2.E.1"
+
+
+def test_az_osszefoglaloban_nem_duplazodik_az_irasjel(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"1.6": Valasz(None, "Kerti bútorokat árulunk."),
+                                 "2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra"))})
+    f.amig(lambda f: v.kovetkezo(f.ugy, f.most).kulcs != "5.3")
+    szoveg = v.kovetkezo(ugy, f.most).szoveg
+    assert "Kerti bútorokat árulunk; ügyfelek" in szoveg
+    assert ".." not in szoveg and ".;" not in szoveg and "; –." not in szoveg
