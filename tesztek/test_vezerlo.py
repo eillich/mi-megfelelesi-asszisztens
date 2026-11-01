@@ -523,3 +523,20 @@ def test_a_4_1_nem_valasza_utan_nincs_iratkerdes_a_4_2_iratneve(kornyezet):
     lepes = next(lepes for lepes in f.lepesek if lepes.kulcs == "4.2")
     assert lepes.szoveg == "Az elején említette a(z) kérdőívet. Megvan Önöknél?"
     assert [(d.megnevezes, d.allapot) for d in ugy.dokumentumok] == [("kérdőív", "atadando")]
+
+
+def test_teruleti_programfelvetel_nyitva_marad_tobb_programhoz(kornyezet):
+    """Hiba Éva kipróbálásából (2026-11-01): a 2.3-nál felvett program 2.E-je megelőzte a terület
+    programfelvételét, így a „Felírom” után nem lehetett második programot felvenni."""
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.1": igen(), "2.1/programok": lista(("csevegőprogram", "levélírásra")),
+                                 "2.3": igen()})
+    f.amig(lambda f: v.kovetkezo(f.ugy, f.most).kulcs != "2.3/programok")
+    lepes = v.kovetkezo(ugy, f.most)
+    v.rogzit(ugy, lepes, program("ChatGPT", "hirdetésszövegekhez"), f.most)
+    assert v.kovetkezo(ugy, f.most).kulcs == "2.3/programok"
+    lepes = v.kovetkezo(ugy, f.most)
+    v.rogzit(ugy, lepes, program("képkészítő", "hirdetésképekhez"), f.most)
+    assert v.kovetkezo(ugy, f.most).kulcs == "2.3/programok"
+    v.rogzit(ugy, v.kovetkezo(ugy, f.most), kesz(), f.most)
+    assert v.kovetkezo(ugy, f.most).kulcs == "E2/2.E.1"

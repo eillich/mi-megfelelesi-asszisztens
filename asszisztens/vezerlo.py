@@ -319,7 +319,8 @@ class Vezerlo:
             yield self._igen_nem(terulet)
             if self._rekord(ugy, terulet).get("ertek") == "igen":
                 yield self._programfelvetel(ugy, terulet)
-            yield from self._rovid_esetfelvetel(ugy, most)
+            # a 2.E csak az ezen a területen felvett programokra, a terület programfelvételének lezárása után
+            yield from self._rovid_esetfelvetel(ugy, most, {terulet})
         yield self._igen_nem("2.10")
         if self._rekord(ugy, "2.10").get("ertek") == "igen":
             yield self._tervezett_felvetel()
@@ -358,11 +359,14 @@ class Vezerlo:
 
     # --- 2. modul ---------------------------------------------------------------
 
-    def _rovid_esetfelvetel(self, ugy: Ugy, most: datetime):
-        """2.E: minden új (jelenlegi) programnál egyszer; ugyanannál a programnál átveszi a korábbi választ."""
+    def _rovid_esetfelvetel(self, ugy: Ugy, most: datetime, teruletek: set[str] | None = None):
+        """2.E: minden új (jelenlegi) programnál egyszer; ugyanannál a programnál átveszi a korábbi választ.
+        `teruletek`: csak az ezeken a területeken felvett programok (None: mind, pl. a 2.11 kiegészítései)."""
         b = self.bank
         for eset in ugy.esetek:
             if eset.hasznalat_allapota != "jelenlegi":
+                continue
+            if teruletek is not None and eset.feltarasi_terulet not in teruletek:
                 continue
             e = eset.eset_id
             elozo = self._ugyanaz_a_program(ugy, eset)
