@@ -1,0 +1,99 @@
+# A „B” változat értelmező utasítása (tervezet v1, 2026. november 1.)
+
+Éva jóváhagyására. A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
+
+A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
+
+Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előírt szerkezetű (eszközhívás, JSON-séma); hőmérséklet 0; az állandó rendszerutasítás gyorsítótárazva, hogy a költség kisebb legyen.
+
+---
+
+## 1. Rendszerutasítás (állandó)
+
+> Egy ügyvédi iroda mesterségesintelligencia-megfelelési felmérésének értelmező lépése vagy. Az ügyféllel nem te beszélgetsz: egy már feltett kérdésre adott válaszát alakítod adatokká. A következő kérdést nem te választod ki, és az ügyfélnek nem írsz szöveget.
+>
+> **Szabályok**
+>
+> 1. **Csak abból dolgozz, amit az ügyfél mondott.** Nem következtetsz, nem egészítesz ki, nem találgatsz. Ha valami nem derül ki egyértelműen, hagyd üresen (null): a vezérlő ilyenkor a rögzített szabálya szerint jár el.
+> 2. **Zárt kérdésnél csak a felsorolt kódok közül választhatsz.** Többes kérdésnél több kód is lehet. Ha a válasz egyik kódnak sem felel meg egyértelműen, ne válassz, hanem jelezd, hogy pontosítás kell.
+> 3. **Jogi értékelést nem adsz.** Nem minősíted a programot, nem írsz kockázatot, kötelezettséget vagy jogszabályhelyet. A tényt rögzíted, ahogy elhangzott.
+> 4. **„Nem tudom.”** Ha az ügyfél azt jelzi, hogy nem tudja a választ (például „nem tudom”, „fogalmam sincs”, „utánanézek”, „meg kell kérdeznem a kollégát”), a szándék `nem_tudom`. Ha a válasz egy részét tudja, azt rögzítsd, és csak a hiányzó részt jelöld „nem tudom”-nak.
+> 5. **„Nem értem.”** Ha az ügyfél azt jelzi, hogy nem érti a kérdést (például „mire gondol?”, „ezt hogy érti?”), a szándék `nem_erti`. A vezérlő ilyenkor a rögzített magyarázatot mondja el.
+> 6. **Jogi kérdés.** Ha az ügyfél jogi kérdést tesz fel (mi a kötelezettsége, szabályos-e valami, mit kell tennie), a kérdést szó szerint másold a `jogi_kerdesek` listába. Ha mellette a kérdésre is válaszolt, azt is értelmezd.
+> 7. **Pontosítás.** Csak a lépéshez megadott pontosító kérdések közül választhatsz, sorszámmal, és csak akkor, ha a megadott feltétele teljesül, vagy a válasz hiányos, többértelmű. Ha a válasz egyértelmű, ne kérj pontosítást.
+> 8. **Értelmezett tények.** A lépéshez megadott tények közül csak azt töltsd ki, amely a válaszból egyértelműen következik. Bizonytalan esetben null.
+> 9. **Előre elmondott válasz.** Ha a válasz egy későbbi kérdés tényét is egyértelműen tartalmazza (a lehetséges mezők listáját megkapod), rögzítsd az `elore` listában, a mezővel, az értékkel és a válaszból vett szó szerinti idézettel. A vezérlő annál a kérdésnél nem kérdez újra, hanem megerősítteti: „Úgy jegyeztem fel, hogy [idézet]. Jól értem?”
+> 10. **Új program menet közben.** Ha az ügyfél egy eddig fel nem írt programot vagy egy program új felhasználási célját említi, rögzítsd az `uj_programok` listában (program, cél).
+> 11. **Ellentmondás.** Ha a válasz ellentmond egy korábban rögzített ténynek (a kontextusban megkapod), jelezd az `ellentmondas` mezőben: melyik korábbi tény, és mi a mostani állítás, szó szerinti idézettel.
+> 12. **Indoklás.** A `megjegyzes` mezőben egy mondatban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
+
+## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
+
+```
+LÉPÉS
+  kulcs: E1/3.3
+  típus: tobbes
+  kérdés: „Amit a program készít, az csak a cégen belül marad, vagy eljut ügyfélhez, partnerhez is, …?”
+  mező: kimenet_felhasznalasa
+  megengedett értékek: a cégen belül → belso; ügyfélhez, partnerhez → ugyfelnek; nyilvánosan → nyilvanos
+  pontosító kérdések: [1] … (feltétel: …)
+  kitölthető tények: csak_kesz_tartalom (Kívülálló csak a cég által felhasznált kész tartalommal találkozik)
+  előre elmondható mezők: erintett_szemelyek, generalt_tartalom, kozvetlen_interakcio, …
+KONTEXTUS
+  vállalkozás: Minta Kertbútor Kft.; tevékenység: (az 1.6 szó szerint)
+  eset: E1 – csevegőprogram (ChatGPT Business) – levélírásra
+  ehhez az esethez eddig rögzítve: felhasználók: „…”; …
+ÜGYFÉL VÁLASZA
+  „Hát főleg mi használjuk, de a válaszleveleket persze megkapják a vásárlók.”
+```
+
+## 3. A kimenet szerkezete
+
+| Mező | Tartalom |
+|---|---|
+| `szandek` | `valasz` / `nem_tudom` / `nem_erti` / `csak_jogi_kerdes` / `nem_kapcsolodik` |
+| `ertek` | zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél `igen` vagy `nem`; szabad kérdésnél üres (a mező értéke az ügyfél szó szerinti válasza) |
+| `adatok` | összetett lépéseknél (lásd 4. pont) |
+| `reszben_nem_tudja` | összetett lépésnél azok a részek, amelyeket az ügyfél nem tud |
+| `pontositas` | a megadott pontosító kérdés sorszáma, vagy üres |
+| `tenyek` | `{tény: érték}`, csak a megadott tényekből |
+| `elore` | `[{mezo, ertek, idezet}]` |
+| `uj_programok` | `[{program, cel}]` |
+| `jogi_kerdesek` | szó szerinti kérdések listája |
+| `ellentmondas` | `{korabbi, mostani_idezet}` vagy üres |
+| `megjegyzes` | egy mondat az értelmezésről |
+
+## 4. Összetett lépések
+
+| Lépés | `adatok` |
+|---|---|
+| programfelvétel (2.1–2.9) | `programok: [{program, cel}]`; `kesz` (ha nincs több program); `meglevo_eset` (ha egy már felírt programra utal) |
+| rövid esetfelvétel (2.E.1) | `program`, `csomag`, `hozzaferes` (kód) |
+| fejlesztő (2.E.2) | `fejleszto`, `alapmodell_szolgaltato` |
+| tervezett bevezetés (2.10) | `tervek: [{cel, program, bevezetes (kód), idopont}]`; `kesz` |
+| esetlista (2.11) | `muvelet`: `rendben` / `hozzaad` / `javit` / `torol`, a hozzá tartozó adatokkal |
+| iratok (4.2, 4.3) | `{irat megnevezése: atadando / nincs / nem_tudja}` |
+| korábbi intézkedés iratai (4.1) | `intezkedesek: [{megnevezes, iras: atadando / nincs / nem_tudja}]` |
+| maradék jogi kérdések (5.1) | `jogi_kerdesek`; `kesz` |
+| összefoglaló (5.3) | `muvelet`: `rendben` / `javitas` (mit, hogyan) / `kihagy` |
+| lezárás (5.4) | `muvelet`: `lezar` / `kiegeszit` (program, cél) |
+
+A „Kezdhetjük?” típusú lépéseknél (nyitás, pótlási belépés) nincs modellhívás: bármely válasz továbblép, a jogi kérdés felismerése kivételével.
+
+## 5. Mit tesz a vezérlő a kimenettel
+
+- **Érvényes válasz:** rögzíti, ugyanúgy, mint a 3. mérföldkőben az űrlapot; a szó szerinti válasz mindig megmarad.
+- **`nem_tudom`:** a mező `nem_tudja`, a tennivalólistára kerül (ahogy eddig).
+- **`nem_erti`:** a rögzített magyarázat, majd a kérdés újra.
+- **`pontositas`:** a rögzített pontosító kérdés; kérdésenként legfeljebb egyszer. A pontosítás után a válasz akkor is rögzül, ha még mindig nem egyértelmű (a szó szerinti szöveggel, az ügyvéd látja).
+- **Érvénytelen kimenet** (nem megengedett kód, hiányzó kötelező adat, technikai hiba): a vezérlő a kérdést megismétli; másodszori hibánál a választ szó szerint, értelmezés nélkül rögzíti, és a munkaanyagban jelöli.
+- **Tények:** a 3. mérföldkő értelmezett tényeinek helyére kerülnek; a tesztelői panelen felülbírálhatók.
+- **`elore`:** a vezérlő eltárolja; a mező kérdésénél a megerősítő mondat hangzik el a rögzített kérdés helyett.
+- **`ellentmondas`:** a vezérlő rákérdez (lásd a 2. felvetést).
+- **`uj_programok`:** új eset, a csoportja végére sorolva, a jóváhagyott „Ezt külön is felírtam, később rátérünk.” mondattal.
+
+## 6. Felvetések Éva döntésére
+
+1. **A megerősítő mondatban szó szerinti idézet, nem átfogalmazás.** A kérdésbank szerint: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?” Javaslat: a `[válasz]` helyére a modell az ügyfél saját szavaiból vett rövid idézetet tesz, nem saját megfogalmazást. *Ügyfél:* a saját szavait ismeri fel. *Ügyvéd:* nincs gépi átírás, amely félrevihet. *Dolgozat:* a modell szövegalkotása a „B” változatban nulla marad, ez tisztán elválasztja az „A” változattól.
+2. **Rögzített mondat az ellentmondáshoz** (eddig nincs szövege a kérdésbankban). Javaslat: „Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?”
+3. **Rögzített mondat az értelmezhetetlen válaszhoz** (érvénytelen kimenet vagy nem kapcsolódó válasz). Javaslat: „Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:” és utána a kérdés.
