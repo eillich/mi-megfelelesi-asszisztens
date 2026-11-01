@@ -1220,7 +1220,9 @@ class Vezerlo:
         bekezdesek = [b for b in keret.split("\n\n") if b.strip()]
         bevezeto, zaro = bekezdesek[0], bekezdesek[-1]
         m = ugy.mezok
-        sz = self._mezo_szovege
+
+        def sz(mezo, ertek):
+            return self._mezo_szovege(mezo, ertek).strip() or "–"
         kapcsolt = ""
         if m["kapcsolt_vallalkozas"].allapot != "nem_kerdeztuk":
             kapcsolt = f"kapcsolt vállalkozás: {sz('kapcsolt_vallalkozas', m['kapcsolt_vallalkozas'])}; "
@@ -1260,14 +1262,16 @@ class Vezerlo:
             bevezeto,
             vallalkozas,
             "**Jelenleg használt programok** (programonként):\n\n" + ("\n\n".join(programok) if programok else "–"),
-            "**Tervezett bevezetések:** " + ("; ".join(tervezett) if tervezett else "–") + ".",
-            f"**Korábbi intézkedések és iratok:** {sz('korabbi_intezkedes', m['korabbi_intezkedes'])}; "
-            + ("; ".join(iratok) if iratok else "–") + ".",
+            "**Tervezett bevezetések:** " + ("; ".join(tervezett) + "." if tervezett else "–"),
+            "**Korábbi intézkedések és iratok:** " + "; ".join(
+                [sz('korabbi_intezkedes', m['korabbi_intezkedes'])] + iratok) + ".",
             "**Az ügyvédnek feltett kérdései:** " + (" ".join(kerdesek) if kerdesek else "–"),
             f"**A tanácsadás:** {sz('tanacsadas_formaja', m['tanacsadas_formaja'])}.",
             zaro,
         ]
-        return "\n\n".join(reszek)
+        # a szó szerinti válasz saját írásjele ne duplázódjon a keret írásjelével („..”, „.;”, „?.”)
+        szoveg = re.sub(r"\.(\*\*)?;", r"\1;", "\n\n".join(reszek))
+        return re.sub(r"([.?!])(\*\*)?\.", r"\1\2", szoveg)
 
     # --- belső segédek --------------------------------------------------------------
 

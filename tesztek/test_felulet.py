@@ -173,3 +173,10 @@ def test_esetlistan_torolheto_a_ketszer_felirt_program(at):
     assert not at.exception
     ugy, lepes = aktualis(at)
     assert ugy.esetek == [] and lepes.tipus == "esetlista"
+
+
+def test_az_emlekezteto_ugyanabban_a_megjelenitesben_latszik(at):
+    gomb(at, "Kezdhetjük").click().run()
+    at.sidebar.number_input[0].set_value(10).run()
+    assert not at.exception
+    assert any("lezáratlan munkaanyag" in i.value for i in at.sidebar.info)
