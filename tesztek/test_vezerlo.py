@@ -296,7 +296,21 @@ def test_beallitatlan_tenyeknel_a_vezerlo_kerdez_es_nem_hagy_ki(kornyezet):
         "E1/3.5": Valasz("nem", "nem"),
         "E1/3.9.0": Valasz("nem", "nem"),
     })
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.5", "3.7", "3.8", "3.9.0", "3.10.0", "3.11"]
+    # a 3.8 kivétel: bizonytalan esetben a rövid út érvényes (Éva döntése, 2026-11-01)
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.5", "3.7", "3.9.0", "3.10.0", "3.11"]
+    m = ugy.eset("E1").mezok["sajat_nev_alatt"]
+    assert m.allapot == "megvalaszolt" and m.ugyfel_valasza.startswith("[levezetve")
+
+
+def test_a_3_8_elhangzik_ha_kivulallo_nem_csak_kesz_tartalommal_talalkozik(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    kezelo.ertelmezes_beallitasa(ugy, "E1/csak_kesz_tartalom", False)
+    f = Futtato(kezelo, v, ugy, {
+        "2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra")),
+        "E1/3.3": Valasz(["ugyfelnek"], "ügyfélhez"),
+    })
+    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
+    assert "3.8" in _mely_lepesek(f, "E1")
 
 
 def test_emberekrol_szolo_elemzes_teljes_aga(kornyezet):
@@ -318,9 +332,24 @@ def test_emberekrol_szolo_elemzes_teljes_aga(kornyezet):
     m = ugy.eset("E1").mezok
     assert m["szemelyekrol_szolo_dontes"].ertek == "igen"
     assert m["szemelyekrol_szolo_dontes"].ugyfel_valasza.startswith("a HR-es látja | [3.5] igen")
-    iratok = ugy.lepesek["E1/4.3"]["iratok"]
-    assert [i["megnevezes"] for i in iratok] == ["a szállítóval kötött szerződés",
-                                                "a szállító termékleírása vagy használati útmutatója"]
+    # szabványos (cég által fizetett üzleti) előfizetés: szállítói szerződést nem kér (Éva döntése, 2026-11-01)
+    lepes = ugy.lepesek["E1/4.3"]
+    assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállító termékleírása vagy használati útmutatója"]
+
+
+def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "jelentkezők rangsorolására")),
+        "E1/2.E.1": Valasz(adatok={"csomag": "egyedi", "hozzaferes": "mas_szoftverbe_epitett"}),
+        "E1/3.4.0": igen(),
+        "E1/3.5": Valasz("igen", "igen"),
+        "E1/3.8": Valasz("ceg_neven", "a cég nevén"),
+    })
+    f.amig(lambda f: "5.1" not in f.ugy.lepesek)
+    lepes = ugy.lepesek["E1/4.3"]
+    assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállítóval kötött szerződés",
+                                                         "a szállító termékleírása vagy használati útmutatója"]
 
 
 def test_a_4_2_valaszabol_kiderulo_dontes_elhagyja_az_5_lepest(kornyezet):
@@ -504,12 +533,12 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
     f = Futtato(kezelo, v, ugy, {
         "1.4": nem_tudom,
         "2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra")),
-        "E1/2.E.1": Valasz(adatok={"csomag_nem_tudja": True, "hozzaferes": "ceges_elofizetes"}),
+        "E1/2.E.1": Valasz(adatok={"csomag_nem_tudja": True, "hozzaferes": "vallalati_szerzodes"}),
         "2.7": nem_tudom,
         "E1/3.4.0": Valasz("nem", "Nem"),
         "E1/3.5": Valasz("nem", "nem"),
         "E1/3.8": Valasz("ceg_neven", "a cég nevén"),
-        "E1/4.3": Valasz(adatok={"a szállítóval kötött szerződés": "nem_tudja"}),
+        "E1/4.3": Valasz(adatok={"a vállalati szerződés": "nem_tudja"}),
         "5.1": [Valasz(muvelet="hozzaad", szoveg="Kell-e szabályzat?"), kesz()],
         "5.3": Valasz(muvelet="kihagy", szoveg="most nincs időm"),
     })
@@ -518,10 +547,10 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
     assert ugy.munkamenet.osszefoglalo_megerositve is False
     tennivalok = {t.kulcs: t for t in v.tennivalok(ugy)}
     assert set(tennivalok) == {"mezo:arbevetel_sav", "E1/2.E.1", "2.7",
-                               "E1/4.3#a szállítóval kötött szerződés"}
+                               "E1/4.3#a vállalati szerződés"}
     assert tennivalok["2.7"].tipp.startswith("Az üzemeltetésért felelős kollégától")
     assert tennivalok["E1/2.E.1"].hianyzo == ["elofizetesi_konstrukcio"]
-    assert tennivalok["E1/4.3#a szállítóval kötött szerződés"].tipus == "irat_letezik"
+    assert tennivalok["E1/4.3#a vállalati szerződés"].tipus == "irat_letezik"
     szoveg = f.uzenetek[-1]
     assert szoveg.startswith("Köszönöm a válaszait, a felmérést lezártam.")
     assert "T-001" in szoveg and "2026. november" in szoveg and "[" not in szoveg.replace("[ügyszám]", "")
@@ -533,18 +562,18 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
         "P1/mezo:arbevetel_sav": Valasz("2_millio_euro_alatt", "kb. 800 millió Ft alatt"),
         "P1/E1/2.E.1": Valasz(adatok={"csomag": "üzleti csomag"}),
         "P1/2.7": Valasz("nem", "Nem"),
-        "P1/E1/4.3#a szállítóval kötött szerződés": Valasz(adatok={"a szállítóval kötött szerződés": "atadando"}),
+        "P1/E1/4.3#a vállalati szerződés": Valasz(adatok={"a vállalati szerződés": "atadando"}),
     })
     f.amig(lambda f: not any(k.startswith("P1/vege") for k in f.ugy.lepesek))
     assert [k for k in f.kulcsok() if k.startswith("P1/")] == [
         "P1/belepes", "P1/mezo:arbevetel_sav", "P1/E1/2.E.1", "P1/2.7",
-        "P1/E1/4.3#a szállítóval kötött szerződés", "P1/vege"]
+        "P1/E1/4.3#a vállalati szerződés", "P1/vege"]
     assert ugy.mezok["arbevetel_sav"].ertek == "2_millio_euro_alatt"
     assert ugy.eset("E1").mezok["elofizetesi_konstrukcio"].ertek == "üzleti csomag"
     assert [t.tipus for t in v.tennivalok(ugy)] == ["irat_kuldendo"]
     # az elküldendő irat még hátravan: nem „Nincs további teendője”
     assert "Nincs további teendője." not in f.uzenetek[-1]
-    assert "Elküldendő irat: csevegő: a szállítóval kötött szerződés" in f.uzenetek[-1]
+    assert "Elküldendő irat: csevegő: a vállalati szerződés" in f.uzenetek[-1]
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
 
 

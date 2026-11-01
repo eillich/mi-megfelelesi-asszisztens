@@ -157,10 +157,11 @@ TENYEK: tuple[Teny, ...] = (
          "elmarad-e az 5. lépés kérdése", "az 5. lépés elhangzik",
          ertekek=(("igen", "igen"), ("részben, néha", "reszben"), ("nem", "nem"))),
     Teny("kivulallo_hasznalja", "eset", "A 2. lépés szerint kívülálló (ügyfél, látogató) is használja a programot",
-         "a 8. lépés feltétele; a 8. és a 9. lépés rövid útja", "a 8. és a 9. lépés elhangzik"),
+         "a 8. lépés feltétele; a 8. és a 9. lépés rövid útja",
+         "a 9. lépés elhangzik; a 8. lépés rövid úttal elmarad, ha más feltétele nem teljesül"),
     Teny("csak_kesz_tartalom", "eset",
          "Kívülálló csak a cég által felhasznált kész tartalommal találkozik (levél, ajánlat, hirdetés)",
-         "a 8. lépés rövid útja (második szabály)", "a 8. lépés elhangzik"),
+         "a 8. lépés rövid útja (második szabály)", "a 8. lépés rövid úttal elmarad (Éva döntése, bizonytalan esetben)"),
     Teny("magatol_kommunikal", "eset",
          "Az 1. lépés szerint a program magától válaszol, ír vagy telefonál kívülállónak",
          "a 9. lépés rövid útja", "a 9. lépés elhangzik"),
@@ -560,9 +561,12 @@ class Vezerlo:
         sajat_fejlesztes = mezok["hozzaferes_modja"].ertek == "sajat_fejlesztes_api"
         feltetel_8 = (teny("kivulallo_hasznalja") is True or "2.4" in teruletek or "2.5" in teruletek
                       or sajat_fejlesztes or dontest_befolyasol)
-        if not feltetel_8 and teny("kivulallo_hasznalja") is False and kimenet == ["belso"]:
+        # Éva döntése (2026-11-01, 12. pont): bizonytalan esetben (a tény nincs megállapítva) a rövid út
+        # érvényes; a kérdés csak akkor hangzik el, ha a válaszokból kiderül, hogy kívülálló nem csak
+        # a kész tartalommal találkozik.
+        if not feltetel_8 and kimenet == ["belso"]:
             self._levezetes(ugy, eset, "sajat_nev_alatt", "kivulallo_nem_talalkozik", "2. és 3", 0, most)
-        elif not feltetel_8 and teny("kivulallo_hasznalja") is False and teny("csak_kesz_tartalom") is True:
+        elif not feltetel_8 and teny("csak_kesz_tartalom") is not False:
             self._levezetes(ugy, eset, "sajat_nev_alatt", "csak_kesz_tartalommal_talalkozik", "2. és 3", 1, most)
         else:
             yield self._kerdes_lepes("3.8", "sajat_nev_alatt", eset=eset)
@@ -630,17 +634,22 @@ class Vezerlo:
                   ("az ügyfeleikkel kötött szerződés", "szerzodes")],
         "4.3.4": [("a vállalati szerződés", "szerzodes")],
         "4.3.5": [("a termék leírása vagy dokumentációja", "termekleiras")],
+        "4.3.6": [("a szállító termékleírása vagy használati útmutatója", "termekleiras")],
     }
+    # Éva döntése (2026-11-01, 13. pont): szabványos előfizetésnél nincs szállítói szerződés kérés
+    SZABVANYOS_ELOFIZETES = {"ingyenes_fiok", "egyeni_elofizetes", "ceges_elofizetes"}
 
     def _eset_iratai(self, ugy: Ugy, eset: Eset) -> Lepes | None:
         m = eset.mezok
         e = eset.eset_id
         teljesul = []
+        szabvanyos = m["hozzaferes_modja"].ertek in self.SZABVANYOS_ELOFIZETES
         if (self._rekord(ugy, f"{e}/3.4.0").get("ertek") == "igen"
                 or ugy.ertelmezes.get(f"{e}/elemzest_mar_elmondta") is True
                 or m["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben")):
-            teljesul.append("4.3.1")
-        if m["sajat_nev_alatt"].ertek in ("ceg_neven", "mindketto") or m["sajat_nev_alatt"].allapot == "nem_tudja":
+            teljesul.append("4.3.6" if szabvanyos else "4.3.1")
+        if not szabvanyos and (m["sajat_nev_alatt"].ertek in ("ceg_neven", "mindketto")
+                               or m["sajat_nev_alatt"].allapot == "nem_tudja"):
             teljesul.append("4.3.2")
         if m["hozzaferes_modja"].ertek == "sajat_fejlesztes_api":
             teljesul.append("4.3.3")
