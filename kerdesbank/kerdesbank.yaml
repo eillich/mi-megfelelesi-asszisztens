@@ -175,7 +175,7 @@ kerdesek:
   szakasz: 2.2_2_2_9_területenkénti_kérdések
   cim: Ügyfélszolgálat és honlap
   kerdes: Ha egy ügyfél kérdez a honlapon, e-mailben vagy telefonon, előfordul-e, hogy nem egy munkatárs, hanem egy program válaszol neki?
-  ha_nem_erti: Például egy munkatárs, egy csevegőablak a honlapon, egy automatikus e-mail-válasz, vagy egy gépi hang a telefonban.
+  ha_nem_erti: Például egy csevegőablak a honlapon, egy automatikus e-mail-válasz, vagy egy gépi hang a telefonban.
   feltetel: mindig
   tipp: Az ügyfélszolgálat vezetőjétől vagy a honlapot üzemeltető cégtől tudhatja meg.
 - id: '2.5'
