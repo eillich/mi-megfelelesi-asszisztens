@@ -165,6 +165,12 @@ class Ugy:
     javitasi_keresek: list[JavitasiKeres] = field(default_factory=list)
     esetek: list[Eset] = field(default_factory=list)
     munkamenet: Munkamenet = field(default_factory=Munkamenet)
+    # technikai (a vezérlő számára): a feltett lépések naplója és az értelmezett tények
+    # lepesek: lépésazonosító -> {kerdes_id, eset_id, mezo, ertek, ugyfel_valasza, allapot, idopont, ...};
+    #   ide kerülnek azok a válaszok is, amelyeknek nincs adatmezőjük (pl. a 2.2–2.9 területi kérdések)
+    # ertelmezes: a szabad szövegből következő tények (3. mérföldkő: a tesztelői panel; 4.: a modell)
+    lepesek: dict[str, dict] = field(default_factory=dict)
+    ertelmezes: dict[str, Any] = field(default_factory=dict)
     # ügyvédi réteg
     jelzesek: list[dict] = field(default_factory=list)
     ugyvedi_megjegyzes: str | None = None
@@ -209,6 +215,8 @@ class Ugy:
             javitasi_keresek=[JavitasiKeres(**x) for x in d["javitasi_keresek"]],
             esetek=esetek,
             munkamenet=Munkamenet(**d["munkamenet"]),
+            lepesek=d.get("lepesek", {}),
+            ertelmezes=d.get("ertelmezes", {}),
             jelzesek=d.get("jelzesek", []),
             ugyvedi_megjegyzes=d.get("ugyvedi_megjegyzes"),
         )

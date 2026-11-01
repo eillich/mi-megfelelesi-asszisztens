@@ -109,6 +109,32 @@ class Munkamenetkezelo:
         mezok[mezo] = Mezo(ertek, ugyfel_valasza, allapot)
         self._mentes(ugy, most, kerdes_id)
 
+    def lepes(self, ugy: Ugy, kulcs: str, rekord: dict, most: datetime,
+              kerdes_id: str | None = None) -> None:
+        """Egy lépés rögzítése a lépésnaplóban, azonnali mentéssel (a vezérlő hívja minden válasz után)."""
+        self._hozzaferes_ellenorzese(ugy, most)
+        allapot = ugy.munkamenet.munkamenet_allapota
+        if allapot == "lezaratlan":
+            self._visszateres(ugy, most)
+        elif allapot == "lezarva" and not kulcs.startswith("zaras/"):
+            ugy.munkamenet.munkamenet_allapota = "potlas"
+        ugy.lepesek[kulcs] = {**rekord, "idopont": iso(most)}
+        self._mentes(ugy, most, kerdes_id)
+
+    def lepes_torlese(self, ugy: Ugy, kulcs: str) -> None:
+        """Egy lépés újranyitása a lezárás előtt (pl. az összefoglaló kiegészítés után újra elhangzik)."""
+        ugy.lepesek.pop(kulcs, None)
+        self.tarolo.mentes(ugy)
+
+    def ertelmezes_beallitasa(self, ugy: Ugy, kulcs: str, ertek: Any) -> None:
+        """Értelmezett tény beállítása (3. mérföldkő: tesztelői panel). Nem ügyfélválasz, ezért
+        az utolsó mentés időpontja (az 5 munkanap kezdete) nem változik."""
+        if ertek is None:
+            ugy.ertelmezes.pop(kulcs, None)
+        else:
+            ugy.ertelmezes[kulcs] = ertek
+        self.tarolo.mentes(ugy)
+
     def nem_tudja(self, ugy: Ugy, mezo: str, ugyfel_valasza: str, most: datetime,
                   eset_id: str | None = None, kerdes_id: str | None = None) -> None:
         self.valasz(ugy, mezo, None, ugyfel_valasza, most, eset_id, "nem_tudja", kerdes_id)
