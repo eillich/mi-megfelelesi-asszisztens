@@ -383,40 +383,54 @@ def programfelvetel(ugy, lepes):
             f"{ugy.eset(e).mezok['eszkoz_neve'].ertek} – {ugy.eset(e).mezok['felhasznalasi_cel'].ertek}"
             for e in felvett))
     st.caption(lepes.extra.get("segitseg", ""))
-    hozzaad, program, cel = _program_urlap(lepes.kulcs, "Felírom")
-    if hozzaad and program.strip():
-        rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{program.strip()} – {cel.strip()}",
-                                  adatok={"program": program, "cel": cel}))
     meglevok = [(e, p, c) for e, p, c in lepes.extra.get("meglevok", []) if e not in felvett]
     if meglevok:
         with st.form(kulcs(f"{lepes.kulcs}_meglevo")):
-            valasztott = st.selectbox("Vagy egy már említett program:", [f"{e}: {p} – {c}" for e, p, c in meglevok])
-            if st.form_submit_button("Ez az, már említettem"):
+            st.markdown("**Ha egy már felírt programról van szó, válassza ki itt:**")
+            valasztott = st.selectbox("Már felírt program", [f"{e}: {p} – {c}" for e, p, c in meglevok],
+                                      index=None, placeholder="Válasszon…", label_visibility="collapsed")
+            if st.form_submit_button("Ez az, már említettem") and valasztott:
                 eset_id = valasztott.split(":")[0]
                 rogzit(ugy, lepes, Valasz(muvelet="meglevo", szoveg=valasztott, adatok={"eset_id": eset_id}))
+        st.markdown("**Ha új program, írja be:**")
+    hozzaad, program, cel = _program_urlap(lepes.kulcs, "Felírom")
+    if hozzaad:
+        if program.strip() and cel.strip():
+            rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{program.strip()} – {cel.strip()}",
+                                      adatok={"program": program, "cel": cel}))
+        else:
+            st.warning("Adja meg a program nevét, és azt is, mire használják.")
     if st.button("Nincs több", key=kulcs("nincs_tobb")):
         rogzit(ugy, lepes, Valasz(muvelet="kesz", szoveg="nincs több"))
 
 
 def esetfelvetel(ugy, lepes):
     st.caption(f"Program: **{lepes.extra.get('program')}**")
+    hianyzo = lepes.extra.get("hianyzo")  # pótláskor csak a korábban „nem tudom” rész
     with st.form(kulcs(lepes.kulcs)):
-        program = st.text_input("A program pontos neve", value=lepes.extra.get("program", ""))
-        csomag = st.text_input("A csomag vagy előfizetés neve", help=lepes.extra.get("csomag_pontosito"))
-        csomag_nt = st.checkbox("A csomag nevét nem tudom")
+        program = lepes.extra.get("program", "") if hianyzo else \
+            st.text_input("A program pontos neve", value=lepes.extra.get("program", ""))
+        csomag, csomag_nt, hozzaferes = "", False, "–"
+        if not hianyzo or "elofizetesi_konstrukcio" in hianyzo:
+            csomag = st.text_input("A csomag vagy előfizetés neve", help=lepes.extra.get("csomag_pontosito"))
+            csomag_nt = st.checkbox("A csomag nevét nem tudom")
         cimkek = [c for c, _ in lepes.valaszok] + ["nem tudom"]
-        hozzaferes = st.radio("Hogyan érik el?", cimkek, index=None)
+        if not hianyzo or "hozzaferes_modja" in hianyzo:
+            hozzaferes = st.radio("Hogyan érik el?", cimkek, index=None)
         k1, k2 = st.columns(2)
         with k1:
             kuld = st.form_submit_button("Válasz", type="primary")
         with k2:
             nem_ertem_gomb(lepes)
     if kuld:
-        if not hozzaferes or (not csomag.strip() and not csomag_nt):
+        kell_csomag = not hianyzo or "elofizetesi_konstrukcio" in hianyzo
+        if not hozzaferes or (kell_csomag and not csomag.strip() and not csomag_nt):
             st.warning("Adja meg a csomag nevét (vagy jelölje, hogy nem tudja), és válassza ki a hozzáférés módját.")
             return
         adatok = {"program": program, "csomag": csomag, "csomag_nem_tudja": csomag_nt}
-        if hozzaferes == "nem tudom":
+        if hozzaferes == "–":
+            pass
+        elif hozzaferes == "nem tudom":
             adatok["hozzaferes_nem_tudja"] = True
         else:
             adatok["hozzaferes"] = dict(lepes.valaszok)[hozzaferes]
@@ -424,11 +438,15 @@ def esetfelvetel(ugy, lepes):
 
 
 def fejleszto(ugy, lepes):
+    hianyzo = lepes.extra.get("hianyzo")
     with st.form(kulcs(lepes.kulcs)):
-        f = st.text_input("Ki fejlesztette?")
-        f_nt = st.checkbox("Nem tudom, ki fejlesztette")
-        a = st.text_input("Melyik szolgáltató MI-jére épül, milyen hozzáféréssel?")
-        a_nt = st.checkbox("Nem tudom, melyik szolgáltatóra épül")
+        f, f_nt, a, a_nt = "", False, "", False
+        if not hianyzo or "fejleszto" in hianyzo:
+            f = st.text_input("Ki fejlesztette?")
+            f_nt = st.checkbox("Nem tudom, ki fejlesztette")
+        if not hianyzo or "alapmodell_szolgaltato" in hianyzo:
+            a = st.text_input("Melyik szolgáltató MI-jére épül, milyen hozzáféréssel?")
+            a_nt = st.checkbox("Nem tudom, melyik szolgáltatóra épül")
         k1, k2 = st.columns(2)
         with k1:
             kuld = st.form_submit_button("Válasz", type="primary")
@@ -465,11 +483,34 @@ def esetlista(ugy, lepes):
     if st.button("Igen, jól látja" if not lepes.extra.get("ures") else "Igen, jól érti",
                  key=kulcs("lista_ok"), type="primary"):
         rogzit(ugy, lepes, Valasz(muvelet="rendben", szoveg="igen"))
+    felvett = [e for e in ugy.esetek]
+    if felvett:
+        with st.expander("Javítanék vagy törölnék egy felírt programot"):
+            with st.form(kulcs(f"{lepes.kulcs}_javit")):
+                valasztott = st.selectbox(
+                    "Melyik?", [e.eset_id for e in felvett], index=None, placeholder="Válasszon…",
+                    format_func=lambda i: f"{ugy.eset(i).mezok['eszkoz_neve'].ertek} – "
+                                          f"{ugy.eset(i).mezok['felhasznalasi_cel'].ertek or ''}")
+                uj_program = st.text_input("Helyesen a program neve (ha javítaná)")
+                uj_cel = st.text_input("Helyesen: mire használják (ha javítaná)")
+                k1, k2 = st.columns(2)
+                with k1:
+                    javit = st.form_submit_button("Javítom")
+                with k2:
+                    torol = st.form_submit_button("Töröljük, ezt kétszer írtam fel / nem használjuk")
+            if javit and valasztott and (uj_program.strip() or uj_cel.strip()):
+                rogzit(ugy, lepes, Valasz(muvelet="javit", szoveg=f"javítás: {uj_program} {uj_cel}".strip(),
+                                          adatok={"eset_id": valasztott, "program": uj_program, "cel": uj_cel}))
+            if torol and valasztott:
+                rogzit(ugy, lepes, Valasz(muvelet="torol", szoveg=f"törlés: {ugy.eset(valasztott).mezok['eszkoz_neve'].ertek}",
+                                          adatok={"eset_id": valasztott}))
     with st.expander("Még hozzátennék egy jelenleg használt programot"):
         hozzaad, program, cel = _program_urlap(f"{lepes.kulcs}_uj", "Felírom")
-        if hozzaad and program.strip():
+        if hozzaad and program.strip() and cel.strip():
             rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg=f"{program.strip()} – {cel.strip()}",
                                       adatok={"program": program, "cel": cel}))
+        elif hozzaad:
+            st.warning("Adja meg a program nevét, és azt is, mire használják.")
     with st.expander("Még hozzátennék egy tervezett bevezetést"):
         with st.form(kulcs(f"{lepes.kulcs}_terv"), clear_on_submit=True):
             cel = st.text_input("Mire használnák?")
@@ -488,8 +529,10 @@ def esetlista(ugy, lepes):
 def iratok(ugy, lepes):
     with st.form(kulcs(lepes.kulcs)):
         valaszok = {}
+        program = ugy.eset(lepes.eset_id).mezok["eszkoz_neve"].ertek if lepes.eset_id else None
         for nev, _ in lepes.extra["iratok"]:
-            valaszok[nev] = st.radio(nev[0].upper() + nev[1:], [c for c, _ in IRAT_VALASZOK], index=None,
+            felirat = f"{program}: {nev}" if program and not lepes.extra.get("potlas") else nev[0].upper() + nev[1:]
+            valaszok[nev] = st.radio(felirat, [c for c, _ in IRAT_VALASZOK], index=None,
                                      horizontal=True, key=kulcs(f"{lepes.kulcs}_{nev}"))
         k1, k2 = st.columns(2)
         with k1:

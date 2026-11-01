@@ -92,6 +92,10 @@ MODUL_TEMAK = {0: "a bevezetés", 1: "a vállalkozás adatai", 2: "a programok f
 # „tipp: nincs”, illetve a dontesi_szempontok kivétele).
 NEM_TENNIVALO_KERDESEK = {"1.1", "1.6", "1.7", "2.1", "3.4.3", "5.2"}
 
+# összetett kérdések: egy kérdés, több mező (a tennivalólistán és a pótlásban egy tétel)
+OSSZETETT_KERDESEK = {"2.E.1": ("elofizetesi_konstrukcio", "hozzaferes_modja"),
+                      "2.E.2": ("fejleszto", "alapmodell_szolgaltato")}
+
 # a tervezett esetek kérdéseinél a jelenlegi esetek megfelelő lépéseinek példái (kérdésbank, 3. modul B rész)
 TERVEZETT_MAGYARAZAT = {"3.T.1": "3.1", "3.T.2": "3.2", "3.T.3": "3.7"}
 
@@ -211,6 +215,7 @@ class Tennivalo:
     mezo: str | None = None
     irat: str | None = None
     lepes_tipus: str = "szabad"  # a pótlásnál a kérdés formája
+    hianyzo: list = field(default_factory=list)  # összetett kérdésnél (2.E): a még hiányzó mezők
 
 
 # ---------------------------------------------------------------------------
@@ -441,11 +446,15 @@ class Vezerlo:
         else:
             szoveg = b.szoveg("esetlista_megerosites").szoveg
             szoveg = szoveg.replace("[program – mire, soronként]",
-                                    "\n" + "\n".join(f"- {p} – {c}" for _, p, c in jelenlegi) if jelenlegi else "–")
+                                    "\n" + "\n".join(f"- {p} – {c}" if c else f"- {p}" for _, p, c in jelenlegi)
+                                    if jelenlegi else "–")
             tervezett_sorok = []
             for e, p, c in tervezett:
                 allapot = ugy.eset(e).mezok["bevezetes_allapota"]
-                tervezett_sorok.append(f"- {c} ({p}) – {self._mezo_szovege('bevezetes_allapota', allapot)}")
+                sor = f"- {c}" + (f" ({p})" if p and p != "még nincs kiválasztva" else "")
+                if allapot.allapot != "nem_kerdeztuk":
+                    sor += f" – {self._mezo_szovege('bevezetes_allapota', allapot)}"
+                tervezett_sorok.append(sor)
             szoveg = szoveg.replace("[mit – hol tart a döntés]",
                                     "\n" + "\n".join(tervezett_sorok) if tervezett_sorok else "–")
         return Lepes("2.11", "esetlista", kerdes_id=None, szoveg=szoveg, nem_tudom=False,
@@ -704,6 +713,8 @@ class Vezerlo:
                 lepes.bevezeto.append(b.szoveg("tervezett_esetek_bevezetes").szoveg)
             n, osszesen = lepes.extra["eset_nyito"]
             sablon = "esetnyito_elso" if n == 1 else "esetnyito_tovabbi"
+            if eset.hasznalat_allapota == "tervezett":
+                sablon = "esetnyito_tervezett"
             lepes.bevezeto.append(
                 b.szoveg(sablon).szoveg.replace("[program]", self._program(ugy, lepes.eset_id))
                 .replace("[cél]", eset.mezok["felhasznalasi_cel"].ertek or "")
@@ -779,6 +790,8 @@ class Vezerlo:
         rekord.setdefault("esetek", [])
         uzenet = None
         if valasz.muvelet == "hozzaad":
+            if not valasz.adatok.get("program", "").strip() or not valasz.adatok.get("cel", "").strip():
+                raise ValueError("Adja meg a program nevét, és azt is, mire használják.")
             eset = self.kezelo.uj_eset(ugy, valasz.adatok["program"].strip(), valasz.szoveg, most,
                                        feltarasi_terulet=terulet, kerdes_id=terulet)
             self.kezelo.valasz(ugy, "felhasznalasi_cel", valasz.adatok.get("cel", "").strip(), valasz.szoveg, most,
@@ -861,6 +874,20 @@ class Vezerlo:
             uj = uj + [eset.eset_id]
         elif valasz.muvelet == "hozzaad_tervezett":
             uj = uj + [self._tervezett_eset_felvetele(ugy, valasz.adatok, most, "2.10").eset_id]
+        elif valasz.muvelet == "torol":
+            # az ügyfél egy felírt programot töröl (pl. kétszer írta fel); a törlés az eseménynaplóban marad
+            self.kezelo.eset_torlese(ugy, valasz.adatok["eset_id"], most)
+            uj = [e for e in uj if e != valasz.adatok["eset_id"]]
+        elif valasz.muvelet == "javit":
+            # a program nevének vagy céljának javítása: az eredeti válasz is megmarad
+            e = valasz.adatok["eset_id"]
+            for mezo, kulcs in (("eszkoz_neve", "program"), ("felhasznalasi_cel", "cel")):
+                uj_ertek = (valasz.adatok.get(kulcs) or "").strip()
+                regi = ugy.eset(e).mezok[mezo]
+                if uj_ertek and uj_ertek != regi.ertek:
+                    self.kezelo.valasz(ugy, mezo, uj_ertek,
+                                       f"{regi.ugyfel_valasza or ''} | [javítás a 2.11-nél] {uj_ertek}".strip(" |"),
+                                       most, e)
         self._naplo(ugy, lepes, most, kiegeszitesek=uj, ugyfel_valasza=valasz.szoveg,
                     allapot="megvalaszolt", kesz=valasz.muvelet == "rendben")
 
@@ -930,9 +957,17 @@ class Vezerlo:
         kor = self._potlas_kor(ugy)
         belepes = f"P{kor}/belepes"
         if belepes not in ugy.lepesek:
-            nyitott = [t for t in self.tennivalok(ugy) if t.tipus != "irat_kuldendo"]
-            if not nyitott:
+            osszes = self.tennivalok(ugy)
+            nyitott = [t for t in osszes if t.tipus != "irat_kuldendo"]
+            if not osszes:
                 return Lepes("vege", "vege", szoveg=self.bank.szoveg("tennivalolista_ures").szoveg)
+            if not nyitott:
+                # kérdés nincs, de irat még hátravan: a tennivalólista rögzített mondatai a listával
+                atadas = self.bank.szoveg("tennivalolista_atadasa").szoveg
+                fejlec = "**Ami még hátravan:**"
+                kuldes = next(m for m in atadas.split("\n") if m.startswith("A hiányzó válaszokat"))
+                kuldes = kuldes[kuldes.index("Az iratokat"):].replace("[ügyszám]", ugy.ugy_azonosito)
+                return Lepes("vege", "vege", szoveg=f"{fejlec}\n\n{self._lista(ugy, osszes)}\n\n{kuldes}")
             return Lepes(belepes, "potlas_belepes", nem_tudom=False,
                          szoveg=self.bank.szoveg("potlas_belepes").szoveg.replace("[n]", str(len(nyitott))),
                          extra={"tetelek": [asdict(t) for t in nyitott]})
@@ -949,6 +984,10 @@ class Vezerlo:
             return Lepes(kulcs, "iratok", kerdes_id=t.kerdes_id, eset_id=t.eset_id, szoveg=szoveg, nem_tudom=False,
                          extra={**extra, "iratok": [(t.irat, "")]})
         k = self.bank.kerdes(t.kerdes_id)
+        if t.lepes_tipus in ("esetfelvetel", "fejleszto"):
+            return Lepes(kulcs, t.lepes_tipus, kerdes_id=t.kerdes_id, eset_id=t.eset_id, szoveg=k.kerdes,
+                         valaszok=CIMKEK["hozzaferes_modja"][1] if t.lepes_tipus == "esetfelvetel" else [],
+                         magyarazat=k.ha_nem_erti, extra={**extra, "hianyzo": t.hianyzo})
         return Lepes(kulcs, t.lepes_tipus, kerdes_id=t.kerdes_id, eset_id=t.eset_id, mezo=t.mezo, szoveg=t.szoveg,
                      valaszok=CIMKEK[t.mezo][1] if t.lepes_tipus in ("zart", "tobbes") else [],
                      magyarazat=k.ha_nem_erti, extra=extra)
@@ -965,7 +1004,26 @@ class Vezerlo:
         """Pótlás: a tennivalólistán szereplő kérdés megválaszolása; a lezárt kérdés nem nyílik újra."""
         tkulcs = lepes.extra["potlas"]
         allapot = "nem_tudja" if valasz.nem_tudja else "megvalaszolt"
-        if lepes.tipus == "iratok":
+        if lepes.tipus in ("esetfelvetel", "fejleszto"):
+            d = valasz.adatok
+            meg_nem_tudja = False
+            for mezo in lepes.extra["hianyzo"]:
+                if mezo == "hozzaferes_modja":
+                    nt, ertek = d.get("hozzaferes_nem_tudja") or not d.get("hozzaferes"), d.get("hozzaferes")
+                    szoveg = cimke(mezo, ertek) if ertek else "nem tudom"
+                elif mezo == "elofizetesi_konstrukcio":
+                    ertek = (d.get("csomag") or "").strip()
+                    nt, szoveg = d.get("csomag_nem_tudja") or not ertek, ertek
+                else:
+                    ertek = (d.get(mezo) or "").strip()
+                    nt, szoveg = d.get(f"{mezo}_nem_tudja") or not ertek, ertek
+                if nt:
+                    meg_nem_tudja = True
+                    self.kezelo.nem_tudja(ugy, mezo, "nem tudom", most, lepes.eset_id)
+                else:
+                    self.kezelo.valasz(ugy, mezo, ertek, szoveg, most, lepes.eset_id)
+            allapot = "nem_tudja" if meg_nem_tudja else "megvalaszolt"
+        elif lepes.tipus == "iratok":
             nev = lepes.extra["iratok"][0][0]
             uj = valasz.adatok[nev]
             self.kezelo.dokumentum(ugy, nev, uj, most, lepes.eset_id)
@@ -1027,8 +1085,21 @@ class Vezerlo:
                 potlasok[r["potolt"]] = r
 
         def mezo_tetelek(mezok: dict[str, Mezo], eset: Eset | None):
+            # a 2.E egy kérdés több mezővel: egy tétel, a hiányzó mezők felsorolásával
+            if eset and eset.hasznalat_allapota == "jelenlegi":
+                for kid, tipus in (("2.E.1", "esetfelvetel"), ("2.E.2", "fejleszto")):
+                    hianyzo = [m for m in OSSZETETT_KERDESEK[kid] if mezok[m].allapot == "nem_tudja"]
+                    if hianyzo:
+                        szoveg = self.bank.kerdes(kid).kerdes
+                        if kid == "2.E.1":  # a tennivalólistán elég az első mondat (a példák nélkül)
+                            szoveg = szoveg.split("?")[0] + "?"
+                        tetelek.append(Tennivalo(f"{eset.eset_id}/{kid}", eset.eset_id, kid, szoveg,
+                                                 self._tipp(kid), "kerdes", None, lepes_tipus=tipus,
+                                                 hianyzo=hianyzo))
             for mezo, m in mezok.items():
                 if m.allapot != "nem_tudja" or mezo in NEM_TENNIVALO_MEZOK:
+                    continue
+                if eset and any(mezo in OSSZETETT_KERDESEK[k] for k in OSSZETETT_KERDESEK):
                     continue
                 if eset and eset.hasznalat_allapota == "tervezett":
                     if mezo not in TERVEZETT_ESET_MEZOK:
@@ -1093,7 +1164,7 @@ class Vezerlo:
 
     def potlas_vege_szovege(self, ugy: Ugy) -> str:
         sablon = self.bank.szoveg("potlas_vege").szoveg
-        nyitott = [t for t in self.tennivalok(ugy) if t.tipus != "irat_kuldendo"]
+        nyitott = self.tennivalok(ugy)  # az elküldendő irat is hátravan
         eleje, maradt = sablon.split("[Ha maradt nyitott tétel:]")
         maradt, nem_maradt = maradt.split("[Ha nem maradt:]")
         nem_maradt_mondat, hozzaferes = nem_maradt.strip().split(". ", 1)

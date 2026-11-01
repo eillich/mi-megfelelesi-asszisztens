@@ -66,6 +66,7 @@ SZOVEG_AZONOSITOK = [
     "atvezetes_3_modul",
     "esetnyito_elso",
     "esetnyito_tovabbi",
+    "esetnyito_tervezett",
     "tervezett_esetek_bevezetes",
     "atvezetes_4_modul",
     "atvezetes_5_modul",

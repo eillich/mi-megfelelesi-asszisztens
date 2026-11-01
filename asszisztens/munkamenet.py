@@ -80,7 +80,11 @@ class Munkamenetkezelo:
                 kerdes_id: str | None = None) -> Eset:
         if hasznalat_allapota not in ("jelenlegi", "tervezett"):
             raise ValueError(hasznalat_allapota)
-        eset = Eset(eset_id=f"E{len(ugy.esetek) + 1}", hasznalat_allapota=hasznalat_allapota,
+        sorszam = 1 + max((int(e.eset_id[1:]) for e in ugy.esetek), default=0)
+        for naplo in ugy.munkamenet.esemenynaplo:  # törölt eset azonosítója sem ismétlődhet
+            if naplo["esemeny"].startswith("eset_torolve:"):
+                sorszam = max(sorszam, int(naplo["esemeny"].split(":")[1][1:]) + 1)
+        eset = Eset(eset_id=f"E{sorszam}", hasznalat_allapota=hasznalat_allapota,
                     feltarasi_terulet=feltarasi_terulet)
         eset.mezok["eszkoz_neve"] = Mezo(eszkoz_neve, ugyfel_valasza, "megvalaszolt")
         ugy.esetek.append(eset)
@@ -120,6 +124,21 @@ class Munkamenetkezelo:
             ugy.munkamenet.munkamenet_allapota = "potlas"
         ugy.lepesek[kulcs] = {**rekord, "idopont": iso(most)}
         self._mentes(ugy, most, kerdes_id)
+
+    def eset_torlese(self, ugy: Ugy, eset_id: str, most: datetime) -> None:
+        """Az esetlista megerősítésekor (2.11) az ügyfél törölhet egy felvett programot (pl. kétszer
+        írta fel). Az eset és a hozzá tartozó lépések törlődnek; az eseménynapló megőrzi a törlést."""
+        eset = ugy.eset(eset_id)
+        ugy.esetek.remove(eset)
+        for kulcs in [k for k in ugy.lepesek if k.startswith(f"{eset_id}/")]:
+            del ugy.lepesek[kulcs]
+        for r in ugy.lepesek.values():
+            if eset_id in r.get("esetek", []):
+                r["esetek"] = [e for e in r["esetek"] if e != eset_id]
+        for kulcs in [k for k in ugy.ertelmezes if k.startswith(f"{eset_id}/")]:
+            del ugy.ertelmezes[kulcs]
+        self._naplo(ugy, f"eset_torolve:{eset_id}:{eset.mezok['eszkoz_neve'].ertek}", most)
+        self._mentes(ugy, most, None)
 
     def lepes_torlese(self, ugy: Ugy, kulcs: str) -> None:
         """Egy lépés újranyitása a lezárás előtt (pl. az összefoglaló kiegészítés után újra elhangzik)."""

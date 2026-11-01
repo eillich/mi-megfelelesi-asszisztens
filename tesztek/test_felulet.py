@@ -44,12 +44,13 @@ def aktualis(at):
     return ugy, Vezerlo(kezelo).kovetkezo(ugy, datetime.now())
 
 
-def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset()):
-    """A felületen keresztül végigviszi az ügyet a lezárásig; a feltett lépések kulcsait adja vissza."""
+def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset(), meddig=None):
+    """A felületen keresztül végigviszi az ügyet a lezárásig (vagy a `meddig` lépéstípusig);
+    a feltett lépések kulcsait adja vissza."""
     lepesek = []
     for _ in range(200):
         ugy, lepes = aktualis(at)
-        if ugy.munkamenet.munkamenet_allapota == "lezarva":
+        if ugy.munkamenet.munkamenet_allapota == "lezarva" or lepes.tipus == meddig:
             break
         lepesek.append(lepes.kulcs)
         t = lepes.tipus
@@ -147,4 +148,28 @@ def test_ertelmezett_teny_a_panelen_es_potlas(at):
     assert not at.exception
     ugy, _ = aktualis(at)
     assert ugy.mezok["arbevetel_sav"].ertek == "2_millio_euro_alatt"
-    assert any("Nincs további teendője." in c.markdown[0].value for c in at.chat_message if c.markdown)
+    # az elküldendő irat (kérdőív) még hátravan, ezért a zárás ezt felsorolja
+    vege = [c.markdown[0].value for c in at.chat_message if c.markdown][-1]
+    assert "Nincs további teendője." not in vege and "Elküldendő irat" in vege
+
+
+def test_programfelvetel_cel_nelkul_figyelmeztet(at):
+    vegigvisz(at, meddig="programfelvetel")
+    at.text_input[0].input("csevegőprogram")
+    gomb(at, "Felírom").click().run()
+    assert not at.exception
+    assert any("mire használják" in w.value for w in at.warning)
+    ugy, lepes = aktualis(at)
+    assert ugy.esetek == [] and lepes.tipus == "programfelvetel"
+
+
+def test_esetlistan_torolheto_a_ketszer_felirt_program(at):
+    vegigvisz(at, meddig="esetlista")
+    ugy, _ = aktualis(at)
+    assert len(ugy.esetek) == 1
+    valaszto = next(s for s in at.selectbox if s.label == "Melyik?")
+    valaszto.set_value(ugy.esetek[0].eset_id)
+    gomb(at, "Töröljük, ezt kétszer írtam fel / nem használjuk").click().run()
+    assert not at.exception
+    ugy, lepes = aktualis(at)
+    assert ugy.esetek == [] and lepes.tipus == "esetlista"

@@ -241,7 +241,7 @@ def test_az_esetek_rogzitett_csoportsorrendje(kornyezet):
     assert [e.eset_id for e in v.esetek_sorrendje(ugy)] == ["E3", "E2", "E1", "E4"]
     lepes = v.kovetkezo(ugy, f.most)
     assert lepes.kulcs == "E3/3.1"
-    assert any("toborzóprogram" in b and "(1. program a 4 közül.)" in b for b in lepes.bevezeto)
+    assert any("toborzóprogram" in b and "(1. a 4 közül.)" in b for b in lepes.bevezeto)
     assert any(b.startswith("Köszönöm. Most a felsorolt programokat") for b in lepes.bevezeto)
 
 
@@ -375,6 +375,64 @@ def test_tervezett_eset_rovidtett_melyitese(kornyezet):
     assert "E1/2.E.1" not in ugy.lepesek and "E1/4.3" not in ugy.lepesek
 
 
+def test_tervezett_eset_nyitomondata_a_celt_nevezi_meg(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.10": igen(),
+        "2.10/programok": [Valasz(muvelet="hozzaad", adatok={"cel": "hírlevél küldésre", "bevezetes": "otlet"}), kesz()],
+    })
+    f.amig(lambda f: "E1/3.T.1" not in f.ugy.lepesek)
+    elso = next(lepes for lepes in f.lepesek if lepes.kulcs == "E1/3.T.1")
+    assert "Most nézzük ezt a tervezett bevezetést: hírlevél küldésre. (1. a 1 közül.)" in elso.bevezeto
+    assert not any("még nincs kiválasztva" in b for b in elso.bevezeto)
+
+
+def test_esetlista_javitas_es_torles(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.1": igen(), "2.1/programok": lista(("Chatgpt", "levélírásra"), ("chatgpt", "levélírásra"),
+                                                ("fordító", "fordításra")),
+        "2.11": [Valasz(muvelet="torol", szoveg="törlés", adatok={"eset_id": "E2"}),
+                 Valasz(muvelet="javit", szoveg="javítás", adatok={"eset_id": "E3", "program": "",
+                                                                   "cel": "szerződések fordítására"}),
+                 Valasz(muvelet="rendben", szoveg="Igen, teljes.")],
+    })
+    f.amig(lambda f: "E1/3.1" not in f.ugy.lepesek)
+    assert [e.eset_id for e in ugy.esetek] == ["E1", "E3"]
+    assert not any(k.startswith("E2/") for k in ugy.lepesek)
+    assert any(n["esemeny"].startswith("eset_torolve:E2") for n in ugy.munkamenet.esemenynaplo)
+    cel = ugy.eset("E3").mezok["felhasznalasi_cel"]
+    assert cel.ertek == "szerződések fordítására"
+    assert cel.ugyfel_valasza == "fordító, fordításra | [javítás a 2.11-nél] szerződések fordítására"
+    assert ugy.eset("E3").mezok["eszkoz_neve"].ertek == "fordító"
+    # a 2.11 a javítás és a törlés után újra elhangzik; az új eset nem kapja meg a törölt azonosítót
+    assert f.kulcsok().count("2.11") == 3
+    assert kezelo.uj_eset(ugy, "új", "új", f.most).eset_id == "E4"
+
+
+def test_programfelvetel_cel_nelkul_nem_rogzit(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.1": igen()})
+    f.amig(lambda f: "2.1" not in f.ugy.lepesek)
+    lepes = v.kovetkezo(ugy, f.most)
+    assert lepes.tipus == "programfelvetel"
+    with pytest.raises(ValueError):
+        v.rogzit(ugy, lepes, Valasz(muvelet="hozzaad", szoveg="Chatgpt", adatok={"program": "Chatgpt", "cel": " "}),
+                 f.most)
+    assert ugy.esetek == []
+
+
+def test_ha_csak_irat_maradt_a_visszatero_ugyfel_a_listat_latja(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra"))})
+    f.zarasig()
+    assert {t.tipus for t in v.tennivalok(ugy)} == {"irat_kuldendo"}
+    vege = v.kovetkezo(ugy, f.most)
+    assert vege.tipus == "vege" and vege.szoveg.startswith("**Ami még hátravan:**")
+    assert "Elküldendő irat" in vege.szoveg and "T-001" in vege.szoveg
+    assert "Nincs további teendője" not in vege.szoveg
+
+
 def test_ures_esetlista_eseten_a_3_modul_elmarad(kornyezet):
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy)
@@ -459,10 +517,10 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
     assert ugy.munkamenet.osszefoglalo_megerositve is False
     tennivalok = {t.kulcs: t for t in v.tennivalok(ugy)}
-    assert set(tennivalok) == {"mezo:arbevetel_sav", "E1/mezo:elofizetesi_konstrukcio", "2.7",
+    assert set(tennivalok) == {"mezo:arbevetel_sav", "E1/2.E.1", "2.7",
                                "E1/4.3#a szállítóval kötött szerződés"}
     assert tennivalok["2.7"].tipp.startswith("Az üzemeltetésért felelős kollégától")
-    assert tennivalok["E1/mezo:elofizetesi_konstrukcio"].tipp.startswith("A számlából")
+    assert tennivalok["E1/2.E.1"].hianyzo == ["elofizetesi_konstrukcio"]
     assert tennivalok["E1/4.3#a szállítóval kötött szerződés"].tipus == "irat_letezik"
     szoveg = f.uzenetek[-1]
     assert szoveg.startswith("Köszönöm a válaszait, a felmérést lezártam.")
@@ -473,17 +531,20 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
     assert belepes.tipus == "potlas_belepes" and "4 megválaszolandó kérdés" in belepes.szoveg
     f.fk.update({
         "P1/mezo:arbevetel_sav": Valasz("2_millio_euro_alatt", "kb. 800 millió Ft alatt"),
-        "P1/E1/mezo:elofizetesi_konstrukcio": Valasz(None, "üzleti csomag"),
+        "P1/E1/2.E.1": Valasz(adatok={"csomag": "üzleti csomag"}),
         "P1/2.7": Valasz("nem", "Nem"),
         "P1/E1/4.3#a szállítóval kötött szerződés": Valasz(adatok={"a szállítóval kötött szerződés": "atadando"}),
     })
     f.amig(lambda f: not any(k.startswith("P1/vege") for k in f.ugy.lepesek))
     assert [k for k in f.kulcsok() if k.startswith("P1/")] == [
-        "P1/belepes", "P1/mezo:arbevetel_sav", "P1/E1/mezo:elofizetesi_konstrukcio", "P1/2.7",
+        "P1/belepes", "P1/mezo:arbevetel_sav", "P1/E1/2.E.1", "P1/2.7",
         "P1/E1/4.3#a szállítóval kötött szerződés", "P1/vege"]
     assert ugy.mezok["arbevetel_sav"].ertek == "2_millio_euro_alatt"
+    assert ugy.eset("E1").mezok["elofizetesi_konstrukcio"].ertek == "üzleti csomag"
     assert [t.tipus for t in v.tennivalok(ugy)] == ["irat_kuldendo"]
-    assert "Nincs további teendője." in f.uzenetek[-1]
+    # az elküldendő irat még hátravan: nem „Nincs további teendője”
+    assert "Nincs további teendője." not in f.uzenetek[-1]
+    assert "Elküldendő irat: csevegő: a szállítóval kötött szerződés" in f.uzenetek[-1]
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
 
 
