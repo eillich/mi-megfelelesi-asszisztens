@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v10, 2026. november 6.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v11, 2026. november 6.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -886,6 +886,13 @@ szovegek:
   szoveg: 'Ezt külön is felírtam, később rátérünk.
 
     '
+- id: meg_program
+  modul: null
+  szakasz: parbeszed
+  cimke: Újabb program ugyanarra (a programfelvétel után, amíg az ügyfél újat nevez meg)
+  szoveg: 'Használnak-e erre még más programot?
+
+    '
 - id: ellentmondas
   modul: null
   szakasz: parbeszed
@@ -1152,4 +1159,4 @@ szabalyok:
   szakasz: parbeszed
   cim: Párbeszéd-szövegek a „B” változatban (jóváhagyva, 2026-11-06)
   leiras:
-  - A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/b-ertelmezo-utasitas.md`). Az alábbi rögzített mondatokat a vezérlő mondja el; a szögletes zárójeles részeket az ügyfél szó szerinti szavaival tölti ki, a modell nem fogalmaz. Az első kettő a 3. modul közös szabályaiból kiemelve (szövegük változatlan), a második kettő Éva döntése (2026-11-06, az értelmező utasítás 2. és 3. felvetése).
+  - 'A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/b-ertelmezo-utasitas.md`). Az alábbi rögzített mondatokat a vezérlő mondja el (a harmadikat Éva döntésével, 2026-11-06: „Kérjük ezt a mondatot”); a szögletes zárójeles részeket az ügyfél szó szerinti szavaival tölti ki, a modell nem fogalmaz. Az első kettő a 3. modul közös szabályaiból kiemelve (szövegük változatlan), a második kettő Éva döntése (2026-11-06, az értelmező utasítás 2. és 3. felvetése).'

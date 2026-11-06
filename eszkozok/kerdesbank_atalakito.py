@@ -79,6 +79,7 @@ SZOVEG_AZONOSITOK = [
     "potlas_vege",
     "megerosites",
     "uj_program_menet_kozben",
+    "meg_program",
     "ellentmondas",
     "ismetles",
 ]

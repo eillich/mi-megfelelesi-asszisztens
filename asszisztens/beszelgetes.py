@@ -47,7 +47,8 @@ class Beszelgetes:
         lepes = self.v.kovetkezo(ugy, most)
         fuggo = ugy.beszelgetes.get("fuggo")
         if fuggo and fuggo["kulcs"] == lepes.kulcs:
-            return Fordulo([fuggo["kerdes_szoveg"]], lepes, self.gombok(lepes))
+            gombok = ["Nincs több"] if fuggo["tipus"] == "meg_program" else self.gombok(lepes)
+            return Fordulo([fuggo["kerdes_szoveg"]], lepes, gombok)
         elore = self._elore(ugy, lepes)
         if elore:
             szoveg = self.szoveg("megerosites").replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"])
@@ -99,7 +100,8 @@ class Beszelgetes:
             return self._modell_nelkul(ugy, lepes, szoveg, most)
 
         elozmeny, rogzitendo = self._elozmeny(ugy, lepes, fuggo, szoveg)
-        e = self.e.ertelmez(ugy, lepes, rogzitendo, elozmeny)
+        gyors = self._gombvalasz(lepes, szoveg, fuggo)
+        e = gyors if gyors else self.e.ertelmez(ugy, lepes, rogzitendo, elozmeny)
         self._naplo(ugy, lepes, rogzitendo, e, most)
 
         uzenetek: list[str] = []
@@ -137,6 +139,17 @@ class Beszelgetes:
 
     # --- segédek ---------------------------------------------------------------------
 
+    def _gombvalasz(self, lepes: Lepes, szoveg: str, fuggo: dict | None) -> Ertelmezes | None:
+        """A „Nem értem a kérdést” és az egyszerű kérdéseknél a „Nem tudom” gomb egyértelmű: modellhívás
+        nélkül kezelhető (olcsóbb, és nem függ a modelltől). Minden más a modellhez megy."""
+        if szoveg == "Nem értem a kérdést":
+            return Ertelmezes(True, szandek="nem_erti", megjegyzes="gomb, modellhívás nélkül")
+        if (szoveg == "Nem tudom" and lepes.nem_tudom and (fuggo or {}).get("tipus") in (None, "nem_erti", "ismetles")
+                and lepes.tipus in ("zart", "tobbes", "szabad", "igen_nem")):
+            return Ertelmezes(True, szandek="nem_tudom", megjegyzes="gomb, modellhívás nélkül",
+                              valaszok=[Valasz(nem_tudja=True, szoveg=szoveg)])
+        return None
+
     def _elozmeny(self, ugy: Ugy, lepes: Lepes, fuggo: dict | None, szoveg: str) -> tuple[dict | None, str]:
         """A modellnek átadott előzmény és a rögzítendő (szó szerinti) válasz."""
         if not fuggo:
@@ -162,6 +175,11 @@ class Beszelgetes:
                                f"(kód: {ertek!r}). Ha az ügyfél megerősíti, ezt add vissza; ha javít, a javítást "
                                "értelmezd a kérdésre adott válaszként."},
                     f"{el.get('idezet', '')} [megerősítés] {szoveg}")
+        if t == "meg_program":
+            return ({"leiras": f"Az ügyfél már felírt programot ennél a kérdésnél; most ezt kérdeztük: "
+                               f"„{fuggo['kerdes_szoveg']}”. Ha újabb programot nevez meg, a programok listájába "
+                               "tedd; ha nincs több (például „nem”, „nincs”), a kesz legyen igaz."},
+                    szoveg)
         if t == "ismetles":
             return {"leiras": "A kérdést megismételtük, mert az előző választ nem lehetett értelmezni.",
                     "pontositas_volt": True}, szoveg
@@ -216,6 +234,8 @@ class Beszelgetes:
             elore.pop(f"{lepes.eset_id}/{lepes.mezo}", None)  # a megerősített / megválaszolt mező lezárul
         for x in e.elore:
             elore[f"{x['eset_id']}/{x['mezo']}"] = x
+        if lepes.tipus == "programfelvetel" and not any(v.muvelet == "kesz" for v in e.valaszok):
+            self._fuggo(ugy, lepes, "meg_program", self.szoveg("meg_program"))
         modul = int(lepes.kerdes_id.split(".")[0]) if lepes.kerdes_id and lepes.kerdes_id[0].isdigit() else 0
         if e.uj_programok and modul >= 3:
             for p in e.uj_programok:

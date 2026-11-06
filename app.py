@@ -1,6 +1,12 @@
-"""Az asszisztens modell nélküli, kipróbálható felülete (3. mérföldkő): a „B” változat vezérlése.
+"""Az asszisztens kipróbálható felülete: a „B” változat vezérlése.
 
 Indítás:  streamlit run app.py
+
+Két felület (a tesztelői panelen választható):
+- Beszélgetés (4. mérföldkő): az ügyfél gépel vagy gyorsválasz-gombot nyom; a választ a modell értelmezi
+  (Claude API, ha a titkos beállításokban van `ANTHROPIC_API_KEY`), kulcs nélkül egy szabályalapú bemutató
+  értelmező. Az ügyfélnek szóló minden mondat a kérdésbankból jön.
+- Űrlapok (3. mérföldkő): modell nélkül, a válaszlehetőségek űrlapon.
 
 - Főoldal: amit az ügyfél lát. Minden kérdés a jóváhagyott kérdésbankból jön; a válaszlehetőségek
   gombok, „Nem tudom” és „Nem értem a kérdést” mindig van; minden válasz azonnal mentődik.
@@ -21,6 +27,9 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 
 from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
+from asszisztens.bemutato_ertelmezo import bemutato_kliens
+from asszisztens.beszelgetes import Beszelgetes
+from asszisztens.ertelmezo import MODELL, AnthropicKliens, Ertelmezo
 from asszisztens.munkamenet import LezartKerdes, Munkamenetkezelo, NincsHozzaferes
 from asszisztens.tarolo import JsonTarolo
 from asszisztens.vezerlo import (
@@ -62,6 +71,27 @@ ss.setdefault("befejezve", None)    # a zárás vagy a pótlás végén kiírt s
 ss.setdefault("magyarazat", None)   # a „Nem értem” gomb után megjelenő magyarázat (lépéskulcs)
 ss.setdefault("szamlalo", 0)        # a beviteli elemek kulcsához: minden válasz után új elemek
 ss.setdefault("esemenyek", [])
+ss.setdefault("felulet", "Beszélgetés")
+ss.setdefault("ertelmezo", None)
+
+
+def api_kulcs() -> str | None:
+    """Az API-kulcs a Streamlit titkos beállításaiból vagy környezeti változóból; soha nem a kódban."""
+    try:
+        kulcs_ = st.secrets.get("ANTHROPIC_API_KEY")
+    except Exception:  # nincs secrets.toml
+        kulcs_ = None
+    return kulcs_ or os.environ.get("ANTHROPIC_API_KEY") or None
+
+
+CLAUDE = f"Claude API ({MODELL})"
+BEMUTATO = "Bemutató értelmező (szabályalapú, kulcs nélkül)"
+
+
+@st.cache_resource
+def beszelgetes_rendszer(ertelmezo_neve: str) -> Beszelgetes:
+    kliens = AnthropicKliens(api_kulcs()) if ertelmezo_neve == CLAUDE else bemutato_kliens()
+    return Beszelgetes(vezerlo, Ertelmezo(vezerlo, kliens))
 
 
 def most() -> datetime:
@@ -128,6 +158,17 @@ def tesztelo_panel():
         for e in ss.esemenyek:
             st.info(e)
 
+    with sb.expander("Felület és értelmező", expanded=False):
+        ss.felulet = st.radio("Felület", ["Beszélgetés", "Űrlapok"], index=["Beszélgetés", "Űrlapok"].index(
+            ss.felulet), help="Beszélgetés: 4. mérföldkő, a modell értelmez. Űrlapok: 3. mérföldkő, modell nélkül.")
+        lehetosegek = ([CLAUDE] if api_kulcs() else []) + [BEMUTATO]
+        if ss.ertelmezo not in lehetosegek:
+            ss.ertelmezo = lehetosegek[0]
+        ss.ertelmezo = st.radio("Értelmező", lehetosegek, index=lehetosegek.index(ss.ertelmezo))
+        if not api_kulcs():
+            st.caption("Nincs API-kulcs a titkos beállításokban, ezért csak a bemutató értelmező érhető el. "
+                       "Ez rövid, egyértelmű válaszokat ért (gombok, „igen”, „nem tudom”, „ChatGPT – levélírásra”).")
+
     if ss.ugy_id is None:
         return
     ugy = kezelo.tarolo.betoltes(ss.ugy_id)
@@ -138,8 +179,8 @@ def tesztelo_panel():
         st.rerun()
 
     with sb.expander("Értelmezett tények", expanded=False):
-        st.caption("A 4. mérföldkőben ezeket a modell állapítja meg a szabad válaszokból. "
-                   "Ha nincs beállítva, az asszisztens kérdez, és nem hagy ki semmit.")
+        st.caption("A beszélgetésben ezeket a modell állapítja meg a szabad válaszokból; itt felülbírálhatók. "
+                   "Ha nincs beállítva, a vezérlő a jóváhagyott alapértelmezés szerint jár el.")
         valtozott = False
         for t in [t for t in TENYEK if t.szint == "ugy"]:
             valtozott |= teny_valaszto(ugy, t.kulcs, t)
@@ -152,6 +193,24 @@ def tesztelo_panel():
                 valtozott |= teny_valaszto(ugy, f"{e.eset_id}/{t.kulcs}", t)
         if valtozott:
             st.rerun()
+
+    with sb.expander("A modell értelmezése"):
+        hasznalat = [n.get("hasznalat") or {} for n in ugy.modell_naplo]
+        st.markdown(f"- Hívások: **{len(ugy.modell_naplo)}**, ebből érvénytelen: "
+                    f"{sum(not n['ervenyes'] for n in ugy.modell_naplo)}\n"
+                    f"- Tokenek: bemenet {sum(h.get('bemenet', 0) for h in hasznalat)}, "
+                    f"gyorsítótárból {sum(h.get('gyorsitotar_olvasas', 0) for h in hasznalat)}, "
+                    f"kimenet {sum(h.get('kimenet', 0) for h in hasznalat)}")
+        for n in reversed(ugy.modell_naplo[-15:]):
+            h = n.get("hasznalat") or {}
+            st.markdown(f"**{n['kulcs']}** – {n['szandek']}{'' if n['ervenyes'] else ' (érvénytelen)'}"
+                        f"{' · nyersen rögzítve' if n.get('nyersen_rogzitve') else ''}  \n"
+                        f"„{n['ugyfel_valasza'][:200]}”  \n*{n.get('megjegyzes', '')}*  \n"
+                        f"tokenek: {h.get('bemenet', 0)} + {h.get('kimenet', 0)}")
+            if n.get("hibak"):
+                st.caption("Elvetve: " + "; ".join(n["hibak"]))
+            with st.popover("A modell kimenete"):
+                st.json(n.get("kimenet") or {})
 
     with sb.expander("Mentett adatok"):
         mm = ugy.munkamenet
@@ -257,6 +316,10 @@ def ugyfelnezet():
         st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
         return
 
+    if ss.felulet == "Beszélgetés":
+        beszelgetes_nezet(ugy)
+        return
+
     lepes = vezerlo.kovetkezo(ugy, most())
     with st.chat_message("assistant"):
         for b in lepes.bevezeto:
@@ -274,6 +337,57 @@ def ugyfelnezet():
                     naplo().extend([("user", szoveg.strip()), ("assistant", valasz)])
                     ss.szamlalo += 1
                     st.rerun()
+
+
+def beszelgetes_nezet(ugy):
+    """4. mérföldkő: az ügyfél gépel vagy gyorsválasz-gombot nyom; a választ a modell értelmezi."""
+    b = beszelgetes_rendszer(ss.ertelmezo)
+    f = b.kerdes(ugy, most())
+    with st.chat_message("assistant"):
+        for u in f.uzenetek:
+            st.markdown(u)
+    if f.vege:
+        return
+    gombok = list(f.gombok)
+    if f.lepes.magyarazat and f.lepes.tipus not in ("nyitas", "potlas_belepes"):
+        gombok.append("Nem értem a kérdést")
+    valasztott = None
+    if gombok:
+        oszlopok = st.columns(min(len(gombok), 4))
+        for i, g in enumerate(gombok):
+            if oszlopok[i % 4].button(g, key=kulcs(f"gomb{i}"), width="stretch"):
+                valasztott = g
+    beirt = st.chat_input("Írja be a válaszát…", key=kulcs("chat"))
+    szoveg = valasztott or beirt
+    if not szoveg:
+        jogi_kerdes_doboz(ugy, f.lepes)
+        return
+    naplo().append(("assistant", "\n\n".join(f.uzenetek)))
+    naplo().append(("user", szoveg))
+    try:
+        with st.spinner("Rögzítem…"):
+            uzenetek = b.valasz(ugy, szoveg, most())
+    except (LezartKerdes, NincsHozzaferes, ValueError) as hiba:
+        st.error(str(hiba))
+        return
+    for u in uzenetek:
+        naplo().append(("assistant", u))
+    if f.lepes.tipus in ("lezaras", "potlas_vege") and uzenetek \
+            and vezerlo.kovetkezo(ugy, most()).tipus in ("vege", "nincs_hozzaferes"):
+        ss.befejezve = uzenetek[-1]
+    ss.szamlalo += 1
+    st.rerun()
+
+
+def jogi_kerdes_doboz(ugy, lepes: Lepes):
+    with st.expander("Jogi kérdésem van"):
+        with st.form(kulcs("jogi")):
+            szoveg = st.text_area("Írja le a kérdését. Szó szerint feljegyzem az ügyvédnek.")
+            if st.form_submit_button("Feljegyzés") and szoveg.strip():
+                valasz = vezerlo.jogi_kerdes(ugy, szoveg.strip(), most(), lepes.eset_id)
+                naplo().extend([("user", szoveg.strip()), ("assistant", valasz)])
+                ss.szamlalo += 1
+                st.rerun()
 
 
 def lepes_urlap(ugy, lepes: Lepes):

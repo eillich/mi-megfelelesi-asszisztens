@@ -55,9 +55,11 @@ class Futtato:
         self.most = MOST
         self.atirat: list[tuple[str, str]] = []
 
-    def _kimenet(self, kulcs, szoveg):
+    def _kimenet(self, kulcs, szoveg, uzenet):
         if self.kulonleges.get(kulcs):
             return self.kulonleges[kulcs].pop(0)
+        if "Használnak-e erre még más programot?" in uzenet:
+            return {"szandek": "valasz", "megjegyzes": "nincs több", "adatok": {"kesz": True}}
         return alapkimenet(self.v.kovetkezo(self.ugy, self.most), szoveg)
 
     def kerdes(self):
@@ -198,6 +200,23 @@ def test_tobb_program_egy_valaszban_a_tenyekkel(tmp_path):
     assert [e.mezok["eszkoz_neve"].ertek for e in f.ugy.esetek] == ["ChatGPT", "toborzóprogram"]
     assert f.ugy.ertelmezes["E2/emberekrol_2_modulban"] is True
     assert f.v.eset_csoportja(f.ugy, f.ugy.eset("E2")) == 1
+    k = f.kerdes()
+    assert k.lepes.kulcs == "2.1/programok" and k.uzenetek == ["Használnak-e erre még más programot?"]
+    assert k.gombok == ["Nincs több"]
+    f.mond("Nem, nincs több.")
+    assert f.kerdes().lepes.kulcs == "E1/2.E.1"
+
+
+def test_ujabb_program_a_rakerdezes_utan(tmp_path):
+    f = Futtato(tmp_path, {"2.1/programok": [
+        {"szandek": "valasz", "megjegyzes": "x", "adatok": {"programok": [{"program": "ChatGPT", "cel": "levélírásra"}]}},
+        {"szandek": "valasz", "megjegyzes": "y", "adatok": {"programok": [{"program": "fordító", "cel": "fordításra"}]}}]})
+    f.amig(lambda f: f.lepes.kulcs != "2.1/programok")
+    f.mond("A ChatGPT-t levelekhez.")
+    f.mond("Igen, egy fordítót is.")
+    assert [e.mezok["eszkoz_neve"].ertek for e in f.ugy.esetek] == ["ChatGPT", "fordító"]
+    assert f.kerdes().uzenetek == ["Használnak-e erre még más programot?"]
+    f.mond("Nincs több")
     assert f.kerdes().lepes.kulcs == "E1/2.E.1"
 
 
@@ -307,3 +326,14 @@ def test_az_anthropic_kliens_hivasa_kulcs_nelkul(monkeypatch):
     assert hivas["tool_choice"] == {"type": "tool", "name": "ertelmezes"}
     assert hivas["system"][0]["cache_control"] == {"type": "ephemeral"}
     assert hasznalat["gyorsitotar_olvasas"] == 1000
+
+
+def test_nem_ertem_es_nem_tudom_gomb_modellhivas_nelkul(tmp_path):
+    f = Futtato(tmp_path)
+    f.amig(lambda f: f.lepes.kulcs != "1.4")
+    hivasok = len(f.kliens.hivasok)
+    f.mond("Nem értem a kérdést")
+    assert f.kerdes().uzenetek[0].startswith(f.v.bank.kerdes("1.4").ha_nem_erti)
+    f.mond("Nem tudom")
+    assert len(f.kliens.hivasok) == hivasok
+    assert f.ugy.mezok["arbevetel_sav"].allapot == "nem_tudja"

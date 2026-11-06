@@ -1,4 +1,4 @@
-# A modell nélküli felület kipróbálása (3. mérföldkő)
+# A felület kipróbálása (3–4. mérföldkő)
 
 A felület a „B” változat vezérlését mutatja be modell nélkül: a rögzített kérdésbankból, a jóváhagyott sorrendben, a feltételekkel és a rövid úttal kérdez, és minden választ azonnal ment. Válaszadás gombokkal és szövegmezővel történik. Ahol a „B” változatban a modell értelmezné a szabad választ, ott a tesztelői panelen lehet beállítani az értelmezett tényt.
 
@@ -43,8 +43,22 @@ Helyi futtatás (ha mégis telepítene Pythont): `pip install -r requirements.tx
 8. **Jogi kérdés bármikor:** a „Jogi kérdésem van” rész szó szerint feljegyzi a kérdést.
 9. **Mentett adatok:** a panelen táblázatban látszik minden mező értéke, állapota és a szó szerinti válasz; az ügy JSON-ban letölthető.
 
-## Ami ebben a mérföldkőben még nincs
+## 4. mérföldkő: beszélgetés a modellel („B” változat)
 
-- A modell (4. mérföldkő): szabad szöveges válasz értelmezése, visszakérdezés, megerősítő mondat a már elhangzott válaszra.
+A tesztelői panel **Felület és értelmező** részében választható:
+
+- **Felület:** *Beszélgetés* (alapértelmezés; az ügyfél gépel, vagy gyorsválasz-gombot nyom) vagy *Űrlapok* (a 3. mérföldkő modell nélküli felülete).
+- **Értelmező:** *Claude API*, ha az alkalmazás titkos beállításai között van `ANTHROPIC_API_KEY`; kulcs nélkül csak a *bemutató értelmező* érhető el. Ez nem modell: egyszerű szabályokkal rövid, egyértelmű válaszokat ért (gombfeliratok, „igen”, „nem tudom”, „ChatGPT – levélírásra”). Csak a felület kipróbálására való.
+
+A panel **A modell értelmezése** része lépésenként mutatja az ügyfél szó szerinti válaszát, a modell döntését (szándék, indoklás, elvetett részek, a teljes kimenet) és a tokenszámot.
+
+Az API-kulcs beállítása (csak a tulajdonos végezheti, a kulcs soha nem kerül a kódtárba vagy a beszélgetésbe):
+
+1. platform.claude.com → Settings → API keys → **Create key**; lehetőleg egy külön munkaterületen (pl. „Szakdolgozat”), hogy a költség elkülönüljön.
+2. share.streamlit.io → az alkalmazás sorában **⋮ → Settings → Secrets**, és ide egy sorban: `ANTHROPIC_API_KEY = "…a kulcs…"` → **Save**. Az alkalmazás újraindul.
+
+## Ami még nincs
+
+- Az „A” változat (egy nagy prompt), 4. mérföldkő második fele.
 - A teljes tennivalólista és az ügyvédi munkaanyag, a jelzések és a szerepjavaslat (5. mérföldkő).
 - Ügyvédi felület (6.), szimulált ügyfél és értékelés (7.), tartós tárolás és belépés (8.).

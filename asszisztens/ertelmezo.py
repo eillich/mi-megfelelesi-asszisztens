@@ -129,7 +129,7 @@ class AnthropicKliens:
 
 class RogzitettKliens:
     """Tesztekhez és kulcs nélküli fejlesztéshez: előre megadott kimeneteket ad vissza, és megjegyzi a hívásokat.
-    `kimenetek`: lista (sorban), vagy függvény (lépéskulcs, ügyfélválasz) -> kimenet."""
+    `kimenetek`: lista (sorban), vagy függvény (lépéskulcs, ügyfélválasz, teljes üzenet) -> kimenet."""
 
     def __init__(self, kimenetek):
         self.kimenetek = kimenetek
@@ -140,7 +140,7 @@ class RogzitettKliens:
         if callable(self.kimenetek):
             kulcs = re.search(r"^  kulcs: (.+)$", uzenet, re.M).group(1)
             valasz = re.search(r"ÜGYFÉL VÁLASZA\n  „(.*)”\s*$", uzenet, re.S).group(1)
-            kimenet = self.kimenetek(kulcs, valasz)
+            kimenet = self.kimenetek(kulcs, valasz, uzenet)
         else:
             kimenet = self.kimenetek.pop(0)
         return kimenet, {"modell": "rogzitett", "bemenet": 0, "kimenet": 0, "gyorsitotar_olvasas": 0,
@@ -422,9 +422,13 @@ class Ertelmezo:
                     "program": program, "cel": cel,
                     "tenyek": {k: p.get(k) for k in ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban")
                                if isinstance(p.get(k), bool)}}))
-            if not ki_lista and not (d.get("kesz") or nt):
+            kesz = d.get("kesz") or nt or ertek == "nem"
+            if not ki_lista and not kesz:
                 raise ValueError("nincs program és nincs „nincs több”")
-            return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
+            # ha új program került fel, a programfelvétel nyitva marad: a beszélgetés rákérdez,
+            # használnak-e erre még más programot (Éva döntése, 2026-11-06)
+            return ki_lista + ([Valasz(muvelet="kesz", szoveg=szoveg)] if kesz or not any(
+                v.muvelet == "hozzaad" for v in ki_lista) else [])
 
         if t == "esetfelvetel":
             hianyzo = set(lepes.extra.get("hianyzo") or ("elofizetesi_konstrukcio", "hozzaferes_modja"))
