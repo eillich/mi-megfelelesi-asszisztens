@@ -249,3 +249,15 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     ugy, _ = aktualis(bat)
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
     assert ugy.esetek[0].mezok["eszkoz_neve"].ertek == "csevegőprogram"
+
+
+def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):
+    """Élő próba, 2026-11-06: az „Értelmezett tények” választói minden megjelenítéskor visszaírták a saját
+    állapotukat, és törölték a modell által megállapított tényeket."""
+    kezelo = Munkamenetkezelo(JsonTarolo(bat.tarolo_mappa))
+    ugy = kezelo.tarolo.betoltes("TESZT-UI")
+    kezelo.ertelmezes_beallitasa(ugy, "hatarido_kerdes", False)   # mintha a modell állapította volna meg
+    gomb(bat, "Kezdhetjük").click().run()
+    bat.run()
+    assert not bat.exception
+    assert kezelo.tarolo.betoltes("TESZT-UI").ertelmezes.get("hatarido_kerdes") is False

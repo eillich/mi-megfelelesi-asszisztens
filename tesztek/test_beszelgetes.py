@@ -369,3 +369,91 @@ def test_technikai_hiba_nem_vezet_nem_tudom_rogziteshez(tmp_path):
     f.mond("Egy partner kérdezte.")
     assert f.ugy.mezok["megkereses_oka"].allapot == "nem_kerdeztuk"
     assert f.kerdes().uzenetek[0].startswith("Elnézést, ezt nem egészen értettem.")
+
+
+# --- az első élő próba (2026-11-06) hibáinak regressziós tesztjei ---------------------------------
+
+def test_igen_nem_valaszban_megnevezett_programok_rogzulnek(tmp_path):
+    f = Futtato(tmp_path, {"2.1": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {
+        "programok": [{"program": "csevegőprogram", "cel": "a levelekhez"},
+                      {"program": "képkészítő", "cel": "a hirdetésekhez"}]}}})
+    f.amig(lambda f: f.lepes.kulcs != "2.1")
+    f.mond("Igen, egy csevegőprogramot a levelekhez, meg egy képkészítőt a hirdetésekhez.")
+    assert [e.mezok["eszkoz_neve"].ertek for e in f.ugy.esetek] == ["csevegőprogram", "képkészítő"]
+    k = f.kerdes()
+    assert k.lepes.kulcs == "2.1/programok" and k.uzenetek == ["Használnak-e erre még más programot?"]
+
+
+def test_2_10_igen_valaszban_megnevezett_terv_rogzul(tmp_path):
+    f = Futtato(tmp_path, {"2.10": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {
+        "tervek": [{"cel": "hangalapú asszisztens a webshopban", "bevezetes": "eldontve", "idopont": "6-8 hét"}]}}})
+    f.amig(lambda f: f.lepes.kulcs != "2.10")
+    f.mond("Igen, hangalapú asszisztenst a webshopba, eldöntöttük, 6-8 hét múlva.")
+    terv = [e for e in f.ugy.esetek if e.hasznalat_allapota == "tervezett"]
+    assert len(terv) == 1 and terv[0].mezok["bevezetes_allapota"].ertek == "eldontve"
+    assert f.kerdes().lepes.kulcs == "2.11"
+
+
+def test_teruleti_kerdesnel_nincs_modell_altal_valaszthato_pontositas(tmp_path):
+    f = Futtato(tmp_path, {"2.10": {"szandek": "valasz", "ertek": "igen", "pontositas": 0, "megjegyzes": "x"}})
+    f.amig(lambda f: f.lepes.kulcs != "2.10")
+    f.mond("Igen")
+    assert "nem megadott pontosító kérdés: 0" in f.ugy.modell_naplo[-1]["hibak"]
+    assert f.kerdes().lepes.kulcs == "2.10/programok"
+    assert "pontosító kérdések: nincs" in f.kliens.hivasok[-1]["uzenet"]
+
+
+def test_ismeretlen_program_eset_ha_nem_tudja_megnevezni(tmp_path):
+    f = Futtato(tmp_path, {"2.7": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+                           "2.7/programok": {"szandek": "nem_tudom", "megjegyzes": "x"}})
+    f.amig(lambda f: f.lepes.kulcs != "2.7")
+    f.mond("Igen")
+    f.mond("Nem tudom")
+    e = f.ugy.esetek[-1]
+    assert e.mezok["eszkoz_neve"].ertek == "ismeretlen program"
+    assert e.mezok["felhasznalasi_cel"].ertek == "megfigyelés, beléptetés, biztonság"
+    assert f.v.eset_csoportja(f.ugy, e) == 1
+    assert f.kerdes().lepes.kulcs == f"{e.eset_id}/2.E.1"
+
+
+def test_esetlista_tervezett_hozzaadasa_cel_nelkul_is(tmp_path):
+    f = Futtato(tmp_path, {"2.11": [{"szandek": "valasz", "megjegyzes": "x", "adatok": {
+        "muvelet": "hozzaad_tervezett", "program": "hangalapú asszisztens"}},
+        {"szandek": "valasz", "megjegyzes": "y", "adatok": {"muvelet": "rendben"}}]})
+    f.amig(lambda f: f.lepes.kulcs != "2.11")
+    f.mond("Nem teljes, írtam a hangalapú asszisztens bevezetését.")
+    terv = [e for e in f.ugy.esetek if e.hasznalat_allapota == "tervezett"]
+    assert terv and terv[0].mezok["felhasznalasi_cel"].ertek == "hangalapú asszisztens"
+
+
+def test_ismetlesnel_a_modell_latja_az_elozo_valaszt_es_az_esetlista_nem_zsakutca(tmp_path):
+    rossz = {"szandek": "nem_kapcsolodik", "megjegyzes": "x"}
+    f = Futtato(tmp_path, {"2.11": [rossz, rossz]})
+    f.amig(lambda f: f.lepes.kulcs != "2.11")
+    f.mond("Nem teljes a lista, írtam a hangalapú asszisztenst.")
+    f.mond("de nem írtad hozzá, amit kértem")
+    assert "Az előző válasz: „Nem teljes a lista, írtam a hangalapú asszisztenst.”" in f.kliens.hivasok[-1]["uzenet"]
+    assert f.kerdes().lepes.kulcs != "2.11"
+    assert f.ugy.lepesek["2.11"]["ugyfel_valasza"].startswith("[nem értelmezhető válasz, az ügyvéd látja]")
+
+
+def test_a_2_modulban_elhangzott_cel_a_3_1_nel_megerosites(tmp_path):
+    f = Futtato(tmp_path, {"2.1/programok": {"szandek": "valasz", "megjegyzes": "x", "adatok": {
+        "programok": [{"program": "Copilot", "cel": "leveleket fogalmaz"}]}}})
+    f.amig(lambda f: f.lepes.kulcs != "2.1/programok")
+    f.mond("A Copilot leveleket fogalmaz.")
+    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
+    assert k.uzenetek[-1] == "Úgy jegyeztem fel, hogy „leveleket fogalmaz”. Jól értem?"
+    assert "Kezdjük ezzel: Copilot (leveleket fogalmaz). (1. az 1 közül.)" in k.uzenetek
+
+
+def test_a_kontextusban_a_megkereses_oka(tmp_path):
+    f = Futtato(tmp_path)
+    f.amig(lambda f: f.lepes.kulcs != "1.2")
+    f.mond("kft")
+    assert "a megkeresés oka (az ügyfél szavaival): a válaszom" in f.kliens.hivasok[-1]["uzenet"]
+
+
+def test_nevelo():
+    from asszisztens.vezerlo import nevelo
+    assert [nevelo(n) for n in (1, 2, 5, 10, 15, 50, 51)] == ["az", "a", "az", "a", "a", "az", "az"]

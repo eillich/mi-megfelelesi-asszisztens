@@ -412,7 +412,7 @@ def test_tervezett_eset_nyitomondata_a_celt_nevezi_meg(kornyezet):
     })
     f.amig(lambda f: "E1/3.T.1" not in f.ugy.lepesek)
     elso = next(lepes for lepes in f.lepesek if lepes.kulcs == "E1/3.T.1")
-    assert "Most nézzük ezt a tervezett bevezetést: hírlevél küldésre. (1. a 1 közül.)" in elso.bevezeto
+    assert "Most nézzük ezt a tervezett bevezetést: hírlevél küldésre. (1. az 1 közül.)" in elso.bevezeto
     assert not any("még nincs kiválasztva" in b for b in elso.bevezeto)
 
 

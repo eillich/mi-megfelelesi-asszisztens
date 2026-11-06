@@ -242,22 +242,29 @@ def tesztelo_panel():
 
 
 def teny_valaszto(ugy, tkulcs: str, t) -> bool:
+    """Egy értelmezett tény a panelen. Csak akkor ír, ha a tesztelő ténylegesen átállítja: különben a választó
+    korábbi állapota felülírná azt, amit a modell közben megállapított (élő próba, 2026-11-06)."""
     jelenlegi = ugy.ertelmezes.get(tkulcs)
+    wkulcs = f"teny_{tkulcs}"
     if t.tobbes:
         cimkek = [c for c, _ in t.ertekek]
-        alap = [c for c, k in t.ertekek if jelenlegi and k in jelenlegi]
-        valasztott = st.multiselect(t.leiras, cimkek, default=alap, key=f"teny_{tkulcs}", help=t.hatas)
-        uj = [k for c, k in t.ertekek if c in valasztott] or None
+        ss[wkulcs] = [c for c, k in t.ertekek if jelenlegi and k in jelenlegi]
+        st.multiselect(t.leiras, cimkek, key=wkulcs, help=t.hatas, on_change=teny_mentese, args=(ugy, tkulcs, t))
     else:
         cimkek = [NINCS] + [c for c, _ in t.ertekek]
-        index = next((i + 1 for i, (_, k) in enumerate(t.ertekek) if k == jelenlegi), 0)
-        valasztott = st.selectbox(t.leiras, cimkek, index=index, key=f"teny_{tkulcs}",
-                                  help=f"{t.hatas}. Ha nincs beállítva: {t.ha_nincs}.")
-        uj = None if valasztott == NINCS else dict(t.ertekek)[valasztott]
-    if uj != jelenlegi:
-        kezelo.ertelmezes_beallitasa(ugy, tkulcs, uj)
-        return True
+        ss[wkulcs] = next((c for c, k in t.ertekek if k == jelenlegi), NINCS)
+        st.selectbox(t.leiras, cimkek, key=wkulcs, help=f"{t.hatas}. Ha nincs beállítva: {t.ha_nincs}.",
+                     on_change=teny_mentese, args=(ugy, tkulcs, t))
     return False
+
+
+def teny_mentese(ugy, tkulcs: str, t):
+    valasztott = ss[f"teny_{tkulcs}"]
+    if t.tobbes:
+        uj = [k for c, k in t.ertekek if c in valasztott] or None
+    else:
+        uj = None if valasztott == NINCS else dict(t.ertekek)[valasztott]
+    kezelo.ertelmezes_beallitasa(kezelo.tarolo.betoltes(ugy.ugy_azonosito), tkulcs, uj)
 
 
 # --- ügyfélnézet ---------------------------------------------------------------------------

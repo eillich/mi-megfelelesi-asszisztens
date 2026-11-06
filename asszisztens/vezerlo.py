@@ -232,6 +232,11 @@ HONAPOK = ["január", "február", "március", "április", "május", "június", "
            "szeptember", "október", "november", "december"]
 
 
+def nevelo(szam: int) -> str:
+    """A határozott névelő a szám kiejtése szerint: az 1, az 5, az 50; a 2, a 10."""
+    return "az" if str(szam)[0] == "5" or szam == 1 or 1000 <= szam < 2000 else "a"
+
+
 def magyar_datum(d: str | date | None) -> str:
     if not d:
         return "–"
@@ -727,7 +732,8 @@ class Vezerlo:
             lepes.bevezeto.append(
                 b.szoveg(sablon).szoveg.replace("[program]", self._program(ugy, lepes.eset_id))
                 .replace("[cél]", eset.mezok["felhasznalasi_cel"].ertek or "")
-                .replace("[n]", str(n)).replace("[összesen]", str(osszesen)).strip())
+                .replace("[n]", str(n)).replace("a [összesen]", f"{nevelo(osszesen)} {osszesen}")
+                .replace("[összesen]", str(osszesen)).strip())
 
     # --- rögzítés lépéstípusonként -------------------------------------------------
 
