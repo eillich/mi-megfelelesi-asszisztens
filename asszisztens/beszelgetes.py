@@ -112,6 +112,11 @@ class Beszelgetes:
 
         ismetles = (fuggo or {}).get("ismetles", 0)
         if not e.ervenyes or e.szandek == "nem_kapcsolodik":
+            # technikai hiba (a modellhívás nem sikerült) nem számít az ügyfél értelmezhetetlen válaszának:
+            # nem vezet „nem tudom” rögzítéshez, a kérdés megismétlődik
+            technikai = bool(e.hibak) and all(h.startswith("modellhívás") for h in e.hibak)
+            if technikai:
+                ismetles -= 1
             if ismetles >= 1 and self._nyers_rogzites(ugy, lepes, rogzitendo, most):
                 return uzenetek
             self._fuggo(ugy, lepes, "ismetles", f"{self.szoveg('ismetles')}\n\n{lepes.szoveg}", ismetles=ismetles + 1)

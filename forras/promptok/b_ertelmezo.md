@@ -4,7 +4,7 @@
 
 A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
 
-Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előírt szerkezetű (eszközhívás, JSON-séma); hőmérséklet 0; az állandó rendszerutasítás gyorsítótárazva, hogy a költség kisebb legyen.
+Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előírt szerkezetű (eszközhívás, JSON-séma); az állandó rendszerutasítás gyorsítótárazva, hogy a költség kisebb legyen. Az élő próba nyomán (2026-11-06): a Sonnet 5.5 a hőmérséklet beállítását és a kényszerített eszközhívást nem fogadja el, ezért a hőmérséklet nincs megadva, az eszköz használatát a 13. szabály írja elő, és a gondolkodás ki van kapcsolva (alacsony ráfordítás). Ha a modell mégsem hívja meg az eszközt, a kimenet érvénytelen, és a kérdés megismétlődik.
 
 ---
 
@@ -26,6 +26,7 @@ Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előí
 > 10. **Új program menet közben.** Ha az ügyfél egy eddig fel nem írt programot vagy egy program új felhasználási célját említi, rögzítsd az `uj_programok` listában (program, cél).
 > 11. **Ellentmondás.** Ha a válasz ellentmond egy korábban rögzített ténynek (a kontextusban megkapod), jelezd az `ellentmondas` mezőben: melyik korábbi tény, és mi a mostani állítás, szó szerinti idézettel.
 > 12. **Indoklás.** A `megjegyzes` mezőben egy mondatban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
+> 13. **Kimenet.** Minden válasznál pontosan egyszer hívd meg az `ertelmezes` eszközt, és más szöveget ne írj.
 
 ## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
 

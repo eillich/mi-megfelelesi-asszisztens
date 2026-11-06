@@ -205,8 +205,9 @@ def tesztelo_panel():
             h = n.get("hasznalat") or {}
             st.markdown(f"**{n['kulcs']}** – {n['szandek']}{'' if n['ervenyes'] else ' (érvénytelen)'}"
                         f"{' · nyersen rögzítve' if n.get('nyersen_rogzitve') else ''}  \n"
-                        f"„{n['ugyfel_valasza'][:200]}”  \n*{n.get('megjegyzes', '')}*  \n"
-                        f"tokenek: {h.get('bemenet', 0)} + {h.get('kimenet', 0)}")
+                        f"„{n['ugyfel_valasza'][:200]}”  \n"
+                        + (f"*{n['megjegyzes']}*  \n" if n.get("megjegyzes") else "")
+                        + f"tokenek: {h.get('bemenet', 0)} + {h.get('kimenet', 0)}")
             if n.get("hibak"):
                 st.caption("Elvetve: " + "; ".join(n["hibak"]))
             with st.popover("A modell kimenete"):
