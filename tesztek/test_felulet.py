@@ -29,7 +29,10 @@ def at(tmp_path, monkeypatch):
     monkeypatch.setenv("ASSZISZTENS_ADATMAPPA", str(tmp_path))
     import streamlit as st
     st.cache_resource.clear()
-    app = st_testing.AppTest.from_file(APP, default_timeout=60).run()
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    app = st_testing.AppTest.from_file(APP, default_timeout=60)
+    app.session_state["felulet"] = "Űrlapok"   # a 3. mérföldkő űrlapos felülete
+    app.run()
     app.sidebar.text_input[0].input("TESZT-UI")
     app.sidebar.text_input[1].input("Minta Kft.")
     gomb(app, "Ügy létrehozása").click().run()
@@ -59,7 +62,7 @@ def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset(), meddig=None):
         elif t == "nyitas":
             gomb(at, "Kezdhetjük").click()
         elif t == "zart":
-            at.radio[0].set_value(at.radio[0].options[2 if lepes.mezo == "letszam_sav" else 0])
+            at.main.radio[0].set_value(at.main.radio[0].options[2 if lepes.mezo == "letszam_sav" else 0])
             gomb(at, "Válasz").click()
         elif t == "tobbes":
             at.checkbox[0].check()
@@ -78,12 +81,12 @@ def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset(), meddig=None):
                 gomb(at, "Nincs több").click()
         elif t == "esetfelvetel":
             at.text_input[1].input("üzleti csomag")
-            at.radio[0].set_value("a cég által fizetett üzleti előfizetés")
+            at.main.radio[0].set_value("a cég által fizetett üzleti előfizetés")
             gomb(at, "Válasz").click()
         elif t == "esetlista":
             gomb(at, "Igen, jól látja").click()
         elif t == "iratok":
-            for r in at.radio:
+            for r in at.main.radio:
                 r.set_value("megvan")
             gomb(at, "Válasz").click()
         elif t == "intezkedes_iratok":
@@ -142,7 +145,7 @@ def test_ertelmezett_teny_a_panelen_es_potlas(at):
     gomb(at, "Új belépés ügyfélként").click().run()
     assert any("1 megválaszolandó kérdés" in c.markdown[0].value for c in at.chat_message if c.markdown)
     gomb(at, "Kezdhetjük").click().run()
-    at.radio[0].set_value("kb. 800 millió Ft alatt")
+    at.main.radio[0].set_value("kb. 800 millió Ft alatt")
     gomb(at, "Válasz").click().run()
     gomb(at, "Befejezés").click().run()
     assert not at.exception
@@ -180,3 +183,69 @@ def test_az_emlekezteto_ugyanabban_a_megjelenitesben_latszik(at):
     at.sidebar.number_input[0].set_value(10).run()
     assert not at.exception
     assert any("lezáratlan munkaanyag" in i.value for i in at.sidebar.info)
+
+
+
+# --- 4. mérföldkő: beszélgetés (a bemutató értelmezővel, kulcs nélkül) ---------------------------
+
+@pytest.fixture
+def bat(tmp_path, monkeypatch):
+    monkeypatch.setenv("ASSZISZTENS_ADATMAPPA", str(tmp_path))
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    import streamlit as st
+    st.cache_resource.clear()
+    app = st_testing.AppTest.from_file(APP, default_timeout=60).run()
+    app.sidebar.text_input[0].input("TESZT-UI")
+    app.sidebar.text_input[1].input("Minta Kft.")
+    gomb(app, "Ügy létrehozása").click().run()
+    assert not app.exception
+    app.tarolo_mappa = tmp_path
+    return app
+
+
+def utolso_asszisztens(app):
+    return [c.markdown[-1].value for c in app.chat_message if c.name == "assistant" and c.markdown][-1]
+
+
+def test_beszelgetes_gombbal_es_gepelve(bat):
+    gomb(bat, "Kezdhetjük").click().run()
+    assert not bat.exception
+    assert utolso_asszisztens(bat).startswith("Mi indította el")
+    bat.chat_input[0].set_value("Egy partnerünk kérdőívet küldött.").run()
+    assert not bat.exception
+    ugy, lepes = aktualis(bat)
+    assert ugy.mezok["megkereses_oka"].ugyfel_valasza == "Egy partnerünk kérdőívet küldött."
+    assert ugy.modell_naplo[-1]["kulcs"] == "1.1"
+    # a bemutató értelmező a panelen jelölve
+    assert any("A modell értelmezése" in e.label for e in bat.sidebar.expander)
+
+
+def test_beszelgetes_nem_ertem_gomb_a_rogzitett_magyarazattal(bat):
+    gomb(bat, "Kezdhetjük").click().run()
+    gomb(bat, "Nem értem a kérdést").click().run()
+    assert not bat.exception
+    ugy, lepes = aktualis(bat)
+    assert utolso_asszisztens(bat).startswith(lepes.magyarazat)
+
+
+def test_beszelgetes_vegig_a_lezarasig(bat):
+    valaszok = {"programfelvetel": "csevegőprogram – levélírásra"}
+    for _ in range(150):
+        ugy, lepes = aktualis(bat)
+        if ugy.munkamenet.munkamenet_allapota == "lezarva":
+            break
+        gombok = [b.label for b in bat.button]
+        if lepes.tipus == "programfelvetel" and "Használnak-e erre még más programot?" not in utolso_asszisztens(bat):
+            bat.chat_input[0].set_value(valaszok["programfelvetel"]).run()
+        elif lepes.tipus == "igen_nem":
+            gomb(bat, "Igen" if lepes.kerdes_id == "2.1" else "Nem").click().run()
+        elif lepes.tipus in ("szabad", "esetfelvetel", "fejleszto"):
+            bat.chat_input[0].set_value("nem tudom" if lepes.tipus != "szabad" else "három kolléga").run()
+        elif "Nem tudom" in gombok and lepes.tipus in ("zart", "tobbes"):
+            bat.chat_input[0].set_value(lepes.valaszok[-1][0]).run()
+        else:
+            gomb(bat, next(g for g in gombok if g not in ("Nem értem a kérdést", "Feljegyzés"))).click().run()
+        assert not bat.exception, lepes.kulcs
+    ugy, _ = aktualis(bat)
+    assert ugy.munkamenet.munkamenet_allapota == "lezarva"
+    assert ugy.esetek[0].mezok["eszkoz_neve"].ertek == "csevegőprogram"

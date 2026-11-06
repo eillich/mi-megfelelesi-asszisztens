@@ -1,0 +1,549 @@
+"""A „B” változat értelmező rétege (4. mérföldkő).
+
+A modell egyetlen feladata: az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára
+feldolgozható adattá alakítja – ugyanarra a szerkezetre (`Valasz`), amelyet a 3. mérföldkőben az űrlapok adtak.
+A következő kérdést továbbra is a vezérlő választja, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön.
+
+A modell kimenetét ez a modul ellenőrzi: csak megengedett kód, csak a lépéshez megadott tény, csak megadott
+pontosító kérdés. Ami nem felel meg, azt elveti (`Ertelmezes.ervenyes = False`).
+
+Az utasítás szövege: `forras/promptok/b_ertelmezo.md` (Éva jóváhagyásával, 2026-11-06).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Protocol
+
+from .adatmodell import Ugy
+from .vezerlo import (CIMKEK, IRAT_VALASZOK, TENY_KULCSOK, Lepes, Valasz, Vezerlo, cimke, idezetek)
+
+MODELL = "claude-sonnet-5-5"
+UTASITAS_FAJL = Path(__file__).resolve().parent.parent / "forras" / "promptok" / "b_ertelmezo.md"
+
+SZANDEKOK = ("valasz", "nem_tudom", "nem_erti", "csak_jogi_kerdes", "nem_kapcsolodik")
+
+# A vezérlő saját lépésként teszi fel ezeket a pontosító kérdéseket (zárt válaszból eldönthető feltétel),
+# ezért a modell nem választhatja őket: (kérdés, a pontosító idézet sorszáma).
+VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 0), ("3.7", 0), ("3.8", 0)}
+
+# Melyik lépésnél mely értelmezett tényeket töltheti ki a modell (a 14 tény, `vezerlo.TENYEK`).
+LEPES_TENYEI: dict[str, tuple[str, ...]] = {
+    "1.1": ("hatarido_kerdes", "megkereses_irat"),
+    "1.6": ("termekes_tevekenyseg",),
+    "2.E.1": ("szallito_a_nevbol",),
+    "3.1": ("jel_4", "elemzest_mar_elmondta", "magatol_kommunikal", "tartalom_fajtaja"),
+    "3.2": ("jel_4", "elemzest_mar_elmondta", "kivulallo_hasznalja"),
+    "3.3": ("jel_4", "elemzest_mar_elmondta", "csak_kesz_tartalom"),
+    "3.4.0": ("rangsorol_pontoz",),
+    "3.4.2": ("rangsorol_pontoz", "dontes_4_2"),
+}
+
+# A 3. modul lépéseinek mezői sorrendben: az „előre elmondott” válasz ezekre vonatkozhat.
+ESET_MEZOK_SORRENDBEN = ("felhasznalasi_cel", "felhasznalok", "kimenet_felhasznalasa", "elemzes_alapja",
+                         "szemelyekrol_szolo_dontes", "emberi_ellenorzes", "erintett_szemelyek", "sajat_nev_alatt",
+                         "kozvetlen_interakcio", "generalt_tartalom", "szemelyes_adat")
+
+KIMENET_SEMA: dict = {
+    "type": "object",
+    "properties": {
+        "szandek": {"type": "string", "enum": list(SZANDEKOK)},
+        "ertek": {"description": "zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél igen vagy nem",
+                  "anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "null"}]},
+        "adatok": {"type": "object", "description": "összetett lépések adatai (lásd az utasítás 4. pontját)"},
+        "reszben_nem_tudja": {"type": "array", "items": {"type": "string"}},
+        "pontositas": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+        "tenyek": {"type": "object"},
+        "elore": {"type": "array", "items": {"type": "object", "properties": {
+            "mezo": {"type": "string"}, "ertek": {}, "idezet": {"type": "string"}},
+            "required": ["mezo", "idezet"]}},
+        "uj_programok": {"type": "array", "items": {"type": "object", "properties": {
+            "program": {"type": "string"}, "cel": {"type": "string"}}, "required": ["program"]}},
+        "jogi_kerdesek": {"type": "array", "items": {"type": "string"}},
+        "ellentmondas": {"anyOf": [{"type": "null"}, {"type": "object", "properties": {
+            "korabbi": {"type": "string"}, "mostani_idezet": {"type": "string"}}}]},
+        "megjegyzes": {"type": "string"},
+    },
+    "required": ["szandek", "megjegyzes"],
+}
+
+
+# ---------------------------------------------------------------------------
+# A rendszerutasítás (a jóváhagyott tervezetből)
+# ---------------------------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def rendszerutasitas() -> str:
+    """Az utasításfájl 1. pontja (idézetblokk) és a kimenet leírása (3–4. pont), szó szerint."""
+    szoveg = UTASITAS_FAJL.read_text(encoding="utf-8")
+    resz = lambda cim, kov: szoveg.split(cim, 1)[1].split(kov, 1)[0]  # noqa: E731
+    elso = resz("## 1. Rendszerutasítás (állandó)", "## 2.")
+    sorok = [s[2:] if s.startswith("> ") else s.lstrip(">") for s in elso.strip().splitlines() if s.startswith(">")]
+    kimenet = resz("## 3. A kimenet szerkezete", "## 5.")
+    return ("\n".join(sorok).strip()
+            + "\n\n**A kimenet** (az `ertelmezes` eszközzel add vissza):\n" + kimenet.strip()
+            .replace("## 4. Összetett lépések", "**Összetett lépések**"))
+
+
+# ---------------------------------------------------------------------------
+# Modellkliensek
+# ---------------------------------------------------------------------------
+
+class Kliens(Protocol):
+    def ertelmez(self, rendszer: str, uzenet: str) -> tuple[dict, dict]:
+        """A modell kimenete (az eszköz bemenete) és a tokenhasználat."""
+
+
+class AnthropicKliens:
+    """Claude API, előírt szerkezetű kimenettel (eszközhívás), az állandó utasítás gyorsítótárazásával."""
+
+    def __init__(self, api_kulcs: str, modell: str = MODELL, max_tokens: int = 1500):
+        import anthropic  # csak élő futásnál kell
+
+        self.kliens = anthropic.Anthropic(api_key=api_kulcs)
+        self.modell = modell
+        self.max_tokens = max_tokens
+
+    def ertelmez(self, rendszer: str, uzenet: str) -> tuple[dict, dict]:
+        valasz = self.kliens.messages.create(
+            model=self.modell,
+            max_tokens=self.max_tokens,
+            temperature=0,
+            system=[{"type": "text", "text": rendszer, "cache_control": {"type": "ephemeral"}}],
+            tools=[{"name": "ertelmezes", "description": "Az ügyfél válaszának értelmezése.",
+                    "input_schema": KIMENET_SEMA}],
+            tool_choice={"type": "tool", "name": "ertelmezes"},
+            messages=[{"role": "user", "content": uzenet}],
+        )
+        blokk = next(b for b in valasz.content if b.type == "tool_use")
+        u = valasz.usage
+        hasznalat = {"modell": self.modell, "bemenet": u.input_tokens, "kimenet": u.output_tokens,
+                     "gyorsitotar_olvasas": getattr(u, "cache_read_input_tokens", 0) or 0,
+                     "gyorsitotar_iras": getattr(u, "cache_creation_input_tokens", 0) or 0}
+        return dict(blokk.input), hasznalat
+
+
+class RogzitettKliens:
+    """Tesztekhez és kulcs nélküli fejlesztéshez: előre megadott kimeneteket ad vissza, és megjegyzi a hívásokat.
+    `kimenetek`: lista (sorban), vagy függvény (lépéskulcs, ügyfélválasz, teljes üzenet) -> kimenet."""
+
+    def __init__(self, kimenetek):
+        self.kimenetek = kimenetek
+        self.hivasok: list[dict] = []
+
+    def ertelmez(self, rendszer: str, uzenet: str) -> tuple[dict, dict]:
+        self.hivasok.append({"rendszer": rendszer, "uzenet": uzenet})
+        if callable(self.kimenetek):
+            kulcs = re.search(r"^  kulcs: (.+)$", uzenet, re.M).group(1)
+            valasz = re.search(r"ÜGYFÉL VÁLASZA\n  „(.*)”\s*$", uzenet, re.S).group(1)
+            kimenet = self.kimenetek(kulcs, valasz, uzenet)
+        else:
+            kimenet = self.kimenetek.pop(0)
+        return kimenet, {"modell": "rogzitett", "bemenet": 0, "kimenet": 0, "gyorsitotar_olvasas": 0,
+                         "gyorsitotar_iras": 0}
+
+
+# ---------------------------------------------------------------------------
+# Az értelmezés eredménye
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Ertelmezes:
+    ervenyes: bool
+    szandek: str = "valasz"
+    valaszok: list[Valasz] = field(default_factory=list)   # a lépésre rögzítendő válasz(ok), sorban
+    pontositas: str | None = None                            # a választott rögzített pontosító kérdés szövege
+    tenyek: dict[str, Any] = field(default_factory=dict)     # teljes kulccsal (pl. "E1/jel_4")
+    elore: list[dict] = field(default_factory=list)          # {kulcs, mezo, eset_id, ertek, idezet}
+    uj_programok: list[dict] = field(default_factory=list)
+    jogi_kerdesek: list[str] = field(default_factory=list)
+    ellentmondas: dict | None = None
+    megjegyzes: str = ""
+    hibak: list[str] = field(default_factory=list)
+    nyers: dict = field(default_factory=dict)
+    hasznalat: dict = field(default_factory=dict)
+
+
+class Ertelmezo:
+    def __init__(self, vezerlo: Vezerlo, kliens: Kliens):
+        self.v = vezerlo
+        self.bank = vezerlo.bank
+        self.kliens = kliens
+
+    # --- a lépésenkénti üzenet -------------------------------------------------
+
+    def pontosito_kerdesek(self, lepes: Lepes) -> list[tuple[int, str]]:
+        """A modell által választható rögzített pontosító kérdések (sorszám, szöveg)."""
+        if not lepes.kerdes_id or lepes.extra.get("pontosito") or lepes.tipus not in ("zart", "tobbes", "szabad",
+                                                                                       "igen_nem"):
+            return []
+        try:
+            k = self.bank.kerdes(lepes.kerdes_id)
+        except KeyError:
+            return []
+        return [(i, sz) for i, sz in enumerate(idezetek(k.pontositas))
+                if (lepes.kerdes_id, i) not in VEZERLO_PONTOSITOI and sz.rstrip().endswith("?")]
+
+    def tenyek_a_lepeshez(self, lepes: Lepes) -> list[tuple[str, Any]]:
+        kulcsok = LEPES_TENYEI.get(lepes.kerdes_id or "", ())
+        if lepes.tipus == "programfelvetel":
+            kulcsok = ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban")
+        return [(k, TENY_KULCSOK[k]) for k in kulcsok]
+
+    def elore_mezok(self, ugy: Ugy, lepes: Lepes) -> list[str]:
+        """Az aktuális eset még meg nem válaszolt, későbbi mezői (3. modul)."""
+        if not lepes.eset_id or not lepes.mezo or lepes.mezo not in ESET_MEZOK_SORRENDBEN:
+            return []
+        eset = ugy.eset(lepes.eset_id)
+        utana = ESET_MEZOK_SORRENDBEN[ESET_MEZOK_SORRENDBEN.index(lepes.mezo) + 1:]
+        return [m for m in utana if eset.mezok[m].allapot == "nem_kerdeztuk"]
+
+    def uzenet(self, ugy: Ugy, lepes: Lepes, szoveg: str, elozmeny: dict | None = None) -> str:
+        sorok = ["LÉPÉS", f"  kulcs: {lepes.kulcs}", f"  típus: {lepes.tipus}", f"  kérdés: „{lepes.szoveg.strip()}”"]
+        if lepes.mezo:
+            sorok.append(f"  mező: {lepes.mezo}")
+        if lepes.tipus in ("zart", "tobbes"):
+            sorok.append("  megengedett értékek: " + "; ".join(f"{c} → {k}" for c, k in lepes.valaszok))
+        if lepes.tipus == "igen_nem":
+            sorok.append("  megengedett értékek: igen → igen; nem → nem")
+        sorok += self._osszetett_leiras(ugy, lepes)
+        pont = self.pontosito_kerdesek(lepes)
+        if pont and not (elozmeny and elozmeny.get("pontositas_volt")):
+            k = self.bank.kerdes(lepes.kerdes_id)
+            sorok.append(f"  pontosító kérdések (a kérdésbank szerint: {k.pontositas}):")
+            sorok += [f"    [{i}] „{sz}”" for i, sz in pont]
+        else:
+            sorok.append("  pontosító kérdések: nincs (most nem kérhetsz pontosítást)")
+        tenyek = self.tenyek_a_lepeshez(lepes)
+        if tenyek:
+            sorok.append("  kitölthető tények:")
+            for k, t in tenyek:
+                ertekek = ", ".join(f"{c} → {json.dumps(e, ensure_ascii=False)}" for c, e in t.ertekek)
+                sorok.append(f"    {k}: {t.leiras} ({ertekek}{'; több is lehet' if t.tobbes else ''})")
+        elore = self.elore_mezok(ugy, lepes)
+        if elore:
+            sorok.append("  előre elmondható mezők: " + ", ".join(
+                f"{m}" + (f" ({'; '.join(f'{c} → {k}' for c, k in CIMKEK[m][1])})" if m in CIMKEK else "")
+                for m in elore))
+        sorok += ["KONTEXTUS"] + self._kontextus(ugy, lepes)
+        sorok.append("ÜGYFÉL VÁLASZA")
+        if elozmeny:
+            sorok.insert(-1, "ELŐZMÉNY")
+            sorok.insert(-1, f"  {elozmeny['leiras']}")
+        sorok.append(f"  „{szoveg.strip()}”")
+        return "\n".join(sorok)
+
+    def _osszetett_leiras(self, ugy: Ugy, lepes: Lepes) -> list[str]:
+        t = lepes.tipus
+        if t == "programfelvetel":
+            meglevok = "; ".join(f"{e}: {p} – {c}" for e, p, c in lepes.extra.get("meglevok", []))
+            return ["  adatok: programok [{program, cel, emberekrol_2_modulban, kivulallohoz_jut_2_modulban}], "
+                    "kesz, meglevo_eset", f"  már felírt programok: {meglevok or '–'}"]
+        if t == "esetfelvetel":
+            hianyzo = lepes.extra.get("hianyzo")
+            return ["  adatok: program, csomag, hozzaferes (kód)",
+                    "  hozzáférés kódjai: " + "; ".join(f"{c} → {k}" for c, k in lepes.valaszok),
+                    f"  program: {lepes.extra.get('program')}"] + (
+                [f"  csak ezek hiányoznak: {', '.join(hianyzo)}"] if hianyzo else [])
+        if t == "fejleszto":
+            return ["  adatok: fejleszto, alapmodell_szolgaltato"]
+        if t == "tervezett_felvetel":
+            return ["  adatok: tervek [{cel, program, bevezetes (kód), idopont}], kesz",
+                    "  bevezetés kódjai: " + "; ".join(f"{c} → {k}" for c, k in lepes.valaszok)]
+        if t == "esetlista":
+            lista = "; ".join(f"{e.eset_id}: {e.mezok['eszkoz_neve'].ertek} – {e.mezok['felhasznalasi_cel'].ertek}"
+                              f" ({e.hasznalat_allapota})" for e in ugy.esetek)
+            return ["  adatok: muvelet (rendben / hozzaad / hozzaad_tervezett / javit / torol), eset_id, program, cel",
+                    f"  a lista: {lista or 'üres'}"]
+        if t == "iratok":
+            nevek = [n for n, _ in lepes.extra.get("iratok", [])]
+            return [f"  iratok: {'; '.join(nevek)}", "  irat-kódok: megvan → atadando; nincs → nincs; "
+                    "nem tudom → nem_tudja"]
+        if t == "intezkedes_iratok":
+            return ["  adatok: intezkedesek [{megnevezes, allapot (atadando / nincs / nem_tudja)}], kesz"]
+        if t == "jogi_kerdesek":
+            return ["  adatok: kesz (ha nincs több kérdése); a kérdéseket a jogi_kerdesek listába"]
+        if t == "osszefoglalo":
+            mezok = [f"vállalkozás/{m}" for m, mz in ugy.mezok.items() if mz.allapot != "nem_kerdeztuk"]
+            for e in ugy.esetek:
+                mezok += [f"{e.eset_id}/{m}" for m, mz in e.mezok.items() if mz.allapot != "nem_kerdeztuk"]
+            return ["  adatok: muvelet (rendben / kihagy / javitas), javitasok [{hol, szoveg}]",
+                    f"  javítható mezők (hol): {', '.join(mezok)}"]
+        if t == "lezaras":
+            return ["  adatok: muvelet (lezar / kiegeszit), program, cel"]
+        return []
+
+    def _kontextus(self, ugy: Ugy, lepes: Lepes) -> list[str]:
+        k = [f"  vállalkozás: {ugy.vallalkozas_neve}"]
+        tev = ugy.mezok["fo_tevekenyseg"]
+        if tev.ugyfel_valasza:
+            k.append(f"  tevékenység: {tev.ugyfel_valasza}")
+        if lepes.eset_id:
+            e = ugy.eset(lepes.eset_id)
+            k.append(f"  eset: {e.eset_id} – {e.mezok['eszkoz_neve'].ertek} – {e.mezok['felhasznalasi_cel'].ertek}")
+            rogzitett = [f"{m}: „{mz.ugyfel_valasza}”" for m, mz in e.mezok.items()
+                         if mz.allapot == "megvalaszolt" and mz.ugyfel_valasza and m != "eszkoz_neve"]
+            if rogzitett:
+                k.append("  ehhez az esethez eddig rögzítve: " + "; ".join(rogzitett))
+        return k
+
+    # --- hívás és ellenőrzés -----------------------------------------------------
+
+    def ertelmez(self, ugy: Ugy, lepes: Lepes, szoveg: str, elozmeny: dict | None = None) -> Ertelmezes:
+        uzenet = self.uzenet(ugy, lepes, szoveg, elozmeny)
+        try:
+            nyers, hasznalat = self.kliens.ertelmez(rendszerutasitas(), uzenet)
+        except Exception as hiba:  # hálózati vagy API-hiba: a vezérlő a kérdést megismétli
+            return Ertelmezes(False, hibak=[f"modellhívás: {hiba}"])
+        e = self.ellenoriz(ugy, lepes, szoveg, nyers, elozmeny)
+        e.nyers, e.hasznalat = nyers, hasznalat
+        return e
+
+    def ellenoriz(self, ugy: Ugy, lepes: Lepes, szoveg: str, ki: dict, elozmeny: dict | None = None) -> Ertelmezes:
+        hibak: list[str] = []
+        szandek = ki.get("szandek")
+        if szandek not in SZANDEKOK:
+            return Ertelmezes(False, hibak=[f"ismeretlen szándék: {szandek}"])
+        e = Ertelmezes(True, szandek=szandek, megjegyzes=str(ki.get("megjegyzes") or ""))
+        e.jogi_kerdesek = [str(q).strip() for q in ki.get("jogi_kerdesek") or [] if str(q).strip()]
+
+        # pontosítás: csak a megadott rögzített kérdések közül, és csak egyszer
+        p = ki.get("pontositas")
+        if p is not None:
+            valaszthato = dict(self.pontosito_kerdesek(lepes))
+            if elozmeny and elozmeny.get("pontositas_volt"):
+                hibak.append("pontosítás már volt ennél a kérdésnél")
+            elif p not in valaszthato:
+                hibak.append(f"nem megadott pontosító kérdés: {p}")
+            else:
+                e.pontositas = valaszthato[p]
+
+        # tények: csak a lépéshez megadottak, csak megengedett értékkel
+        engedett = dict(self.tenyek_a_lepeshez(lepes))
+        for k, ertek in (ki.get("tenyek") or {}).items():
+            if ertek is None:
+                continue
+            if k not in engedett or lepes.tipus == "programfelvetel":
+                hibak.append(f"nem kitölthető tény: {k}")
+                continue
+            t = engedett[k]
+            jo = {v for _, v in t.ertekek}
+            if t.tobbes:
+                ertek = ertek if isinstance(ertek, list) else [ertek]
+                if not ertek or any(x not in jo for x in ertek):
+                    hibak.append(f"érvénytelen tényérték: {k}={ertek}")
+                    continue
+            elif ertek not in jo:
+                hibak.append(f"érvénytelen tényérték: {k}={ertek}")
+                continue
+            e.tenyek[f"{lepes.eset_id}/{k}" if t.szint == "eset" else k] = ertek
+
+        # előre elmondott válasz: csak az aktuális eset későbbi, még nyitott mezőire, idézettel
+        elore_engedett = self.elore_mezok(ugy, lepes)
+        for x in ki.get("elore") or []:
+            mezo, idezet = x.get("mezo"), (x.get("idezet") or "").strip()
+            if mezo not in elore_engedett or not idezet or idezet not in szoveg:
+                hibak.append(f"elvetett előre elmondott válasz: {mezo}")
+                continue
+            ertek = x.get("ertek")
+            if mezo in CIMKEK and not self._kod_jo(mezo, ertek):
+                hibak.append(f"elvetett előre elmondott válasz (érték): {mezo}")
+                continue
+            e.elore.append({"eset_id": lepes.eset_id, "mezo": mezo, "ertek": ertek, "idezet": idezet})
+
+        e.uj_programok = [{"program": str(x["program"]).strip(), "cel": str(x.get("cel") or "").strip()}
+                          for x in ki.get("uj_programok") or [] if str(x.get("program") or "").strip()]
+        ell = ki.get("ellentmondas")
+        if ell and ell.get("korabbi") and ell.get("mostani_idezet") and not (elozmeny and elozmeny.get("ellentmondas_volt")):
+            e.ellentmondas = {"korabbi": str(ell["korabbi"]).strip(), "mostani_idezet": str(ell["mostani_idezet"]).strip()}
+
+        if szandek in ("nem_erti", "csak_jogi_kerdes", "nem_kapcsolodik") or e.pontositas:
+            e.hibak = hibak
+            return e
+        try:
+            e.valaszok = self._valaszok(ugy, lepes, szoveg, ki)
+        except ValueError as hiba:
+            e.ervenyes = False
+            hibak.append(str(hiba))
+        e.hibak = hibak
+        return e
+
+    @staticmethod
+    def _kod_jo(mezo: str, ertek: Any) -> bool:
+        kodok = {k for _, k in CIMKEK[mezo][1]}
+        if isinstance(ertek, list):
+            return bool(ertek) and all(x in kodok for x in ertek)
+        return ertek in kodok
+
+    def _valaszok(self, ugy: Ugy, lepes: Lepes, szoveg: str, ki: dict) -> list[Valasz]:
+        """A modell kimenete a 3. mérföldkő űrlapjainak megfelelő `Valasz`-okká alakítva."""
+        t, nt = lepes.tipus, ki["szandek"] == "nem_tudom"
+        ertek, d = ki.get("ertek"), ki.get("adatok") or {}
+        reszben = set(ki.get("reszben_nem_tudja") or [])
+        kodok = {k for _, k in lepes.valaszok}
+
+        if t in ("zart", "tobbes", "szabad", "igen_nem"):
+            if nt:
+                if not lepes.nem_tudom:
+                    raise ValueError("ennél a kérdésnél nincs „nem tudom”")
+                return [Valasz(nem_tudja=True, szoveg=szoveg)]
+            if t == "szabad":
+                return [Valasz(None, szoveg)]
+            if t == "igen_nem":
+                if ertek not in ("igen", "nem"):
+                    raise ValueError(f"igen/nem kérdés, érték: {ertek}")
+                return [Valasz(ertek, szoveg)]
+            if t == "zart":
+                if ertek not in kodok:
+                    raise ValueError(f"nem megengedett kód: {ertek}")
+                return [Valasz(ertek, szoveg)]
+            ertek = ertek if isinstance(ertek, list) else [ertek]
+            if not ertek or any(x not in kodok for x in ertek):
+                raise ValueError(f"nem megengedett kód(ok): {ertek}")
+            return [Valasz(list(dict.fromkeys(ertek)), szoveg)]
+
+        if t == "programfelvetel":
+            ki_lista: list[Valasz] = []
+            if d.get("meglevo_eset"):
+                if d["meglevo_eset"] not in {e for e, _, _ in lepes.extra.get("meglevok", [])}:
+                    raise ValueError(f"ismeretlen meglévő eset: {d['meglevo_eset']}")
+                ki_lista.append(Valasz(muvelet="meglevo", szoveg=szoveg, adatok={"eset_id": d["meglevo_eset"]}))
+            for p in d.get("programok") or []:
+                program, cel = str(p.get("program") or "").strip(), str(p.get("cel") or "").strip()
+                if not program:
+                    continue
+                if not cel:
+                    raise ValueError(f"hiányzik a cél: {program}")
+                ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
+                    "program": program, "cel": cel,
+                    "tenyek": {k: p.get(k) for k in ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban")
+                               if isinstance(p.get(k), bool)}}))
+            kesz = d.get("kesz") or nt or ertek == "nem"
+            if not ki_lista and not kesz:
+                raise ValueError("nincs program és nincs „nincs több”")
+            # ha új program került fel, a programfelvétel nyitva marad: a beszélgetés rákérdez,
+            # használnak-e erre még más programot (Éva döntése, 2026-11-06)
+            return ki_lista + ([Valasz(muvelet="kesz", szoveg=szoveg)] if kesz or not any(
+                v.muvelet == "hozzaad" for v in ki_lista) else [])
+
+        if t == "esetfelvetel":
+            hianyzo = set(lepes.extra.get("hianyzo") or ("elofizetesi_konstrukcio", "hozzaferes_modja"))
+            csomag = str(d.get("csomag") or "").strip()
+            adatok = {"program": str(d.get("program") or lepes.extra.get("program") or "").strip(), "csomag": csomag,
+                      "csomag_nem_tudja": nt or "csomag" in reszben or not csomag}
+            if "hozzaferes_modja" in hianyzo:
+                if nt or "hozzaferes" in reszben or not d.get("hozzaferes"):
+                    adatok["hozzaferes_nem_tudja"] = True
+                elif d["hozzaferes"] in kodok:
+                    adatok["hozzaferes"] = d["hozzaferes"]
+                else:
+                    raise ValueError(f"nem megengedett hozzáférési kód: {d['hozzaferes']}")
+            return [Valasz(adatok=adatok, szoveg=szoveg)]
+
+        if t == "fejleszto":
+            f, a = str(d.get("fejleszto") or "").strip(), str(d.get("alapmodell_szolgaltato") or "").strip()
+            return [Valasz(szoveg=szoveg, adatok={
+                "fejleszto": f, "fejleszto_nem_tudja": nt or "fejleszto" in reszben or not f,
+                "alapmodell_szolgaltato": a,
+                "alapmodell_szolgaltato_nem_tudja": nt or "alapmodell_szolgaltato" in reszben or not a})]
+
+        if t == "tervezett_felvetel":
+            ki_lista = []
+            for p in d.get("tervek") or []:
+                cel = str(p.get("cel") or "").strip()
+                if not cel:
+                    raise ValueError("tervezett bevezetés cél nélkül")
+                adatok = {"cel": cel, "program": str(p.get("program") or "").strip(),
+                          "idopont": str(p.get("idopont") or "").strip()}
+                if p.get("bevezetes") in kodok:
+                    adatok["bevezetes"] = p["bevezetes"]
+                elif p.get("bevezetes"):
+                    raise ValueError(f"nem megengedett bevezetési kód: {p['bevezetes']}")
+                ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok=adatok))
+            return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
+
+        if t == "esetlista":
+            m = d.get("muvelet")
+            esetek = {e.eset_id for e in ugy.esetek}
+            if m == "rendben":
+                return [Valasz(muvelet="rendben", szoveg=szoveg)]
+            if m in ("javit", "torol") and d.get("eset_id") not in esetek:
+                raise ValueError(f"ismeretlen eset: {d.get('eset_id')}")
+            if m == "torol":
+                return [Valasz(muvelet="torol", szoveg=szoveg, adatok={"eset_id": d["eset_id"]})]
+            if m == "javit":
+                return [Valasz(muvelet="javit", szoveg=szoveg, adatok={
+                    "eset_id": d["eset_id"], "program": str(d.get("program") or ""), "cel": str(d.get("cel") or "")})]
+            if m == "hozzaad" and d.get("program") and d.get("cel"):
+                return [Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={"program": d["program"], "cel": d["cel"]})]
+            if m == "hozzaad_tervezett" and d.get("cel"):
+                return [Valasz(muvelet="hozzaad_tervezett", szoveg=szoveg, adatok={
+                    "cel": d["cel"], "program": str(d.get("program") or ""), "idopont": ""})]
+            raise ValueError(f"esetlista: érvénytelen művelet: {m}")
+
+        if t == "iratok":
+            jo = {k for _, k in IRAT_VALASZOK}
+            adatok = {}
+            for nev, _ in lepes.extra["iratok"]:
+                x = "nem_tudja" if nt else d.get(nev, "nem_tudja")
+                if x not in jo:
+                    raise ValueError(f"érvénytelen irat-válasz: {nev}={x}")
+                adatok[nev] = x
+            return [Valasz(adatok=adatok, szoveg=szoveg)]
+
+        if t == "intezkedes_iratok":
+            ki_lista = []
+            for x in d.get("intezkedesek") or []:
+                if x.get("megnevezes") and x.get("allapot") in {k for _, k in IRAT_VALASZOK}:
+                    ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg,
+                                           adatok={"megnevezes": x["megnevezes"], "allapot": x["allapot"]}))
+            return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
+
+        if t == "jogi_kerdesek":
+            ki_lista = [Valasz(muvelet="hozzaad", szoveg=q, adatok={"eset_id": None})
+                        for q in (ki.get("jogi_kerdesek") or [])]
+            if d.get("kesz") or nt or not ki_lista:
+                ki_lista.append(Valasz(muvelet="kesz", szoveg=szoveg))
+            return ki_lista
+
+        if t == "osszefoglalo":
+            m = d.get("muvelet")
+            if m in ("rendben", "kihagy"):
+                return [Valasz(muvelet=m, szoveg=szoveg)]
+            if m == "javitas":
+                ki_lista = []
+                for j in d.get("javitasok") or []:
+                    hol, uj = str(j.get("hol") or ""), str(j.get("szoveg") or "").strip()
+                    if "/" not in hol or not uj:
+                        raise ValueError(f"érvénytelen javítás: {j}")
+                    eset_id, mezo = hol.split("/", 1)
+                    eset_id = None if eset_id == "vállalkozás" else eset_id
+                    mezok = ugy.eset(eset_id).mezok if eset_id else ugy.mezok
+                    if mezo not in mezok:
+                        raise ValueError(f"ismeretlen mező: {hol}")
+                    adatok = {"mezo": mezo, "eset_id": eset_id}
+                    if mezo in CIMKEK and self._kod_jo(mezo, j.get("ertek")):
+                        adatok["ertek"] = j["ertek"]
+                    ki_lista.append(Valasz(muvelet="javitas", szoveg=uj, adatok=adatok))
+                if ki_lista:
+                    return ki_lista
+            raise ValueError(f"összefoglaló: érvénytelen művelet: {m}")
+
+        if t == "lezaras":
+            m = d.get("muvelet")
+            if m == "lezar":
+                return [Valasz(muvelet="lezar", szoveg=szoveg)]
+            if m == "kiegeszit" and d.get("program"):
+                return [Valasz(muvelet="kiegeszit", szoveg=szoveg,
+                               adatok={"program": d["program"], "cel": str(d.get("cel") or "")})]
+            raise ValueError(f"lezárás: érvénytelen művelet: {m}")
+
+        raise ValueError(f"ennél a lépéstípusnál nincs modellhívás: {t}")
+
+
+def cimke_vagy_szoveg(mezo: str, ertek: Any) -> str:
+    return cimke(mezo, ertek) if mezo in CIMKEK else str(ertek)

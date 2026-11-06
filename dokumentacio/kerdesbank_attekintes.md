@@ -2,7 +2,7 @@
 
 Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapján, a jóváhagyott forrás: `forras/kerdesek.md`. Ellenőrzéshez készült; a szöveget a forrásban kell módosítani.
 
-Összesen 51 kérdés és 19 rögzített szöveg.
+Összesen 51 kérdés és 24 rögzített szöveg.
 
 ## 1. modul – A vállalkozás
 
@@ -103,3 +103,8 @@ Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapj�
 | potlas_belepes | Belépéskor | Üdvözlöm újra! A tennivalólistáján [n] megválaszolandó kérdés szerepel. Ezeket teszem fel egymás után; ha valamelyikre még most sem tudja a választ, nyugodtan mondja, hogy „nem tudom”. Kezdhetjük?<br> |
 | potlas_lezart_valasz_javitasa | Ha az ügyfél egy lezárt választ javítana | A lezárt válaszokat már nem módosíthatom, de a javítását szó szerint feljegyzem, és az ügyvéd a tanácsadáson tisztázza Önnel.<br> |
 | potlas_vege | A pótlás végén | Köszönöm, rögzítettem. [Ha maradt nyitott tétel:] Még ezek vannak hátra: [frissített lista]. [Ha nem maradt:] Nincs további teendője. A hozzáférése a mai naptól számított 7. napon szűnik meg ([dátum]).<br> |
+| megerosites | Megerősítés, ha a válasz korábban már elhangzott | Úgy jegyeztem fel, hogy „[idézet az ügyfél korábbi válaszából]”. Jól értem?<br> |
+| uj_program_menet_kozben | Új program vagy új cél menet közben | Ezt külön is felírtam, később rátérünk.<br> |
+| meg_program | Újabb program ugyanarra (a programfelvétel után, amíg az ügyfél újat nevez meg) | Használnak-e erre még más programot?<br> |
+| ellentmondas | Ellentmondás egy korábbi válasszal | Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?<br> |
+| ismetles | Értelmezhetetlen válasz | Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:<br> |

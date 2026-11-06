@@ -1,4 +1,4 @@
-# Az asszisztens kérdései (v9, 2026. november 1.) – 0–5. modul
+# Az asszisztens kérdései (v11, 2026. november 6.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
@@ -612,6 +612,32 @@ Rögzített keret. A tartalmat az asszisztens a mentett mezőkből tölti ki, eg
 
 ---
 
+## Párbeszéd-szövegek a „B” változatban (jóváhagyva, 2026-11-06)
+
+A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/b-ertelmezo-utasitas.md`). Az alábbi rögzített mondatokat a vezérlő mondja el (a harmadikat Éva döntésével, 2026-11-06: „Kérjük ezt a mondatot”); a szögletes zárójeles részeket az ügyfél szó szerinti szavaival tölti ki, a modell nem fogalmaz. Az első kettő a 3. modul közös szabályaiból kiemelve (szövegük változatlan), a második kettő Éva döntése (2026-11-06, az értelmező utasítás 2. és 3. felvetése).
+
+**Megerősítés, ha a válasz korábban már elhangzott:**
+
+> Úgy jegyeztem fel, hogy „[idézet az ügyfél korábbi válaszából]”. Jól értem?
+
+**Új program vagy új cél menet közben:**
+
+> Ezt külön is felírtam, később rátérünk.
+
+**Újabb program ugyanarra (a programfelvétel után, amíg az ügyfél újat nevez meg):**
+
+> Használnak-e erre még más programot?
+
+**Ellentmondás egy korábbi válasszal:**
+
+> Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?
+
+**Értelmezhetetlen válasz:**
+
+> Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:
+
+---
+
 ## Felvetések és döntések
 
 - **Mérlegfőösszeg a 50 millió euró feletti árbevételnél – elvetve (Éva döntése, 2026-10-31, Claude javaslatára).** Indok: az MI-rendeletben a kkv-státusznak alkalmazóknál kevés következménye van (bírságkorlát, támogatás), és ahol számít, az ügyvéd a beszámolóból ellenőrzi; a legtöbb ügyfél fejből nem tudja, így „nem tudom” válasz lenne, amely a tennivalólistát növeli; a tesztesetek nem érintik.
@@ -649,3 +675,5 @@ Rögzített keret. A tartalmat az asszisztens a mentett mezőkből tölti ki, eg
   1. *A 3.8 bizonytalan esetben elmarad.* Ha a válaszokból nem dönthető el, hogy kívülálló magával a programmal vagy csak a kész tartalommal találkozik, a rövid út érvényes. A kipróbálásban a beállítatlan tény miatt a 3.8 elhangzott, a természetes válasz („a cég nevén”) pedig fölösleges szállítói szerződéskérést váltott ki. *Ügyfél:* kevesebb, számára értelmetlen kérdés. *Ügyvéd:* a levezetett érték az összefoglalóban „(a korábbi válaszai alapján)” jelöléssel látszik, az ügyfél javíthatja. Ha a program kívülállóval közvetlenül kommunikál, ez a 9. lépésben derül ki. *Dolgozat:* a „B” változat ezen a ponton determinisztikus marad.
   2. *Szabványos előfizetésnél nincs szállítói szerződés kérés.* Ilyenkor a 4.3.1 helyett a 4.3.6 hangzik el (csak termékleírás, használati útmutató), a 4.3.2 elmarad. Ez a 4. modul alapszabályának („a szabványos előfizetések feltételeit nem kéri”) következetes alkalmazása. Ha a hozzáférés módja nem ismert, a kérdés a régi formában hangzik el, mert a „nem tudom” válasz itt is lehetséges.
   3. *A 2.4 magyarázó példájából kimaradt „egy munkatárs”* (Éva döntése, 2026-11-01: „2.4. vedd ki”). Az eldöntendő kérdés éppen arra kérdez, hogy nem munkatárs válaszol-e, ezért a munkatárs mint példa félrevezető volt.
+- **A v10 módosításai – a „B” változat párbeszéd-szövegei (Éva döntése, 2026-11-06: „Jóváhagyom, folytasd.”, az értelmező utasítás tervezetére):** új szakasz négy rögzített mondattal. A megerősítő mondatban és az ellentmondásnál a szögletes zárójelbe az ügyfél saját szavai kerülnek, szó szerinti idézetként (1. felvetés). Az ellentmondás és az értelmezhetetlen válasz mondata új (2. és 3. felvetés); a másik kettő a 3. modul közös szabályaiból kiemelve, változatlan szöveggel.
+- **A v11 módosítása – újabb program ugyanarra (Éva döntése, 2026-11-06: „Kérjük ezt a mondatot”):** a „B” változatban, ha az ügyfél egy területnél vagy a 2.1-nél programot nevezett meg, az asszisztens rákérdez: „Használnak-e erre még más programot?”, amíg az ügyfél újat nevez meg. *Ügyfél:* területenként, ahol program szerepel, egy kérdéssel több. *Ügyvéd:* ritkábban marad ki program. A 3. mérföldkő űrlapos felületén ezt a „Nincs több” gomb végezte.
