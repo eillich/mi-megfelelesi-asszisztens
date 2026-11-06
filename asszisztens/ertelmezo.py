@@ -108,17 +108,27 @@ class AnthropicKliens:
         self.modell = modell
         self.max_tokens = max_tokens
 
-    def ertelmez(self, rendszer: str, uzenet: str) -> tuple[dict, dict]:
-        valasz = self.kliens.messages.create(
+    def hivas_parameterei(self, rendszer: str, uzenet: str) -> dict:
+        """A Sonnet 5.5 nem fogadja el a `temperature` paramétert és a kényszerített eszközhívást
+        (`tool_choice` "tool"/"any"; 400-as hiba), ezért: `tool_choice` "auto", és az utasítás írja elő
+        az eszköz használatát. A gondolkodás kikapcsolva (`between_tools`), alacsony ráfordítással:
+        az értelmezés rövid feladat, így olcsóbb és gyorsabb."""
+        return dict(
             model=self.modell,
             max_tokens=self.max_tokens,
-            temperature=0,
+            thinking={"type": "between_tools"},
+            output_config={"effort": "low"},
             system=[{"type": "text", "text": rendszer, "cache_control": {"type": "ephemeral"}}],
-            tools=[{"name": "ertelmezes", "description": "Az ügyfél válaszának értelmezése.",
-                    "input_schema": KIMENET_SEMA}],
-            tool_choice={"type": "tool", "name": "ertelmezes"},
+            tools=[{"name": "ertelmezes", "description": "Az ügyfél válaszának értelmezése. Minden válasznál "
+                    "pontosan egyszer kell meghívni.", "input_schema": KIMENET_SEMA}],
+            tool_choice={"type": "auto"},
             messages=[{"role": "user", "content": uzenet}],
         )
+
+    def ertelmez(self, rendszer: str, uzenet: str) -> tuple[dict, dict]:
+        valasz = self.kliens.messages.create(**self.hivas_parameterei(rendszer, uzenet))
+        if not any(b.type == "tool_use" for b in valasz.content):
+            raise ValueError("a modell nem hívta meg az ertelmezes eszközt")
         blokk = next(b for b in valasz.content if b.type == "tool_use")
         u = valasz.usage
         hasznalat = {"modell": self.modell, "bemenet": u.input_tokens, "kimenet": u.output_tokens,

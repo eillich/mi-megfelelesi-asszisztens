@@ -322,8 +322,8 @@ def test_az_anthropic_kliens_hivasa_kulcs_nelkul(monkeypatch):
     monkeypatch.setitem(__import__("sys").modules, "anthropic", hamis)
     kimenet, hasznalat = ertelmezo.AnthropicKliens("kitalalt-kulcs").ertelmez("rendszer", "üzenet")
     assert kimenet == {"szandek": "valasz", "megjegyzes": "x"}
-    assert hivas["model"] == "claude-sonnet-5-5" and hivas["temperature"] == 0
-    assert hivas["tool_choice"] == {"type": "tool", "name": "ertelmezes"}
+    assert hivas["model"] == "claude-sonnet-5-5" and "temperature" not in hivas
+    assert hivas["tool_choice"] == {"type": "auto"}
     assert hivas["system"][0]["cache_control"] == {"type": "ephemeral"}
     assert hasznalat["gyorsitotar_olvasas"] == 1000
 
@@ -337,3 +337,35 @@ def test_nem_ertem_es_nem_tudom_gomb_modellhivas_nelkul(tmp_path):
     f.mond("Nem tudom")
     assert len(f.kliens.hivasok) == hivasok
     assert f.ugy.mezok["arbevetel_sav"].allapot == "nem_tudja"
+
+
+
+def test_a_hivas_parameterei_megfelelnek_a_telepitett_sdk_nak():
+    """Az élő próbán derült ki, hogy a programkönyvtár már nem ismeri a `temperature` paramétert.
+    Ez a teszt a valódi SDK `messages.create` aláírásához köti a hívást (hálózat nélkül)."""
+    import inspect
+
+    from anthropic.resources.messages import Messages
+
+    from asszisztens.ertelmezo import AnthropicKliens
+
+    kliens = AnthropicKliens.__new__(AnthropicKliens)
+    kliens.modell, kliens.max_tokens = "claude-sonnet-5-5", 1500
+    parameterek = kliens.hivas_parameterei("rendszer", "üzenet")
+    inspect.signature(Messages.create).bind(None, **parameterek)   # ismeretlen paraméternél TypeError
+    assert parameterek["tool_choice"]["type"] not in ("tool", "any")
+
+
+def test_technikai_hiba_nem_vezet_nem_tudom_rogziteshez(tmp_path):
+    f = Futtato(tmp_path)
+
+    def hibas(rendszer, uzenet):
+        raise RuntimeError("hálózati hiba")
+
+    f.kliens.ertelmez = hibas
+    f.amig(lambda f: f.lepes.kulcs != "1.1")
+    f.mond("Egy partner kérdezte.")
+    f.mond("Egy partner kérdezte.")
+    f.mond("Egy partner kérdezte.")
+    assert f.ugy.mezok["megkereses_oka"].allapot == "nem_kerdeztuk"
+    assert f.kerdes().uzenetek[0].startswith("Elnézést, ezt nem egészen értettem.")
