@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .adatmodell import Ugy
-from .vezerlo import (CIMKEK, IRAT_VALASZOK, TENY_KULCSOK, Lepes, Valasz, Vezerlo, cimke, idezetek)
+from .vezerlo import (CIMKEK, IRAT_VALASZOK, TENY_KULCSOK, TERULETEK, Lepes, Valasz, Vezerlo, cimke, idezetek)
 
 MODELL = "claude-sonnet-5-5"
 UTASITAS_FAJL = Path(__file__).resolve().parent.parent / "forras" / "promptok" / "b_ertelmezo.md"
@@ -30,6 +30,19 @@ SZANDEKOK = ("valasz", "nem_tudom", "nem_erti", "csak_jogi_kerdes", "nem_kapcsol
 # A vezérlő saját lépésként teszi fel ezeket a pontosító kérdéseket (zárt válaszból eldönthető feltétel),
 # ezért a modell nem választhatja őket: (kérdés, a pontosító idézet sorszáma).
 VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 0), ("3.7", 0), ("3.8", 0)}
+
+# A területi igen/nem kérdések és a 2.10: ha a válasz már programot vagy tervet nevez meg, a modell ezeket is
+# kinyeri, és a beszélgetés a következő (programfelvételi) lépésre átviszi (élő próba, 2026-11-06).
+PROGRAMOS_IGEN_NEM = set(TERULETEK) | {"2.10"}
+
+# Ha az ügyfél igennel válaszolt, de a programot nem tudja megnevezni: „ismeretlen program” eset jön létre
+# a terület megnevezésével (Éva döntése, 2026-11-06); a program neve a 2.E.1-gyel a tennivalólistára kerül.
+ISMERETLEN_PROGRAM = "ismeretlen program"
+TERULET_NEVEK = {"2.1": "mesterséges intelligenciával működő program", "2.2": "irodai munka",
+                 "2.3": "marketing és értékesítés", "2.4": "ügyfélszolgálat és honlap",
+                 "2.5": "saját termék vagy szolgáltatás", "2.6": "munkaerő-felvétel és HR",
+                 "2.7": "megfigyelés, beléptetés, biztonság", "2.8": "pénzügy és árazás",
+                 "2.9": "termelés és logisztika"}
 
 # Melyik lépésnél mely értelmezett tényeket töltheti ki a modell (a 14 tény, `vezerlo.TENYEK`).
 LEPES_TENYEI: dict[str, tuple[str, ...]] = {
@@ -169,6 +182,8 @@ class Ertelmezes:
     pontositas: str | None = None                            # a választott rögzített pontosító kérdés szövege
     tenyek: dict[str, Any] = field(default_factory=dict)     # teljes kulccsal (pl. "E1/jel_4")
     elore: list[dict] = field(default_factory=list)          # {kulcs, mezo, eset_id, ertek, idezet}
+    kovetkezo: dict = field(default_factory=dict)            # igen/nem lépésnél a válaszban már megnevezett
+                                                              # programok vagy tervek (a következő lépéshez)
     uj_programok: list[dict] = field(default_factory=list)
     jogi_kerdesek: list[str] = field(default_factory=list)
     ellentmondas: dict | None = None
@@ -190,6 +205,9 @@ class Ertelmezo:
         """A modell által választható rögzített pontosító kérdések (sorszám, szöveg)."""
         if not lepes.kerdes_id or lepes.extra.get("pontosito") or lepes.tipus not in ("zart", "tobbes", "szabad",
                                                                                        "igen_nem"):
+            return []
+        if lepes.kerdes_id in PROGRAMOS_IGEN_NEM:
+            # ezek pontosító kérdéseit a vezérlő maga teszi fel a következő lépésben (élő próba, 2026-11-06)
             return []
         try:
             k = self.bank.kerdes(lepes.kerdes_id)
@@ -220,6 +238,14 @@ class Ertelmezo:
             sorok.append("  megengedett értékek: " + "; ".join(f"{c} → {k}" for c, k in lepes.valaszok))
         if lepes.tipus == "igen_nem":
             sorok.append("  megengedett értékek: igen → igen; nem → nem")
+            if lepes.kerdes_id in PROGRAMOS_IGEN_NEM:
+                if lepes.kerdes_id == "2.10":
+                    sorok += ["  adatok (ha a válasz már megnevez tervezett bevezetést): tervek [{cel, program, "
+                              "bevezetes (kód), idopont}]",
+                              "  bevezetés kódjai: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["bevezetes_allapota"][1])]
+                else:
+                    sorok.append("  adatok (ha a válasz már megnevez programot): programok [{program, cel, "
+                                 "emberekrol_2_modulban, kivulallohoz_jut_2_modulban}]")
         sorok += self._osszetett_leiras(ugy, lepes)
         pont = self.pontosito_kerdesek(lepes)
         if pont and not (elozmeny and elozmeny.get("pontositas_volt")):
@@ -267,7 +293,9 @@ class Ertelmezo:
         if t == "esetlista":
             lista = "; ".join(f"{e.eset_id}: {e.mezok['eszkoz_neve'].ertek} – {e.mezok['felhasznalasi_cel'].ertek}"
                               f" ({e.hasznalat_allapota})" for e in ugy.esetek)
-            return ["  adatok: muvelet (rendben / hozzaad / hozzaad_tervezett / javit / torol), eset_id, program, cel",
+            return ["  adatok: muvelet (rendben / hozzaad / hozzaad_tervezett / javit / torol), eset_id, program, cel, "
+                    "bevezetes (kód), idopont",
+                    "  bevezetés kódjai: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["bevezetes_allapota"][1]),
                     f"  a lista: {lista or 'üres'}"]
         if t == "iratok":
             nevek = [n for n, _ in lepes.extra.get("iratok", [])]
@@ -289,6 +317,13 @@ class Ertelmezo:
 
     def _kontextus(self, ugy: Ugy, lepes: Lepes) -> list[str]:
         k = [f"  vállalkozás: {ugy.vallalkozas_neve}"]
+        ok = ugy.mezok["megkereses_oka"]
+        if ok.ugyfel_valasza and lepes.kerdes_id != "1.1":
+            k.append(f"  a megkeresés oka (az ügyfél szavaival): {ok.ugyfel_valasza}")
+        if lepes.tipus in ("esetlista", "tervezett_felvetel") or lepes.kerdes_id == "2.10":
+            r = ugy.lepesek.get("2.10")
+            if r and r.get("ugyfel_valasza"):
+                k.append(f"  a 2.10-re (tervezett bevezetések) adott válasz: {r['ugyfel_valasza']}")
         tev = ugy.mezok["fo_tevekenyseg"]
         if tev.ugyfel_valasza:
             k.append(f"  tevékenység: {tev.ugyfel_valasza}")
@@ -374,6 +409,10 @@ class Ertelmezo:
         if szandek in ("nem_erti", "csak_jogi_kerdes", "nem_kapcsolodik") or e.pontositas:
             e.hibak = hibak
             return e
+        if lepes.tipus == "igen_nem" and lepes.kerdes_id in PROGRAMOS_IGEN_NEM and ki.get("ertek") == "igen":
+            d = ki.get("adatok") or {}
+            if d.get("programok") or d.get("tervek"):
+                e.kovetkezo = {k: d[k] for k in ("programok", "tervek") if d.get(k)}
         try:
             e.valaszok = self._valaszok(ugy, lepes, szoveg, ki)
         except ValueError as hiba:
@@ -433,6 +472,12 @@ class Ertelmezo:
                     "tenyek": {k: p.get(k) for k in ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban")
                                if isinstance(p.get(k), bool)}}))
             kesz = d.get("kesz") or nt or ertek == "nem"
+            if nt and not ki_lista and not lepes.extra.get("felvett"):
+                # igen volt, de a programot nem tudja megnevezni: „ismeretlen program” eset (Éva döntése)
+                ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
+                    "program": ISMERETLEN_PROGRAM, "cel": TERULET_NEVEK.get(lepes.kerdes_id, "nem ismert cél"),
+                    "tenyek": {}}))
+                return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
             if not ki_lista and not kesz:
                 raise ValueError("nincs program és nincs „nincs több”")
             # ha új program került fel, a programfelvétel nyitva marad: a beszélgetés rákérdez,
@@ -488,11 +533,15 @@ class Ertelmezo:
             if m == "javit":
                 return [Valasz(muvelet="javit", szoveg=szoveg, adatok={
                     "eset_id": d["eset_id"], "program": str(d.get("program") or ""), "cel": str(d.get("cel") or "")})]
-            if m == "hozzaad" and d.get("program") and d.get("cel"):
-                return [Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={"program": d["program"], "cel": d["cel"]})]
-            if m == "hozzaad_tervezett" and d.get("cel"):
-                return [Valasz(muvelet="hozzaad_tervezett", szoveg=szoveg, adatok={
-                    "cel": d["cel"], "program": str(d.get("program") or ""), "idopont": ""})]
+            if m == "hozzaad" and d.get("program"):
+                return [Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
+                    "program": d["program"], "cel": d.get("cel") or "(nem derült ki)"})]
+            if m == "hozzaad_tervezett" and (d.get("cel") or d.get("program")):
+                adatok = {"cel": d.get("cel") or d["program"], "program": str(d.get("program") or ""),
+                          "idopont": str(d.get("idopont") or "")}
+                if d.get("bevezetes") in {k for _, k in CIMKEK["bevezetes_allapota"][1]}:
+                    adatok["bevezetes"] = d["bevezetes"]
+                return [Valasz(muvelet="hozzaad_tervezett", szoveg=szoveg, adatok=adatok)]
             raise ValueError(f"esetlista: érvénytelen művelet: {m}")
 
         if t == "iratok":

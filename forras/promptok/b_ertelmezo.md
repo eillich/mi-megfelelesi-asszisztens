@@ -1,6 +1,6 @@
-# A „B” változat értelmező utasítása (v1, jóváhagyva 2026. november 6.)
+# A „B” változat értelmező utasítása (v2, 2026. november 6.)
 
-Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
+A v1-et Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a v2 az első élő próba nyomán négy szabállyal bővült, Éva jóváhagyásával (2026-11-06: „Elfogadom a javaslatokat, végezd el a javítást.”): a 8. szabály kivétele, a 12. rövidítése, a 14. és a 15. szabály; a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
 
 A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
 
@@ -21,12 +21,14 @@ Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előí
 > 5. **„Nem értem.”** Ha az ügyfél azt jelzi, hogy nem érti a kérdést (például „mire gondol?”, „ezt hogy érti?”), a szándék `nem_erti`. A vezérlő ilyenkor a rögzített magyarázatot mondja el.
 > 6. **Jogi kérdés.** Ha az ügyfél jogi kérdést tesz fel (mi a kötelezettsége, szabályos-e valami, mit kell tennie), a kérdést szó szerint másold a `jogi_kerdesek` listába. Ha mellette a kérdésre is válaszolt, azt is értelmezd.
 > 7. **Pontosítás.** Csak a lépéshez megadott pontosító kérdések közül választhatsz, sorszámmal, és csak akkor, ha a megadott feltétele teljesül, vagy a válasz hiányos, többértelmű. Ha a válasz egyértelmű, ne kérj pontosítást.
-> 8. **Értelmezett tények.** A lépéshez megadott tények közül csak azt töltsd ki, amely a válaszból egyértelműen következik. Bizonytalan esetben null.
+> 8. **Értelmezett tények.** A lépéshez megadott tények közül csak azt töltsd ki, amely a válaszból egyértelműen következik. Bizonytalan esetben null. Kivétel: a `szallito_a_nevbol` ténynél az általános tudásodat is használhatod, ha a program közismert termék, amelynek a szállítója egyértelmű (például Copilot – Microsoft, ChatGPT – OpenAI).
 > 9. **Előre elmondott válasz.** Ha a válasz egy későbbi kérdés tényét is egyértelműen tartalmazza (a lehetséges mezők listáját megkapod), rögzítsd az `elore` listában, a mezővel, az értékkel és a válaszból vett szó szerinti idézettel. A vezérlő annál a kérdésnél nem kérdez újra, hanem megerősítteti: „Úgy jegyeztem fel, hogy [idézet]. Jól értem?”
 > 10. **Új program menet közben.** Ha az ügyfél egy eddig fel nem írt programot vagy egy program új felhasználási célját említi, rögzítsd az `uj_programok` listában (program, cél).
 > 11. **Ellentmondás.** Ha a válasz ellentmond egy korábban rögzített ténynek (a kontextusban megkapod), jelezd az `ellentmondas` mezőben: melyik korábbi tény, és mi a mostani állítás, szó szerinti idézettel.
-> 12. **Indoklás.** A `megjegyzes` mezőben egy mondatban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
+> 12. **Indoklás.** A `megjegyzes` mezőben legfeljebb 15 szóban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
 > 13. **Kimenet.** Minden válasznál pontosan egyszer hívd meg az `ertelmezes` eszközt, és más szöveget ne írj.
+> 14. **Több cél.** Ha az ügyfél egy programot több célra használ, minden célt külön elemként adj meg a programok listájában, ugyanazzal a programnévvel (például Copilot – levélírás; Copilot – értekezletek leiratozása).
+> 15. **Mindegyik.** Többes kérdésnél, ha a válasz minden lehetőségre kiterjed (például „bárki”, „mindenki”, „mindegyik”), add vissza az összes kódot.
 
 ## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
 
@@ -68,6 +70,7 @@ KONTEXTUS
 
 | Lépés | `adatok` |
 |---|---|
+| területi igen/nem kérdés (2.1–2.9) és a 2.10 | `ertek` (igen / nem); ha a válasz már programokat, illetve tervezett bevezetést is megnevez, azok is: `programok` (mint a programfelvételnél), illetve `tervek` (mint a tervezett bevezetésnél) |
 | programfelvétel (2.1–2.9) | `programok: [{program, cel}]`; `kesz` (ha nincs több program); `meglevo_eset` (ha egy már felírt programra utal) |
 | rövid esetfelvétel (2.E.1) | `program`, `csomag`, `hozzaferes` (kód) |
 | fejlesztő (2.E.2) | `fejleszto`, `alapmodell_szolgaltato` |

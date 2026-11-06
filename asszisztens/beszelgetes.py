@@ -119,7 +119,8 @@ class Beszelgetes:
                 ismetles -= 1
             if ismetles >= 1 and self._nyers_rogzites(ugy, lepes, rogzitendo, most):
                 return uzenetek
-            self._fuggo(ugy, lepes, "ismetles", f"{self.szoveg('ismetles')}\n\n{lepes.szoveg}", ismetles=ismetles + 1)
+            self._fuggo(ugy, lepes, "ismetles", f"{self.szoveg('ismetles')}\n\n{lepes.szoveg}", ismetles=ismetles + 1,
+                        elozo=rogzitendo)
             return uzenetek
         if e.szandek == "nem_erti":
             magyarazat = lepes.magyarazat or ""
@@ -186,7 +187,8 @@ class Beszelgetes:
                                "tedd; ha nincs több (például „nem”, „nincs”), a kesz legyen igaz."},
                     szoveg)
         if t == "ismetles":
-            return {"leiras": "A kérdést megismételtük, mert az előző választ nem lehetett értelmezni.",
+            return {"leiras": "A kérdést megismételtük, mert az előző választ nem lehetett értelmezni. Az előző "
+                              f"válasz: „{fuggo.get('elozo', '')}”. A két választ együtt értelmezd.",
                     "pontositas_volt": True}, szoveg
         if t == "nem_erti":
             return ({"leiras": "Az ügyfél nem értette a kérdést; elmondtuk a rögzített magyarázatot, és megismételtük.",
@@ -215,18 +217,27 @@ class Beszelgetes:
         try:
             valaszok = self.e._valaszok(ugy, lepes, szoveg, {"szandek": "nem_tudom", "adatok": {"kesz": True}})
         except ValueError:
-            return False
+            # „nem tudom” nélküli lépés: az esetlista és az összefoglaló a szó szerinti szöveggel továbblép
+            # (az ügyvéd a naplóban látja); a lezárás csak kifejezett válaszra történik
+            jelolt = f"[nem értelmezhető válasz, az ügyvéd látja] {szoveg}"
+            if lepes.tipus == "esetlista":
+                valaszok = [Valasz(muvelet="rendben", szoveg=jelolt)]
+            elif lepes.tipus == "osszefoglalo":
+                valaszok = [Valasz(muvelet="kihagy", szoveg=jelolt)]
+            else:
+                return False
         for v in valaszok:
             self.v.rogzit(ugy, lepes, v, most)
         ugy.modell_naplo[-1]["nyersen_rogzitve"] = True
         self.kezelo.tarolo.mentes(ugy)
         return True
 
-    def _alkalmaz(self, ugy: Ugy, lepes: Lepes, e: Ertelmezes, most: datetime) -> list[str]:
-        uzenetek: list[str] = []
-        for kulcs, ertek in e.tenyek.items():
-            ugy.ertelmezes[kulcs] = ertek
-        for v in e.valaszok:
+    def _rogzit_sorban(self, ugy: Ugy, lepes: Lepes, valaszok: list[Valasz], most: datetime) -> list[str]:
+        """A válaszok rögzítése; az új esetekhez a programfelvételkor megállapított tények, és a cél, ha szó
+        szerint elhangzott, a 3.1-nél megerősítésként (a 2. modulban elhangzottat nem kérdezi újra)."""
+        uzenetek = []
+        elore = ugy.beszelgetes.setdefault("elore", {})
+        for v in valaszok:
             elotte = {x.eset_id for x in ugy.esetek}
             uzenet = self.v.rogzit(ugy, lepes, v, most)
             if uzenet:
@@ -234,7 +245,32 @@ class Beszelgetes:
             for uj in [x for x in ugy.esetek if x.eset_id not in elotte]:
                 for k, ertek in (v.adatok.get("tenyek") or {}).items():
                     ugy.ertelmezes[f"{uj.eset_id}/{k}"] = ertek
+                cel = (v.adatok.get("cel") or "").strip()
+                if (lepes.tipus == "programfelvetel" and uj.hasznalat_allapota == "jelenlegi" and cel
+                        and cel.casefold() in (v.szoveg or "").casefold()):
+                    elore[f"{uj.eset_id}/felhasznalasi_cel"] = {"eset_id": uj.eset_id, "mezo": "felhasznalasi_cel",
+                                                                "ertek": None, "idezet": cel}
+        return uzenetek
+
+    def _alkalmaz(self, ugy: Ugy, lepes: Lepes, e: Ertelmezes, most: datetime) -> list[str]:
+        uzenetek: list[str] = []
+        for kulcs, ertek in e.tenyek.items():
+            ugy.ertelmezes[kulcs] = ertek
+        uzenetek += self._rogzit_sorban(ugy, lepes, e.valaszok, most)
         elore = ugy.beszelgetes.setdefault("elore", {})
+        # az igen/nem válaszban már megnevezett programok vagy tervek a következő lépésbe kerülnek
+        if e.kovetkezo:
+            kov = self.v.kovetkezo(ugy, most)
+            if kov.tipus in ("programfelvetel", "tervezett_felvetel") and kov.kerdes_id == lepes.kerdes_id:
+                try:
+                    valaszok = self.e._valaszok(ugy, kov, e.valaszok[0].szoveg,
+                                                {"szandek": "valasz", "adatok": e.kovetkezo})
+                except ValueError:
+                    valaszok = []   # hiányos (pl. cél nélküli) program: a következő kérdés elhangzik
+                if valaszok:
+                    uzenetek += self._rogzit_sorban(ugy, kov, valaszok, most)
+                    if kov.tipus == "programfelvetel" and not any(v.muvelet == "kesz" for v in valaszok):
+                        self._fuggo(ugy, kov, "meg_program", self.szoveg("meg_program"))
         if lepes.eset_id and lepes.mezo:
             elore.pop(f"{lepes.eset_id}/{lepes.mezo}", None)  # a megerősített / megválaszolt mező lezárul
         for x in e.elore:
