@@ -1,6 +1,6 @@
-# A „B” változat értelmező utasítása (tervezet v1, 2026. november 1.)
+# A „B” változat értelmező utasítása (v1, jóváhagyva 2026. november 6.)
 
-Éva jóváhagyására. A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
+Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
 
 A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
 
@@ -92,7 +92,7 @@ A „Kezdhetjük?” típusú lépéseknél (nyitás, pótlási belépés) nincs
 - **`ellentmondas`:** a vezérlő rákérdez (lásd a 2. felvetést).
 - **`uj_programok`:** új eset, a csoportja végére sorolva, a jóváhagyott „Ezt külön is felírtam, később rátérünk.” mondattal.
 
-## 6. Felvetések Éva döntésére
+## 6. Felvetések (Éva jóváhagyta, 2026-11-06)
 
 1. **A megerősítő mondatban szó szerinti idézet, nem átfogalmazás.** A kérdésbank szerint: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?” Javaslat: a `[válasz]` helyére a modell az ügyfél saját szavaiból vett rövid idézetet tesz, nem saját megfogalmazást. *Ügyfél:* a saját szavait ismeri fel. *Ügyvéd:* nincs gépi átírás, amely félrevihet. *Dolgozat:* a modell szövegalkotása a „B” változatban nulla marad, ez tisztán elválasztja az „A” változattól.
 2. **Rögzített mondat az ellentmondáshoz** (eddig nincs szövege a kérdésbankban). Javaslat: „Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?”
