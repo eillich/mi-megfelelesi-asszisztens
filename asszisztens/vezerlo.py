@@ -393,7 +393,9 @@ class Vezerlo:
                 k2 = b.kerdes("2.E.2")
                 yield Lepes(f"{e}/2.E.2", "fejleszto", kerdes_id="2.E.2", eset_id=e, szoveg=k2.kerdes,
                             magyarazat=k2.ha_nem_erti)
-            if ugy.ertelmezes.get(f"{e}/szallito_a_nevbol") is not True:
+            ismeretlen = (eset.mezok["eszkoz_neve"].ertek or "").strip() == "ismeretlen program"
+            if ugy.ertelmezes.get(f"{e}/szallito_a_nevbol") is not True and not ismeretlen:
+                # ismeretlen programnál, amíg a neve nem ismert, a szállító-kérdés elmarad (Éva döntése, 2026-11-06)
                 yield self._kerdes_lepes("2.E.3", "eszkoz_szallitoja", tipus="szabad", eset=eset)
 
     def _ugyanaz_a_program(self, ugy: Ugy, eset: Eset) -> Eset | None:
@@ -457,7 +459,8 @@ class Vezerlo:
             tervezett_sorok = []
             for e, p, c in tervezett:
                 allapot = ugy.eset(e).mezok["bevezetes_allapota"]
-                sor = f"- {c}" + (f" ({p})" if p and p != "még nincs kiválasztva" else "")
+                sor = f"- {c}" + (f" ({p})" if p and p != "még nincs kiválasztva" and p.strip().casefold()
+                                  != (c or "").strip().casefold() else "")
                 if allapot.allapot != "nem_kerdeztuk":
                     sor += f" – {self._mezo_szovege('bevezetes_allapota', allapot)}"
                 tervezett_sorok.append(sor)

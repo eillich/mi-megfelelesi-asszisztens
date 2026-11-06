@@ -245,7 +245,8 @@ class Ertelmezo:
                               "  bevezetés kódjai: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["bevezetes_allapota"][1])]
                 else:
                     sorok.append("  adatok (ha a válasz már megnevez programot): programok [{program, cel, "
-                                 "emberekrol_2_modulban, kivulallohoz_jut_2_modulban}]")
+                                 "meglevo_eset, emberekrol_2_modulban, kivulallohoz_jut_2_modulban}]")
+                    sorok.append("  már felírt programok: " + self._felirt_programok(ugy))
         sorok += self._osszetett_leiras(ugy, lepes)
         pont = self.pontosito_kerdesek(lepes)
         if pont and not (elozmeny and elozmeny.get("pontositas_volt")):
@@ -276,9 +277,8 @@ class Ertelmezo:
     def _osszetett_leiras(self, ugy: Ugy, lepes: Lepes) -> list[str]:
         t = lepes.tipus
         if t == "programfelvetel":
-            meglevok = "; ".join(f"{e}: {p} – {c}" for e, p, c in lepes.extra.get("meglevok", []))
-            return ["  adatok: programok [{program, cel, emberekrol_2_modulban, kivulallohoz_jut_2_modulban}], "
-                    "kesz, meglevo_eset", f"  már felírt programok: {meglevok or '–'}"]
+            return ["  adatok: programok [{program, cel, meglevo_eset, emberekrol_2_modulban, "
+                    "kivulallohoz_jut_2_modulban}], kesz", f"  már felírt programok: {self._felirt_programok(ugy)}"]
         if t == "esetfelvetel":
             hianyzo = lepes.extra.get("hianyzo")
             return ["  adatok: program, csomag, hozzaferes (kód)",
@@ -314,6 +314,11 @@ class Ertelmezo:
         if t == "lezaras":
             return ["  adatok: muvelet (lezar / kiegeszit), program, cel"]
         return []
+
+    @staticmethod
+    def _felirt_programok(ugy: Ugy) -> str:
+        return "; ".join(f"{e.eset_id}: {e.mezok['eszkoz_neve'].ertek} – {e.mezok['felhasznalasi_cel'].ertek}"
+                         for e in ugy.esetek if e.hasznalat_allapota == "jelenlegi") or "–"
 
     def _kontextus(self, ugy: Ugy, lepes: Lepes) -> list[str]:
         k = [f"  vállalkozás: {ugy.vallalkozas_neve}"]
@@ -457,13 +462,31 @@ class Ertelmezo:
 
         if t == "programfelvetel":
             ki_lista: list[Valasz] = []
+            jelenlegi = {e.eset_id: e for e in ugy.esetek if e.hasznalat_allapota == "jelenlegi"}
+            felvett = set(lepes.extra.get("felvett") or [])
+            meglevok: list[str] = []
+
+            def meglevo(eset_id: str):
+                # már felírt eset: ennél a területnél csak egyszer jelöljük (a vezérlő „Ezt már felírtam.”-ot mond)
+                if eset_id not in jelenlegi:
+                    raise ValueError(f"ismeretlen meglévő eset: {eset_id}")
+                if eset_id not in felvett and eset_id not in meglevok:
+                    meglevok.append(eset_id)
+                    ki_lista.append(Valasz(muvelet="meglevo", szoveg=szoveg, adatok={"eset_id": eset_id}))
+
             if d.get("meglevo_eset"):
-                if d["meglevo_eset"] not in {e for e, _, _ in lepes.extra.get("meglevok", [])}:
-                    raise ValueError(f"ismeretlen meglévő eset: {d['meglevo_eset']}")
-                ki_lista.append(Valasz(muvelet="meglevo", szoveg=szoveg, adatok={"eset_id": d["meglevo_eset"]}))
+                meglevo(d["meglevo_eset"])
             for p in d.get("programok") or []:
                 program, cel = str(p.get("program") or "").strip(), str(p.get("cel") or "").strip()
                 if not program:
+                    continue
+                if p.get("meglevo_eset"):
+                    meglevo(p["meglevo_eset"])
+                    continue
+                # a kód is szűr: ugyanaz a program ugyanarra (vagy a jelzett felírt esettel rokon) célra nem kerül fel
+                azonos = _azonos_eset(jelenlegi.values(), program, cel, meglevok)
+                if azonos:
+                    meglevo(azonos)
                     continue
                 if not cel:
                     raise ValueError(f"hiányzik a cél: {program}")
@@ -602,6 +625,25 @@ class Ertelmezo:
             raise ValueError(f"lezárás: érvénytelen művelet: {m}")
 
         raise ValueError(f"ennél a lépéstípusnál nincs modellhívás: {t}")
+
+
+def _szotovek(szoveg: str) -> set[str]:
+    return {w[:5] for w in re.findall(r"\w+", szoveg.casefold()) if len(w) >= 4}
+
+
+def _azonos_eset(esetek, program: str, cel: str, jelzett: list[str]) -> str | None:
+    """Felírt eset ugyanazzal a programmal és ugyanazzal a céllal; vagy olyan eset, amelyet a modell ugyanebben
+    a válaszban már felírtként jelzett, ugyanazzal a programmal és rokon céllal (közös szótő). Élő próba, ELO-3:
+    „Copilot – levelek” mellé a „Copilot – levelek fogalmazása” ne kerüljön fel újra."""
+    for e in esetek:
+        if (e.mezok["eszkoz_neve"].ertek or "").strip().casefold() != program.casefold():
+            continue
+        regi_cel = (e.mezok["felhasznalasi_cel"].ertek or "").strip()
+        if regi_cel.casefold() == cel.casefold():
+            return e.eset_id
+        if e.eset_id in jelzett and _szotovek(regi_cel) & _szotovek(cel):
+            return e.eset_id
+    return None
 
 
 def cimke_vagy_szoveg(mezo: str, ertek: Any) -> str:

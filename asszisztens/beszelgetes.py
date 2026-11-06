@@ -48,15 +48,27 @@ class Beszelgetes:
         fuggo = ugy.beszelgetes.get("fuggo")
         if fuggo and fuggo["kulcs"] == lepes.kulcs:
             gombok = ["Nincs több"] if fuggo["tipus"] == "meg_program" else self.gombok(lepes)
-            return Fordulo([fuggo["kerdes_szoveg"]], lepes, gombok)
+            return Fordulo([*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]], lepes, gombok)
         elore = self._elore(ugy, lepes)
         if elore:
             szoveg = self.szoveg("megerosites").replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"])
             ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": "megerosites", "kerdes_szoveg": szoveg}
             self.kezelo.tarolo.mentes(ugy)
-            return Fordulo([*lepes.bevezeto, szoveg], lepes, ["Igen", "Nem egészen"])
-        return Fordulo([*lepes.bevezeto, lepes.szoveg], lepes, self.gombok(lepes),
+            return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, szoveg], lepes, ["Igen", "Nem egészen"])
+        return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, lepes.szoveg], lepes, self.gombok(lepes),
                        vege=lepes.tipus in ("vege", "nincs_hozzaferes"))
+
+    def _cimke(self, ugy: Ugy, lepes: Lepes) -> list[str]:
+        """Programcímke a 2.E és a 3–4. modul esetkérdései fölött, hogy az ügyfél lássa, melyik programról van
+        szó (Éva döntése, 2026-11-06). Felirat, nem kérdésbanki mondat; az esetnyitónál elmarad."""
+        if not lepes.eset_id or "eset_nyito" in lepes.extra:
+            return []
+        e = ugy.eset(lepes.eset_id)
+        program = (e.mezok["eszkoz_neve"].ertek or "").strip()
+        cel = (e.mezok["felhasznalasi_cel"].ertek or "").strip()
+        if e.hasznalat_allapota == "tervezett":
+            return [f"**Tervezett: {cel or program}**"]
+        return [f"**{program} – {cel}**" if cel else f"**{program}**"]
 
     def gombok(self, lepes: Lepes) -> list[str]:
         """Gyorsválaszok; a gomb felirata szövegként megy tovább, ugyanúgy, mint a gépelt válasz."""

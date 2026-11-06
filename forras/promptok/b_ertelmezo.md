@@ -1,6 +1,6 @@
 # A „B” változat értelmező utasítása (v2, 2026. november 6.)
 
-A v1-et Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a v2 az első élő próba nyomán négy szabállyal bővült, Éva jóváhagyásával (2026-11-06: „Elfogadom a javaslatokat, végezd el a javítást.”): a 8. szabály kivétele, a 12. rövidítése, a 14. és a 15. szabály; a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
+A v1-et Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a v2 az első élő próba nyomán négy szabállyal bővült, a 14. szabály a második élő próba nyomán kiegészült (2026-11-06: „jóváhagyom”), Éva jóváhagyásával (2026-11-06: „Elfogadom a javaslatokat, végezd el a javítást.”): a 8. szabály kivétele, a 12. rövidítése, a 14. és a 15. szabály; a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
 
 A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
 
@@ -27,7 +27,7 @@ Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előí
 > 11. **Ellentmondás.** Ha a válasz ellentmond egy korábban rögzített ténynek (a kontextusban megkapod), jelezd az `ellentmondas` mezőben: melyik korábbi tény, és mi a mostani állítás, szó szerinti idézettel.
 > 12. **Indoklás.** A `megjegyzes` mezőben legfeljebb 15 szóban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
 > 13. **Kimenet.** Minden válasznál pontosan egyszer hívd meg az `ertelmezes` eszközt, és más szöveget ne írj.
-> 14. **Több cél.** Ha az ügyfél egy programot több célra használ, minden célt külön elemként adj meg a programok listájában, ugyanazzal a programnévvel (például Copilot – levélírás; Copilot – értekezletek leiratozása).
+> 14. **Több cél.** Ha az ügyfél egy programot több célra használ, minden célt külön elemként adj meg a programok listájában, ugyanazzal a programnévvel (például Copilot – levélírás; Copilot – értekezletek leiratozása). Ha egy program ugyanarra a célra már szerepel a felírt programok között, ne vedd fel újra: az elemnél add meg a felírt eset azonosítóját (`meglevo_eset`).
 > 15. **Mindegyik.** Többes kérdésnél, ha a válasz minden lehetőségre kiterjed (például „bárki”, „mindenki”, „mindegyik”), add vissza az összes kódot.
 
 ## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
@@ -71,7 +71,7 @@ KONTEXTUS
 | Lépés | `adatok` |
 |---|---|
 | területi igen/nem kérdés (2.1–2.9) és a 2.10 | `ertek` (igen / nem); ha a válasz már programokat, illetve tervezett bevezetést is megnevez, azok is: `programok` (mint a programfelvételnél), illetve `tervek` (mint a tervezett bevezetésnél) |
-| programfelvétel (2.1–2.9) | `programok: [{program, cel}]`; `kesz` (ha nincs több program); `meglevo_eset` (ha egy már felírt programra utal) |
+| programfelvétel (2.1–2.9) | `programok: [{program, cel, meglevo_eset}]` (a `meglevo_eset`: ha ugyanez a program ugyanerre a célra már fel van írva, annak azonosítója); `kesz` (ha nincs több program) |
 | rövid esetfelvétel (2.E.1) | `program`, `csomag`, `hozzaferes` (kód) |
 | fejlesztő (2.E.2) | `fejleszto`, `alapmodell_szolgaltato` |
 | tervezett bevezetés (2.10) | `tervek: [{cel, program, bevezetes (kód), idopont}]`; `kesz` |
