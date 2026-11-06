@@ -1,0 +1,228 @@
+"""A „B” változat beszélgetése (4. mérföldkő): a vezérlő és az értelmező összekötése, felülettől függetlenül.
+
+A felület (és a 7. mérföldkőben a szimulált ügyfél) csak két dolgot hív:
+- `kerdes(ugy, most)`: mit mondjon most az asszisztens (bevezetők és a kérdés, vagy a függő pontosítás,
+  megerősítés, ismétlés), és milyen gombokat kínáljon;
+- `valasz(ugy, szoveg, most)`: az ügyfél szövege; értelmezés, rögzítés, és az asszisztens visszajelzései
+  (pl. „Feljegyeztem…”, a tennivalólista).
+
+Az ügyfélnek szóló minden mondat a kérdésbankból jön; a szögletes zárójeles helyekre az ügyfél saját szavai
+kerülnek. A függő állapot (pontosítás, ellentmondás, ismétlés, előre elmondott válasz) az ügyben mentődik,
+így a beszélgetés megszakítás után is ugyanonnan folytatható.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+
+from .adatmodell import Ugy, iso
+from .ertelmezo import Ertelmezes, Ertelmezo
+from .vezerlo import CIMKEK, Lepes, Valasz, Vezerlo, cimke
+
+MODELL_NELKULI = ("nyitas", "potlas_belepes", "potlas_vege", "vege", "nincs_hozzaferes")
+
+
+@dataclass
+class Fordulo:
+    uzenetek: list[str]
+    lepes: Lepes
+    gombok: list[str] = field(default_factory=list)
+    vege: bool = False
+
+
+class Beszelgetes:
+    def __init__(self, vezerlo: Vezerlo, ertelmezo: Ertelmezo):
+        self.v = vezerlo
+        self.e = ertelmezo
+        self.kezelo = vezerlo.kezelo
+        self.bank = vezerlo.bank
+
+    def szoveg(self, azon: str) -> str:
+        return self.bank.szoveg(azon).szoveg.strip()
+
+    # --- mit mond az asszisztens ------------------------------------------------------
+
+    def kerdes(self, ugy: Ugy, most: datetime) -> Fordulo:
+        lepes = self.v.kovetkezo(ugy, most)
+        fuggo = ugy.beszelgetes.get("fuggo")
+        if fuggo and fuggo["kulcs"] == lepes.kulcs:
+            return Fordulo([fuggo["kerdes_szoveg"]], lepes, self.gombok(lepes))
+        elore = self._elore(ugy, lepes)
+        if elore:
+            szoveg = self.szoveg("megerosites").replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"])
+            ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": "megerosites", "kerdes_szoveg": szoveg}
+            self.kezelo.tarolo.mentes(ugy)
+            return Fordulo([*lepes.bevezeto, szoveg], lepes, ["Igen", "Nem egészen"])
+        return Fordulo([*lepes.bevezeto, lepes.szoveg], lepes, self.gombok(lepes),
+                       vege=lepes.tipus in ("vege", "nincs_hozzaferes"))
+
+    def gombok(self, lepes: Lepes) -> list[str]:
+        """Gyorsválaszok; a gomb felirata szövegként megy tovább, ugyanúgy, mint a gépelt válasz."""
+        t = lepes.tipus
+        nt = ["Nem tudom"] if lepes.nem_tudom else []
+        if t in ("zart", "tobbes"):
+            return [c for c, _ in lepes.valaszok] + nt
+        if t == "igen_nem":
+            return ["Igen", "Nem"] + nt
+        if t in ("nyitas", "potlas_belepes"):
+            return ["Kezdhetjük"]
+        if t == "potlas_vege":
+            return ["Befejezés"]
+        if t in ("programfelvetel", "tervezett_felvetel", "intezkedes_iratok"):
+            return ["Nincs több"]
+        if t == "jogi_kerdesek":
+            return ["Nincs több kérdésem"]
+        if t == "esetlista":
+            return ["Igen, teljes a lista"]
+        if t == "osszefoglalo":
+            return ["Rendben", "Most nincs időm átnézni"]
+        if t == "lezaras":
+            return ["Igen, lezárhatja"]
+        return nt
+
+    def _elore(self, ugy: Ugy, lepes: Lepes) -> dict | None:
+        if not (lepes.eset_id and lepes.mezo) or lepes.tipus not in ("zart", "tobbes", "szabad"):
+            return None
+        return ugy.beszelgetes.get("elore", {}).get(f"{lepes.eset_id}/{lepes.mezo}")
+
+    # --- az ügyfél válasza --------------------------------------------------------------
+
+    def valasz(self, ugy: Ugy, szoveg: str, most: datetime) -> list[str]:
+        lepes = self.v.kovetkezo(ugy, most)
+        allapot = ugy.beszelgetes
+        fuggo = allapot.get("fuggo") if (allapot.get("fuggo") or {}).get("kulcs") == lepes.kulcs else None
+        allapot.pop("fuggo", None)
+        szoveg = szoveg.strip()
+
+        if lepes.tipus in MODELL_NELKULI:
+            return self._modell_nelkul(ugy, lepes, szoveg, most)
+
+        elozmeny, rogzitendo = self._elozmeny(ugy, lepes, fuggo, szoveg)
+        e = self.e.ertelmez(ugy, lepes, rogzitendo, elozmeny)
+        self._naplo(ugy, lepes, rogzitendo, e, most)
+
+        uzenetek: list[str] = []
+        if e.jogi_kerdesek and lepes.tipus != "jogi_kerdesek":
+            for q in e.jogi_kerdesek:
+                visszajelzes = self.v.jogi_kerdes(ugy, q, most, lepes.eset_id)
+            uzenetek.append(visszajelzes)
+
+        ismetles = (fuggo or {}).get("ismetles", 0)
+        if not e.ervenyes or e.szandek == "nem_kapcsolodik":
+            if ismetles >= 1 and self._nyers_rogzites(ugy, lepes, rogzitendo, most):
+                return uzenetek
+            self._fuggo(ugy, lepes, "ismetles", f"{self.szoveg('ismetles')}\n\n{lepes.szoveg}", ismetles=ismetles + 1)
+            return uzenetek
+        if e.szandek == "nem_erti":
+            magyarazat = lepes.magyarazat or ""
+            self._fuggo(ugy, lepes, "nem_erti", f"{magyarazat}\n\n{lepes.szoveg}".strip(),
+                        pontositas_volt=(fuggo or {}).get("pontositas_volt", False))
+            return uzenetek
+        if e.szandek == "csak_jogi_kerdes":
+            self.kezelo.tarolo.mentes(ugy)
+            return uzenetek
+        if e.pontositas:
+            self._fuggo(ugy, lepes, "pontositas", e.pontositas, elso=rogzitendo, pontositas=e.pontositas)
+            return uzenetek
+        if e.ellentmondas:
+            szov = (self.szoveg("ellentmondas").replace("[korábbi idézet]", e.ellentmondas["korabbi"])
+                    .replace("[mostani idézet]", e.ellentmondas["mostani_idezet"]))
+            self._fuggo(ugy, lepes, "ellentmondas", szov, elso=rogzitendo,
+                        pontositas_volt=(fuggo or {}).get("pontositas_volt", False))
+            return uzenetek
+
+        uzenetek += self._alkalmaz(ugy, lepes, e, most)
+        return uzenetek
+
+    # --- segédek ---------------------------------------------------------------------
+
+    def _elozmeny(self, ugy: Ugy, lepes: Lepes, fuggo: dict | None, szoveg: str) -> tuple[dict | None, str]:
+        """A modellnek átadott előzmény és a rögzítendő (szó szerinti) válasz."""
+        if not fuggo:
+            return None, szoveg
+        t = fuggo["tipus"]
+        if t == "pontositas":
+            return ({"leiras": f"Az ügyfél első válasza: „{fuggo['elso']}”. Erre ezt a rögzített pontosító kérdést "
+                               f"tettük fel: „{fuggo['pontositas']}”. A két választ együtt értelmezd.",
+                     "pontositas_volt": True},
+                    f"{fuggo['elso']} [pontosítás: „{fuggo['pontositas']}”] {szoveg}")
+        if t == "ellentmondas":
+            return ({"leiras": f"Az ügyfél első válasza: „{fuggo['elso']}”. Ez ellentmondott egy korábbi válasznak, "
+                               f"ezért megkérdeztük: „{fuggo['kerdes_szoveg']}”. Az alábbi válasz a tisztázás; "
+                               "ennek alapján értelmezd a kérdésre adott választ.",
+                     "ellentmondas_volt": True, "pontositas_volt": fuggo.get("pontositas_volt", False)},
+                    f"{fuggo['elso']} [tisztázás] {szoveg}")
+        if t == "megerosites":
+            el = ugy.beszelgetes.get("elore", {}).get(f"{lepes.eset_id}/{lepes.mezo}", {})
+            ertek = el.get("ertek")
+            ertek_szoveg = cimke(lepes.mezo, ertek) if lepes.mezo in CIMKEK and ertek else el.get("idezet")
+            return ({"leiras": f"A rögzített kérdés helyett ezt kérdeztük: „{fuggo['kerdes_szoveg']}”. "
+                               f"A korábban feljegyzett válasz: {ertek_szoveg} "
+                               f"(kód: {ertek!r}). Ha az ügyfél megerősíti, ezt add vissza; ha javít, a javítást "
+                               "értelmezd a kérdésre adott válaszként."},
+                    f"{el.get('idezet', '')} [megerősítés] {szoveg}")
+        if t == "ismetles":
+            return {"leiras": "A kérdést megismételtük, mert az előző választ nem lehetett értelmezni.",
+                    "pontositas_volt": True}, szoveg
+        if t == "nem_erti":
+            return ({"leiras": "Az ügyfél nem értette a kérdést; elmondtuk a rögzített magyarázatot, és megismételtük.",
+                     "pontositas_volt": fuggo.get("pontositas_volt", False)}, szoveg)
+        return None, szoveg
+
+    def _fuggo(self, ugy: Ugy, lepes: Lepes, tipus: str, kerdes_szoveg: str, **tobbi) -> None:
+        ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": tipus, "kerdes_szoveg": kerdes_szoveg, **tobbi}
+        self.kezelo.tarolo.mentes(ugy)
+
+    def _naplo(self, ugy: Ugy, lepes: Lepes, szoveg: str, e: Ertelmezes, most: datetime, **tobbi) -> None:
+        ugy.modell_naplo.append({"idopont": iso(most), "kulcs": lepes.kulcs, "ugyfel_valasza": szoveg,
+                                 "ervenyes": e.ervenyes, "szandek": e.szandek, "kimenet": e.nyers,
+                                 "hibak": e.hibak, "megjegyzes": e.megjegyzes, "hasznalat": e.hasznalat, **tobbi})
+
+    def _modell_nelkul(self, ugy: Ugy, lepes: Lepes, szoveg: str, most: datetime) -> list[str]:
+        if lepes.tipus in ("vege", "nincs_hozzaferes"):
+            return []
+        valasz = Valasz("kezdhetjuk", szoveg) if lepes.tipus == "nyitas" else Valasz(muvelet="tovabb", szoveg=szoveg)
+        uzenet = self.v.rogzit(ugy, lepes, valasz, most)
+        return [uzenet] if uzenet else []
+
+    def _nyers_rogzites(self, ugy: Ugy, lepes: Lepes, szoveg: str, most: datetime) -> bool:
+        """Másodszori értelmezhetetlen válasz: szó szerint, értelmezés nélkül rögzül („nem tudom” állapottal,
+        így a tennivalólistára kerül), és a modellnaplóban jelölve. Ahol ez nem lehetséges, a kérdés marad."""
+        try:
+            valaszok = self.e._valaszok(ugy, lepes, szoveg, {"szandek": "nem_tudom", "adatok": {"kesz": True}})
+        except ValueError:
+            return False
+        for v in valaszok:
+            self.v.rogzit(ugy, lepes, v, most)
+        ugy.modell_naplo[-1]["nyersen_rogzitve"] = True
+        self.kezelo.tarolo.mentes(ugy)
+        return True
+
+    def _alkalmaz(self, ugy: Ugy, lepes: Lepes, e: Ertelmezes, most: datetime) -> list[str]:
+        uzenetek: list[str] = []
+        for kulcs, ertek in e.tenyek.items():
+            ugy.ertelmezes[kulcs] = ertek
+        for v in e.valaszok:
+            elotte = {x.eset_id for x in ugy.esetek}
+            uzenet = self.v.rogzit(ugy, lepes, v, most)
+            if uzenet:
+                uzenetek.append(uzenet)
+            for uj in [x for x in ugy.esetek if x.eset_id not in elotte]:
+                for k, ertek in (v.adatok.get("tenyek") or {}).items():
+                    ugy.ertelmezes[f"{uj.eset_id}/{k}"] = ertek
+        elore = ugy.beszelgetes.setdefault("elore", {})
+        if lepes.eset_id and lepes.mezo:
+            elore.pop(f"{lepes.eset_id}/{lepes.mezo}", None)  # a megerősített / megválaszolt mező lezárul
+        for x in e.elore:
+            elore[f"{x['eset_id']}/{x['mezo']}"] = x
+        modul = int(lepes.kerdes_id.split(".")[0]) if lepes.kerdes_id and lepes.kerdes_id[0].isdigit() else 0
+        if e.uj_programok and modul >= 3:
+            for p in e.uj_programok:
+                eset = self.kezelo.uj_eset(ugy, p["program"], f"[menet közben, {lepes.kulcs}] {p['program']}", most,
+                                           kerdes_id=lepes.kerdes_id)
+                self.kezelo.valasz(ugy, "felhasznalasi_cel", p["cel"] or "(nem derült ki)", p["cel"] or "", most,
+                                   eset.eset_id, kerdes_id=lepes.kerdes_id)
+            uzenetek.append(self.szoveg("uj_program_menet_kozben"))
+        self.kezelo.tarolo.mentes(ugy)
+        return uzenetek

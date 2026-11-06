@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v9, 2026. november 1.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v10, 2026. november 6.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -872,6 +872,34 @@ szovegek:
   szoveg: 'Köszönöm, rögzítettem. [Ha maradt nyitott tétel:] Még ezek vannak hátra: [frissített lista]. [Ha nem maradt:] Nincs további teendője. A hozzáférése a mai naptól számított 7. napon szűnik meg ([dátum]).
 
     '
+- id: megerosites
+  modul: null
+  szakasz: parbeszed
+  cimke: Megerősítés, ha a válasz korábban már elhangzott
+  szoveg: 'Úgy jegyeztem fel, hogy „[idézet az ügyfél korábbi válaszából]”. Jól értem?
+
+    '
+- id: uj_program_menet_kozben
+  modul: null
+  szakasz: parbeszed
+  cimke: Új program vagy új cél menet közben
+  szoveg: 'Ezt külön is felírtam, később rátérünk.
+
+    '
+- id: ellentmondas
+  modul: null
+  szakasz: parbeszed
+  cimke: Ellentmondás egy korábbi válasszal
+  szoveg: 'Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?
+
+    '
+- id: ismetles
+  modul: null
+  szakasz: parbeszed
+  cimke: Értelmezhetetlen válasz
+  szoveg: 'Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:
+
+    '
 rovid_ut:
 - lepes: 8. `sajat_nev_alatt`
   mezokulcs: sajat_nev_alatt
@@ -1119,3 +1147,9 @@ szabalyok:
     szoveg: '`javitasi_keresek` (az eredeti válasz nem íródik felül).'
   - cim: ''
     szoveg: A munkaanyag és a tennivalólista frissül, az `utolso_tevekenyseg` a pótlás napja.
+- id: parbeszed
+  modul: null
+  szakasz: parbeszed
+  cim: Párbeszéd-szövegek a „B” változatban (jóváhagyva, 2026-11-06)
+  leiras:
+  - A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/b-ertelmezo-utasitas.md`). Az alábbi rögzített mondatokat a vezérlő mondja el; a szögletes zárójeles részeket az ügyfél szó szerinti szavaival tölti ki, a modell nem fogalmaz. Az első kettő a 3. modul közös szabályaiból kiemelve (szövegük változatlan), a második kettő Éva döntése (2026-11-06, az értelmező utasítás 2. és 3. felvetése).

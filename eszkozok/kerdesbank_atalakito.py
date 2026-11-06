@@ -77,6 +77,10 @@ SZOVEG_AZONOSITOK = [
     "potlas_belepes",
     "potlas_lezart_valasz_javitasa",
     "potlas_vege",
+    "megerosites",
+    "uj_program_menet_kozben",
+    "ellentmondas",
+    "ismetles",
 ]
 
 MODUL_RE = re.compile(r"^## (\d)\. modul")
@@ -164,6 +168,13 @@ def feldolgoz(sorok: list[str]) -> dict:
             modul = int(m.group(1))
             szakasz_id = f"{modul}"
             szakasz_cim = sor[3:]
+            aktualis = uj_csoport(szakasz_id, szakasz_cim)
+            utolso_felkover = None
+            i += 1
+            continue
+        if sor.startswith("## Párbeszéd-szövegek"):
+            lezar()
+            modul, szakasz_id, szakasz_cim = None, "parbeszed", sor[3:]
             aktualis = uj_csoport(szakasz_id, szakasz_cim)
             utolso_felkover = None
             i += 1

@@ -171,6 +171,10 @@ class Ugy:
     # ertelmezes: a szabad szövegből következő tények (3. mérföldkő: a tesztelői panel; 4.: a modell)
     lepesek: dict[str, dict] = field(default_factory=dict)
     ertelmezes: dict[str, Any] = field(default_factory=dict)
+    # 4. mérföldkő („B” változat): a modell értelmezéseinek naplója (szó szerinti válasz, a modell kimenete,
+    # tokenek) és a beszélgetés függő állapota (pontosítás, ellentmondás, ismétlés, előre elmondott válaszok)
+    modell_naplo: list[dict] = field(default_factory=list)
+    beszelgetes: dict[str, Any] = field(default_factory=dict)
     # ügyvédi réteg
     jelzesek: list[dict] = field(default_factory=list)
     ugyvedi_megjegyzes: str | None = None
@@ -217,6 +221,8 @@ class Ugy:
             munkamenet=Munkamenet(**d["munkamenet"]),
             lepesek=d.get("lepesek", {}),
             ertelmezes=d.get("ertelmezes", {}),
+            modell_naplo=d.get("modell_naplo", []),
+            beszelgetes=d.get("beszelgetes", {}),
             jelzesek=d.get("jelzesek", []),
             ugyvedi_megjegyzes=d.get("ugyvedi_megjegyzes"),
         )
