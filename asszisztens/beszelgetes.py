@@ -101,6 +101,9 @@ class Beszelgetes:
             return ["Rendben", "Most nincs időm átnézni"]
         if t == "lezaras":
             return ["Igen, lezárhatja"]
+        if t == "iratok" and len(lepes.extra.get("iratok") or []) == 1:
+            # egy irat: a kérdésbank válaszlehetőségei (megvan / nincs / nem tudom) gombként is
+            return ["Megvan", "Nincs", "Nem tudom"]
         return nt
 
     def _elore(self, ugy: Ugy, lepes: Lepes) -> dict | None:
@@ -152,6 +155,13 @@ class Beszelgetes:
             return uzenetek
         if e.szandek == "nem_erti":
             magyarazat = lepes.magyarazat or ""
+            # másodszor sem érti, vagy nincs magyarázat: nem ismétel tovább, „nem tudja” állapottal rögzül
+            # (a tennivalólistára kerül, az ügyvéd látja; Éva döntése, 2026-11-07)
+            if ((fuggo or {}).get("tipus") == "nem_erti" or not magyarazat) and self._nyers_rogzites(
+                    ugy, lepes, f"[nem értette a kérdést] {rogzitendo}", most):
+                ugy.modell_naplo[-1]["nem_ertette"] = True
+                self.kezelo.tarolo.mentes(ugy)
+                return uzenetek
             self._fuggo(ugy, lepes, "nem_erti", f"{magyarazat}\n\n{lepes.szoveg}".strip(),
                         pontositas_volt=(fuggo or {}).get("pontositas_volt", False))
             return uzenetek

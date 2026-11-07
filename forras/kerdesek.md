@@ -637,6 +637,8 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
 
 > Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?
 
+**Ha az ügyfél nem érti a kérdést** (Éva döntése, 2026-11-07): először a rögzített magyarázat (a kérdés *Ha nem érti* sora) és a kérdés ismét. Ha ugyanannál a kérdésnél másodszor sem érti, vagy a kérdésnek nincs magyarázata, az asszisztens nem ismétel tovább: a válasz `nem_tudja` állapottal, `[nem értette a kérdést]` jelöléssel rögzül, a tennivalólistára kerül, és a beszélgetés továbblép. A lezárásnál (5.4) a kérdés marad, mert a lezáráshoz kifejezett válasz kell.
+
 **Értelmezhetetlen válasz:**
 
 > Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:
@@ -692,4 +694,4 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   2. *Igen a pótlásban egy területi kérdésre: programfelvétel és teljes mélyítés* (3b, „B”). Ez a 2026-11-01-i nyitott kérdések 1. pontjának eldöntése. A negyedik élő próbában a 2.4 (program válaszol az ügyfeleknek) és a 2.6 (HR) „igen” válasza után a program kiléte elveszett. *Ügyfél:* a pótlás hosszabb, de csak akkor, ha új programot említ. *Ügyvéd:* éppen a jogilag fontos új esetekről kap teljes képet. *Dolgozat:* a 3. modul ugyanazokkal a szabályokkal fut a pótlásban is.
   3. *Részleges válasz a 2.E-re* (3c) és *a 2.E egy tétel ugyanannál a programnál* (3d).
   4. *Az összefoglaló* (3e): a cégformánál az ügyfél saját szava; az ismeretlen csomag „(csomag: még utánanéz)”; technikai jelölések nélkül; az összefoglaló javítása nem ellentmondás.
-- **A v15 módosítása – pontosítás a puszta igen után (Éva döntése, 2026-11-07: „A B legyen! Igen, jóváhagyom a mondatot.”):** a 4.1 és a 3.9.1 Igen/Nem gyorsválasz-gombot kap. Ha a válasz csak igen, részletek nélkül, a 4.1-nél új rögzített mondat jön: „Mit tettek pontosan?”; a 3.9.1-nél a meglévő pontosítás: „Emlékszik, mit mond vagy ír pontosan az elején?”. *Ügyfél:* egy kattintás és egy rövid kérdés. *Ügyvéd:* az intézkedés tartalma és a bemutatkozó szöveg nem vész el.
+- **A v15 módosítása – pontosítás a puszta igen után (Éva döntése, 2026-11-07: „A B legyen! Igen, jóváhagyom a mondatot.”):** a 4.1 és a 3.9.1 Igen/Nem gyorsválasz-gombot kap. Ha a válasz csak igen, részletek nélkül, a 4.1-nél új rögzített mondat jön: „Mit tettek pontosan?”; a 3.9.1-nél a meglévő pontosítás: „Emlékszik, mit mond vagy ír pontosan az elején?”. *Ügyfél:* egy kattintás és egy rövid kérdés. *Ügyvéd:* az intézkedés tartalma és a bemutatkozó szöveg nem vész el. Ugyanezzel a verzióval: ha az ügyfél másodszor sem érti a kérdést, vagy nincs magyarázat, „nem tudom” állapottal rögzül és továbblép (Éva döntése, 2026-11-07: „Most tedd be!”); *Ügyfél:* nem kerül körbe; *Ügyvéd:* a munkaanyagban látja, melyik kérdést nem értette; *Dolgozat:* mérhető, melyik kérdés érthetetlen.
