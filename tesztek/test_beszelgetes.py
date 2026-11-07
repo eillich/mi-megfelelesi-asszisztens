@@ -463,12 +463,13 @@ def test_nevelo():
 # --- a második élő próba (ELO-3) hibáinak regressziós tesztjei -----------------------------------
 
 def _elo3(tmp_path, kimenet_2_2, kimenet_2_3=None):
-    k = {"2.1": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {"programok": [
+    # a 2.1 a területek végére került (2026-11-07): a korábbi felvétel most a 2.2-ben, az ismétlés a 2.3-ban
+    k = {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {"programok": [
             {"program": "Copilot", "cel": "levelek"}, {"program": "ChatGPT", "cel": "hirdetések"}]}},
-         "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
-         "2.2/programok": kimenet_2_2}
+         "2.3": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+         "2.3/programok": kimenet_2_2}
     if kimenet_2_3:
-        k["2.3"] = kimenet_2_3
+        k["2.4"] = kimenet_2_3
     return Futtato(tmp_path, k)
 
 
@@ -476,7 +477,7 @@ def test_mar_felirt_program_nem_kerul_fel_ujra(tmp_path):
     # pontosan az ELO-3 kimenete: a felírt eset jelölése mellett a szétbontott célok
     f = _elo3(tmp_path, {"szandek": "valasz", "megjegyzes": "x", "adatok": {"meglevo_eset": "E1", "programok": [
         {"program": "Copilot", "cel": "levelek fogalmazása"}, {"program": "Copilot", "cel": "értekezletek leiratozása"}]}})
-    f.amig(lambda f: f.lepes.kulcs != "2.2/programok")
+    f.amig(lambda f: f.lepes.kulcs != "2.3/programok")
     valasz = f.mond("copilot, leveleket fogalmaz, leiratozza a meetingeket")
     assert [(e.mezok["eszkoz_neve"].ertek, e.mezok["felhasznalasi_cel"].ertek) for e in f.ugy.esetek] == [
         ("Copilot", "levelek"), ("ChatGPT", "hirdetések"), ("Copilot", "értekezletek leiratozása")]
@@ -487,7 +488,7 @@ def test_igen_nem_valaszban_jelzett_felirt_program(tmp_path):
     f = _elo3(tmp_path, {"szandek": "valasz", "megjegyzes": "x", "adatok": {"kesz": True}},
               {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {"programok": [
                   {"program": "ChatGPT", "cel": "képek készítése", "meglevo_eset": "E2"}]}})
-    f.amig(lambda f: f.lepes.kulcs != "2.3")
+    f.amig(lambda f: f.lepes.kulcs != "2.4")
     f.mond("igen, már írtam korábban, chatgpt-t használunk a képekhez")
     assert len(f.ugy.esetek) == 2
     assert "már felírt programok: E1: Copilot – levelek; E2: ChatGPT – hirdetések" in f.kliens.hivasok[-1]["uzenet"]
@@ -496,7 +497,7 @@ def test_igen_nem_valaszban_jelzett_felirt_program(tmp_path):
 def test_azonos_program_es_cel_a_kod_szuri(tmp_path):
     f = _elo3(tmp_path, {"szandek": "valasz", "megjegyzes": "x", "adatok": {"programok": [
         {"program": "copilot", "cel": "Levelek"}]}})
-    f.amig(lambda f: f.lepes.kulcs != "2.2/programok")
+    f.amig(lambda f: f.lepes.kulcs != "2.3/programok")
     f.mond("copilot, levelek")
     assert len(f.ugy.esetek) == 2
 
@@ -526,3 +527,35 @@ def test_tervezett_eset_a_listan_ismetles_nelkul(tmp_path):
         "tervek": [{"cel": "hangalapú asszisztens", "program": "Hangalapú asszisztens", "bevezetes": "eldontve"}]}}})
     k = f.amig(lambda f: f.lepes.kulcs != "2.11")
     assert "- hangalapú asszisztens – már eldöntötték" in k.uzenetek[-1]
+
+
+# --- a negyedik élő próba (ELO-4) hibáinak regressziós tesztjei, 1. rész -------------------------
+
+def test_rovid_cel_a_cimkeben_a_szo_szerinti_valasz_megmarad(tmp_path):
+    valasz = "a dolgozók ebben generálják az e-mailek szövegét, és van egy fordítóprogramunk is a szerződésekhez"
+    f = Futtato(tmp_path, {
+        "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                "adatok": {"programok": [{"program": "Copilot", "cel": "levelek"}]}},
+        "E1/3.1": {"szandek": "valasz", "ertek": "e-mailek szövegének megírása", "megjegyzes": "x",
+                   "uj_programok": [{"program": "fordítóprogram", "cel": "szerződések fordítása"}]}})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
+    f.mond(valasz)
+    cel = f.ugy.eset("E1").mezok["felhasznalasi_cel"]
+    assert cel.ertek == "e-mailek szövegének megírása" and valasz in cel.ugyfel_valasza
+    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    assert k.uzenetek[0] == "**Copilot – e-mailek szövegének megírása**"
+
+
+def test_tul_hosszu_rovid_celnal_a_szo_szerinti_valasz_marad(tmp_path):
+    f = Futtato(tmp_path, {
+        "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                "adatok": {"programok": [{"program": "Copilot", "cel": "levelek"}]}},
+        "E1/3.1": {"szandek": "valasz", "ertek": "x" * 200, "megjegyzes": "x"}})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
+    f.mond("leveleket írunk vele")
+    assert f.ugy.eset("E1").mezok["felhasznalasi_cel"].ertek == "leveleket írunk vele"
+
+
+def test_az_utasitas_v3_szabalyai_a_rendszerutasitasban():
+    s = rendszerutasitas()
+    assert "képek a hirdetésekhez" in s and "16. **Rövid cél.**" in s

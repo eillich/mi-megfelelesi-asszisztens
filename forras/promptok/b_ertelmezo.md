@@ -1,6 +1,6 @@
-# A „B” változat értelmező utasítása (v2, 2026. november 6.)
+# A „B” változat értelmező utasítása (v3, 2026. november 7.)
 
-A v1-et Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a v2 az első élő próba nyomán négy szabállyal bővült, a 14. szabály a második élő próba nyomán kiegészült (2026-11-06: „jóváhagyom”), Éva jóváhagyásával (2026-11-06: „Elfogadom a javaslatokat, végezd el a javítást.”): a 8. szabály kivétele, a 12. rövidítése, a 14. és a 15. szabály; a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
+A v1-et Éva jóváhagyta a három felvetéssel együtt (2026-11-06: „Jóváhagyom, folytasd.”); a v2 az első élő próba nyomán négy szabállyal bővült, a 14. szabály a második élő próba nyomán kiegészült (2026-11-06: „jóváhagyom”), Éva jóváhagyásával (2026-11-06: „Elfogadom a javaslatokat, végezd el a javítást.”): a 8. szabály kivétele, a 12. rövidítése, a 14. és a 15. szabály; a párbeszéd-szövegek a kérdésbankban (v10, „Párbeszéd-szövegek a „B” változatban”). A v3 a negyedik élő próba (ELO-4) nyomán a 14. szabályt kiegészíti (ugyanannak a munkának két nézőpontja nem új eset) és új 16. szabályt vezet be (rövid cél a 3.1-nél), Éva jóváhagyásával (2026-11-07: „Jóváhagyom az 1a–1c-t.”). A „B” változatban a modell egyetlen feladatot kap: **az ügyfél egy kérdésre adott szabad szöveges válaszát a vezérlő számára feldolgozható adattá alakítja.** A következő kérdést továbbra is a vezérlő választja ki, és minden, az ügyfélnek szóló szöveg a kérdésbankból jön. A modell kimenete ugyanaz az adat, amelyet a 3. mérföldkőben az űrlapok és a tesztelői panel adtak: a válasz értéke, az értelmezett tények, a „nem tudom”, a jogi kérdés.
 
 A modell kimenetét a kód ellenőrzi (csak megengedett érték, csak megadott tény, csak megadott pontosító kérdés). Ami nem felel meg, azt a kód elveti, és a lépés ismét elhangzik.
 
@@ -27,8 +27,9 @@ Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előí
 > 11. **Ellentmondás.** Ha a válasz ellentmond egy korábban rögzített ténynek (a kontextusban megkapod), jelezd az `ellentmondas` mezőben: melyik korábbi tény, és mi a mostani állítás, szó szerinti idézettel.
 > 12. **Indoklás.** A `megjegyzes` mezőben legfeljebb 15 szóban írd le, miért így értelmezted. Ezt az ügyvéd és a tesztelő látja, az ügyfél nem.
 > 13. **Kimenet.** Minden válasznál pontosan egyszer hívd meg az `ertelmezes` eszközt, és más szöveget ne írj.
-> 14. **Több cél.** Ha az ügyfél egy programot több célra használ, minden célt külön elemként adj meg a programok listájában, ugyanazzal a programnévvel (például Copilot – levélírás; Copilot – értekezletek leiratozása). Ha egy program ugyanarra a célra már szerepel a felírt programok között, ne vedd fel újra: az elemnél add meg a felírt eset azonosítóját (`meglevo_eset`).
+> 14. **Több cél.** Ha az ügyfél egy programot több célra használ, minden célt külön elemként adj meg a programok listájában, ugyanazzal a programnévvel (például Copilot – levélírás; Copilot – értekezletek leiratozása). Ha egy program ugyanarra a célra már szerepel a felírt programok között, ne vedd fel újra: az elemnél add meg a felírt eset azonosítóját (`meglevo_eset`). Ugyanarra a célra szolgál az is, ami ugyanannak a munkának egy része vagy más nézőpontja: ha a ChatGPT „hirdetések készítése” célra fel van írva, a „képek a hirdetésekhez” vagy a „hirdetésképek” ugyanez az eset. Új eset csak akkor, ha a program más munkát végez (például levélírás és értekezletek leiratozása).
 > 15. **Mindegyik.** Többes kérdésnél, ha a válasz minden lehetőségre kiterjed (például „bárki”, „mindenki”, „mindegyik”), add vissza az összes kódot.
+> 16. **Rövid cél.** A felhasználási cél kérdésénél (3.1 és a tervezett esetnél 3.T.1) az `ertek` mezőben add meg a cél rövid megnevezését, legfeljebb 8 szóban, az ügyfél szavaival, csak az adott programra. Ha a válasz más programot is említ, az a rész nem tartozik a célhoz (az `uj_programok`-ba kerül). Az ügyfél teljes válasza változatlanul megmarad, ezt nem kell megismételned.
 
 ## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
 
@@ -55,7 +56,7 @@ KONTEXTUS
 | Mező | Tartalom |
 |---|---|
 | `szandek` | `valasz` / `nem_tudom` / `nem_erti` / `csak_jogi_kerdes` / `nem_kapcsolodik` |
-| `ertek` | zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél `igen` vagy `nem`; szabad kérdésnél üres (a mező értéke az ügyfél szó szerinti válasza) |
+| `ertek` | zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél `igen` vagy `nem`; a felhasználási célnál (3.1, 3.T.1) a rövid cél (16. szabály); más szabad kérdésnél üres (a mező értéke az ügyfél szó szerinti válasza) |
 | `adatok` | összetett lépéseknél (lásd 4. pont) |
 | `reszben_nem_tudja` | összetett lépésnél azok a részek, amelyeket az ügyfél nem tud |
 | `pontositas` | a megadott pontosító kérdés sorszáma, vagy üres |
@@ -70,8 +71,8 @@ KONTEXTUS
 
 | Lépés | `adatok` |
 |---|---|
-| területi igen/nem kérdés (2.1–2.9) és a 2.10 | `ertek` (igen / nem); ha a válasz már programokat, illetve tervezett bevezetést is megnevez, azok is: `programok` (mint a programfelvételnél), illetve `tervek` (mint a tervezett bevezetésnél) |
-| programfelvétel (2.1–2.9) | `programok: [{program, cel, meglevo_eset}]` (a `meglevo_eset`: ha ugyanez a program ugyanerre a célra már fel van írva, annak azonosítója); `kesz` (ha nincs több program) |
+| területi igen/nem kérdés (2.2–2.9, a végén a 2.1) és a 2.10 | `ertek` (igen / nem); ha a válasz már programokat, illetve tervezett bevezetést is megnevez, azok is: `programok` (mint a programfelvételnél), illetve `tervek` (mint a tervezett bevezetésnél) |
+| programfelvétel (2.2–2.9, 2.1) | `programok: [{program, cel, meglevo_eset}]` (a `meglevo_eset`: ha ugyanez a program ugyanerre a célra már fel van írva, annak azonosítója; lásd a 14. szabályt); `kesz` (ha nincs több program) |
 | rövid esetfelvétel (2.E.1) | `program`, `csomag`, `hozzaferes` (kód) |
 | fejlesztő (2.E.2) | `fejleszto`, `alapmodell_szolgaltato` |
 | tervezett bevezetés (2.10) | `tervek: [{cel, program, bevezetes (kód), idopont}]`; `kesz` |

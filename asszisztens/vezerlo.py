@@ -80,7 +80,8 @@ IRAT_VALASZOK = [("megvan", "atadando"), ("nincs", "nincs"), ("nem tudom", "nem_
 IRAT_NEVEK = {"kérdőívet": "kérdőív", "szerződést": "szerződés", "kódexet": "kódex", "tájékoztatót": "tájékoztató"}
 
 # a rövid út levezetett értékeinek szövegei a kérdésbank rövid út táblázatából
-TERULETEK = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9"]
+# a 2.1 a területkérdések után, „a felírtakon túl” kérdésként (Éva döntése, 2026-11-07)
+TERULETEK = ["2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.1"]
 EMBEREKROL_TERULETEK = {"2.6", "2.7", "2.8"}
 KIVULALLO_TERULETEK = {"2.3", "2.4", "2.5"}
 
@@ -327,7 +328,7 @@ class Vezerlo:
                 continue
             if terulet == "2.9" and ugy.ertelmezes.get("termekes_tevekenyseg") is False:
                 continue
-            yield self._igen_nem(terulet)
+            yield self._igen_nem(terulet, ugy=ugy)
             if self._rekord(ugy, terulet).get("ertek") == "igen":
                 yield self._programfelvetel(ugy, terulet)
             # a 2.E csak az ezen a területen felvett programokra, a terület programfelvételének lezárása után
@@ -424,12 +425,8 @@ class Vezerlo:
                                        "forras_eset": elozo.eset_id, "modul": 2}, most)
 
     def _programfelvetel(self, ugy: Ugy, terulet: str) -> Lepes:
-        if terulet == "2.1":
-            szoveg = self.bank.kerdes("2.1").kerdes
-            segitseg = idezetek(self.bank.kerdes("2.1").pontositas)[0]
-        else:
-            szoveg = self._teruleti_kovetes()
-            segitseg = idezetek(self.bank.kerdes("2.1").pontositas)[0]
+        szoveg = self._teruleti_kovetes()
+        segitseg = idezetek(self.bank.kerdes("2.1").pontositas)[0]
         return Lepes(f"{terulet}/programok", "programfelvetel", kerdes_id=terulet, szoveg=szoveg, nem_tudom=False,
                      extra={"segitseg": segitseg, "meglevok": self._esetlista_elemek(ugy, "jelenlegi"),
                             "felvett": self._rekord(ugy, f"{terulet}/programok").get("esetek", [])})
@@ -694,11 +691,15 @@ class Vezerlo:
                      mezo=mezo, szoveg=szoveg, valaszok=CIMKEK[mezo][1] if tipus in ("zart", "tobbes") else [],
                      magyarazat=magyarazat, extra=extra or {})
 
-    def _igen_nem(self, kerdes_id: str, eset: Eset | None = None) -> Lepes:
+    def _igen_nem(self, kerdes_id: str, eset: Eset | None = None, ugy: Ugy | None = None) -> Lepes:
         k = self.bank.kerdes(kerdes_id)
         e = eset.eset_id if eset else None
+        szoveg = k.kerdes
+        if kerdes_id == "2.1" and ugy is not None and not any(
+                x.hasznalat_allapota == "jelenlegi" and x.feltarasi_terulet != "2.1" for x in ugy.esetek):
+            szoveg = idezetek(k.egyeb["kerdes_elso"])[0]   # még nincs felírt program: az eredeti szöveg
         return Lepes(f"{e}/{kerdes_id}" if e else kerdes_id, "igen_nem", kerdes_id=kerdes_id, eset_id=e,
-                     szoveg=k.kerdes, magyarazat=k.ha_nem_erti)
+                     szoveg=szoveg, magyarazat=k.ha_nem_erti)
 
     def _pontosito(self, kulcs: str, kerdes_id: str, index: int, mezo: str, eset: Eset | None = None) -> Lepes:
         """A kérdésbank pontosító kérdése (szó szerint), ha a feltétele zárt válaszból eldönthető."""
