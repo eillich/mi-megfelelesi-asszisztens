@@ -1,8 +1,8 @@
-# Az asszisztens kérdései (v11, 2026. november 6.) – 0–5. modul
+# Az asszisztens kérdései (v12, 2026. november 7.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
-**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén).
+**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén). A v12 a negyedik élő próba (ELO-4) nyomán Éva döntését vezeti át (2026-11-07): a 2.1 a területkérdések után, „a felírtakon túl” kérdésként hangzik el.
 
 ## Alapszabályok (Éva döntései, 2026-10-31)
 
@@ -130,7 +130,7 @@ A megkeresés okával kezd, mert ez keretezi a beszélgetést. Utána a cégadat
 
 ## 2. modul – Feltérképezés (jóváhagyva)
 
-Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), mélyítés nélkül. Két irányból: először a programok, amelyekről az ügyfél tudja, hogy MI-vel működnek (2.1), utána a tevékenységek területenként (2.2–2.9), végül a tervezett bevezetések (2.10) és az esetlista megerősítése (2.11).
+Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), mélyítés nélkül. Két irányból: először a tevékenységek területenként (2.2–2.9), utána a felírtakon túli programok, amelyekről az ügyfél tudja, hogy MI-vel működnek (2.1; Éva döntése, 2026-11-07), végül a tervezett bevezetések (2.10) és az esetlista megerősítése (2.11).
 
 ### Közös szabályok a 2. modulban
 
@@ -140,14 +140,15 @@ Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), m�
 - **Rövid esetfelvétel (2.E).** Minden új programnál, egyszer: a pontos program és előfizetési csomag; saját vagy megbízott fejlesztésnél a fejlesztő és az alapmodell; a szállító, ha a névből nem derül ki (lásd alább). A részletek a 3. modulban jönnek.
 - **„Nem tudom”** egy területi kérdésre (nem tudja, van-e ilyen program): `nem_tudja`, a tennivalólistára kerül a terület tippjével.
 
-### 2.1 Nyitó kérdés: ismert MI-programok
+### 2.1 Záró kérdés: további ismert MI-programok (a 2.2–2.9 után)
 
 - **Mezőkulcs:** esetek A csoport (`eszkoz_neve`), `felhasznalasi_cel` (előzetes)
-- **Kérdés:** „Használnak-e a munkájuk során olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?”
+- **Kérdés:** „A felírtakon túl használnak-e a munkájuk során más olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?”
+- **Kérdés, ha még nincs felírt program:** „Használnak-e a munkájuk során olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?”
 - **Ha nem érti:** „Például csevegőprogramot (ChatGPT, Copilot, Gemini), fordítóprogramot, képkészítő programot, vagy egy programot, amely szöveget ír, összefoglal, ajánlást tesz.”
 - **Pontosítás:** minden említett programnál: „Mire használják még ezt a programot?” (más cél külön eset); utána a 2.E kérdései.
-- **Feltétel:** mindig.
-- **Tipp:** nincs (a nemleges vagy bizonytalan válasz után a területi kérdések következnek, ezek pótolják).
+- **Feltétel:** mindig, a területkérdések (2.2–2.9) után, a 2.10 előtt. Ha az ügyfél egy már felírt programot említ, az asszisztens nem rögzíti újra („ezt már felírtam”).
+- **Tipp:** nincs (a területkérdések már végigkérdezték a tevékenységeket).
 
 ### 2.E Rövid esetfelvétel (minden új programnál)
 
@@ -185,7 +186,7 @@ Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), m�
 
 ### 2.2–2.9 Területenkénti kérdések
 
-Elv: tevékenységről kérdez, nem „MI-ről”. Minden terület egy kérdés; igen válasz esetén: „Melyik program ez, és pontosan mire használják?”, majd új programnál a 2.E. A sorrend a modulterv szerinti.
+Elv: tevékenységről kérdez, nem „MI-ről”. A 2. modul ezekkel kezd (Éva döntése, 2026-11-07). Minden terület egy kérdés; igen válasz esetén: „Melyik program ez, és pontosan mire használják?”, majd új programnál a 2.E. A sorrend a modulterv szerinti.
 
 | # | Terület | Kérdés (rögzített alapszöveg) | Ha nem érti (példa) | Feltétel | Tipp („nem tudom” esetén) |
 |---|---|---|---|---|---|
@@ -677,3 +678,4 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   3. *A 2.4 magyarázó példájából kimaradt „egy munkatárs”* (Éva döntése, 2026-11-01: „2.4. vedd ki”). Az eldöntendő kérdés éppen arra kérdez, hogy nem munkatárs válaszol-e, ezért a munkatárs mint példa félrevezető volt.
 - **A v10 módosításai – a „B” változat párbeszéd-szövegei (Éva döntése, 2026-11-06: „Jóváhagyom, folytasd.”, az értelmező utasítás tervezetére):** új szakasz négy rögzített mondattal. A megerősítő mondatban és az ellentmondásnál a szögletes zárójelbe az ügyfél saját szavai kerülnek, szó szerinti idézetként (1. felvetés). Az ellentmondás és az értelmezhetetlen válasz mondata új (2. és 3. felvetés); a másik kettő a 3. modul közös szabályaiból kiemelve, változatlan szöveggel.
 - **A v11 módosítása – újabb program ugyanarra (Éva döntése, 2026-11-06: „Kérjük ezt a mondatot”):** a „B” változatban, ha az ügyfél egy területnél vagy a 2.1-nél programot nevezett meg, az asszisztens rákérdez: „Használnak-e erre még más programot?”, amíg az ügyfél újat nevez meg. *Ügyfél:* területenként, ahol program szerepel, egy kérdéssel több. *Ügyvéd:* ritkábban marad ki program. A 3. mérföldkő űrlapos felületén ezt a „Nincs több” gomb végezte.
+- **A v12 módosítása – a 2.1 a területkérdések végére került (Éva döntése, 2026-11-07: „ez a kérdés a végére kellene … azzal a kiegészítéssel, hogy a felírtakon túl használnak-e”; „Jóváhagyom az 1a–1c-t.”).** A negyedik élő próbában (ELO-4) az ügyfél a nyitó 2.1-ben elmondta, hogy levélíráshoz és hirdetésekhez használ programot, a 2.2 és a 2.3 mégis rákérdezett ugyanerre („igen, már írtam korábban”). A területkérdések most előbb jönnek, a 2.1 a végén „söprűkérdésként” gyűjti össze, ami kimaradt. Ha addig egy program sem került fel, a kérdés az eredeti szöveggel hangzik el, mert a „felírtakon túl” akkor értelmetlen. *Ügyfél:* nem kell kétszer elmondania ugyanazt. *Ügyvéd:* a területek szerinti sorrend megmarad, a végén a maradék is előkerül. *Dolgozat:* a kérdésbank közös, ezért az „A” és a „B” változat, valamint az űrlapos felület is így kérdez. Ugyanezzel a döntéssel két, a „B” változat értelmezőjét érintő módosítás (az értelmező utasítás v3-a): ugyanannak a munkának két nézőpontja (például képek a hirdetésekhez) nem új eset; a programcímkében és az összefoglalóban a modell rövid, csak erre a programra vonatkozó célja áll, az ügyfél szó szerinti válasza változatlanul megmarad.

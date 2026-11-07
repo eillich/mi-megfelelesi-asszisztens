@@ -171,8 +171,8 @@ def test_az_1_modul_sorrendje_es_az_egyeni_vallalkozo(kornyezet):
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {"1.2": Valasz("egyeni_vallalkozo", "egyéni vállalkozó"),
                                  "1.3": Valasz("1", "egyedül dolgozom")})
-    f.amig(lambda f: "2.1" not in f.ugy.lepesek)
-    assert f.kulcsok() == ["0", "1.1", "1.1/hatarido", "1.2", "1.3", "1.4", "1.6", "1.7", "2.1"]
+    f.amig(lambda f: "2.2" not in f.ugy.lepesek)
+    assert f.kulcsok() == ["0", "1.1", "1.1/hatarido", "1.2", "1.3", "1.4", "1.6", "1.7", "2.2"]
     # az 1.1 határidő-kérdése az 1.1 szó szerinti válaszát egészíti ki
     assert "[1.1] teszt válasz" in ugy.mezok["megkereses_oka"].ugyfel_valasza
 
@@ -186,7 +186,7 @@ def test_a_hr_terulet_elmarad_ha_nincs_alkalmazott_a_2_9_az_ertelmezett_tenytol_
     kulcsok = f.kulcsok()
     assert "1.1/hatarido" not in kulcsok
     assert "2.6" not in kulcsok and "2.9" not in kulcsok
-    assert [k for k in kulcsok if k.startswith("2.")] == ["2.1", "2.2", "2.3", "2.4", "2.5", "2.7", "2.8", "2.10",
+    assert [k for k in kulcsok if k.startswith("2.")] == ["2.2", "2.3", "2.4", "2.5", "2.7", "2.8", "2.1", "2.10",
                                                          "2.11"]
 
 
@@ -200,8 +200,8 @@ def test_ovatos_alapertelmezes_beallitatlan_tenynel_a_2_9_elhangzik(kornyezet):
 def test_rovid_esetfelvetel_minden_uj_programnal_es_ugyanaz_a_program_mas_celra(kornyezet):
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {
-        "2.1": igen(),
-        "2.1/programok": lista(("Csevegő", "levélírásra"), ("csevegő", "fordításra")),
+        "2.2": igen(),
+        "2.2/programok": lista(("Csevegő", "levélírásra"), ("csevegő", "fordításra")),
         "2.4": igen(), "2.4/programok": lista(("honlapi csevegőablak", "vásárlói kérdésekre")),
         "E3/2.E.1": Valasz(adatok={"csomag": "", "hozzaferes": "sajat_fejlesztes_api"}),
     })
@@ -215,7 +215,7 @@ def test_rovid_esetfelvetel_minden_uj_programnal_es_ugyanaz_a_program_mas_celra(
     assert ugy.eset("E2").mezok["elofizetesi_konstrukcio"].ugyfel_valasza.startswith("[ugyanaz a program, lásd E1]")
     assert kulcsok.index("E3/2.E.1") < kulcsok.index("E3/2.E.2") < kulcsok.index("E3/2.E.3") < kulcsok.index("2.5")
     # a 2.E közvetlenül a programfelvétel után, a következő terület előtt
-    assert kulcsok.index("E1/2.E.1") < kulcsok.index("2.2")
+    assert kulcsok.index("E1/2.E.1") < kulcsok.index("2.3")
 
 
 def test_meglevo_program_ujabb_teruleten_ezt_mar_felirtam(kornyezet):
@@ -238,9 +238,10 @@ def test_az_esetek_rogzitett_csoportsorrendje(kornyezet):
         "2.10": igen(), "2.10/programok": [Valasz(muvelet="hozzaad", adatok={"cel": "új munkaterület"}), kesz()],
     })
     f.amig(lambda f: "2.11" not in f.ugy.lepesek)
-    assert [e.eset_id for e in v.esetek_sorrendje(ugy)] == ["E3", "E2", "E1", "E4"]
+    # a 2.1 a területek után: E1 képkészítő (2.3), E2 toborzó (2.6), E3 csevegő (2.1), E4 tervezett
+    assert [e.eset_id for e in v.esetek_sorrendje(ugy)] == ["E2", "E1", "E3", "E4"]
     lepes = v.kovetkezo(ugy, f.most)
-    assert lepes.kulcs == "E3/3.1"
+    assert lepes.kulcs == "E2/3.1"
     assert any("toborzóprogram" in b and "(1. a 4 közül.)" in b for b in lepes.bevezeto)
     assert any(b.startswith("Köszönöm. Most a felsorolt programokat") for b in lepes.bevezeto)
 
@@ -619,7 +620,7 @@ def test_teruleti_programfelvetel_nyitva_marad_tobb_programhoz(kornyezet):
     """Hiba Éva kipróbálásából (2026-11-01): a 2.3-nál felvett program 2.E-je megelőzte a terület
     programfelvételét, így a „Felírom” után nem lehetett második programot felvenni."""
     kezelo, v, ugy = uj(kornyezet)
-    f = Futtato(kezelo, v, ugy, {"2.1": igen(), "2.1/programok": lista(("csevegőprogram", "levélírásra")),
+    f = Futtato(kezelo, v, ugy, {"2.2": igen(), "2.2/programok": lista(("csevegőprogram", "levélírásra")),
                                  "2.3": igen()})
     f.amig(lambda f: v.kovetkezo(f.ugy, f.most).kulcs != "2.3/programok")
     lepes = v.kovetkezo(ugy, f.most)
@@ -640,3 +641,17 @@ def test_az_osszefoglaloban_nem_duplazodik_az_irasjel(kornyezet):
     szoveg = v.kovetkezo(ugy, f.most).szoveg
     assert "Kerti bútorokat árulunk; ügyfelek" in szoveg
     assert ".." not in szoveg and ".;" not in szoveg and "; –." not in szoveg
+
+
+def test_a_2_1_a_teruletek_utan_a_felirtakon_tul_kerdez(kornyezet):
+    """Éva döntése (2026-11-07, ELO-4): a 2.1 a területkérdések után; ha már van felírt program,
+    „a felírtakon túl” kérdez, egyébként az eredeti szöveggel."""
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.2": igen(), "2.2/programok": lista(("Copilot", "levélírásra"))})
+    f.amig(lambda f: v.kovetkezo(f.ugy, f.most).kulcs != "2.1")
+    assert v.kovetkezo(ugy, f.most).szoveg.startswith("A felírtakon túl használnak-e")
+    assert f.kulcsok()[-1] == "2.9" or "2.9" in f.kulcsok()  # a 2.9 a 2.1 előtt hangzott el
+    kezelo2, v2, ugy2 = uj(kornyezet, "T-002")
+    f2 = Futtato(kezelo2, v2, ugy2)
+    f2.amig(lambda f: v2.kovetkezo(f.ugy, f.most).kulcs != "2.1")
+    assert v2.kovetkezo(ugy2, f2.most).szoveg.startswith("Használnak-e a munkájuk során olyan programot")

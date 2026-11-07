@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v11, 2026. november 6.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v12, 2026. november 7.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -95,16 +95,17 @@ kerdesek:
 - id: '2.1'
   modul: 2
   szakasz: '2.1'
-  cim: '2.1 Nyitó kérdés: ismert MI-programok'
+  cim: '2.1 Záró kérdés: további ismert MI-programok (a 2.2–2.9 után)'
   mezokulcs:
   - eszkoz_neve
   - felhasznalasi_cel
   mezokulcs_leiras: esetek A csoport (`eszkoz_neve`), `felhasznalasi_cel` (előzetes)
-  kerdes: Használnak-e a munkájuk során olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?
+  kerdes: A felírtakon túl használnak-e a munkájuk során más olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?
+  kerdes_elso: „Használnak-e a munkájuk során olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire?”
   ha_nem_erti: Például csevegőprogramot (ChatGPT, Copilot, Gemini), fordítóprogramot, képkészítő programot, vagy egy programot, amely szöveget ír, összefoglal, ajánlást tesz.
   pontositas: 'minden említett programnál: „Mire használják még ezt a programot?” (más cél külön eset); utána a 2.E kérdései.'
-  feltetel: mindig.
-  tipp: nincs (a nemleges vagy bizonytalan válasz után a területi kérdések következnek, ezek pótolják).
+  feltetel: mindig, a területkérdések (2.2–2.9) után, a 2.10 előtt. Ha az ügyfél egy már felírt programot említ, az asszisztens nem rögzíti újra („ezt már felírtam”).
+  tipp: nincs (a területkérdések már végigkérdezték a tevékenységeket).
 - id: 2.E.1
   modul: 2
   szakasz: 2.E
@@ -957,7 +958,7 @@ szabalyok:
   szakasz: '2'
   cim: 2. modul – Feltérképezés (jóváhagyva)
   leiras:
-  - 'Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), mélyítés nélkül. Két irányból: először a programok, amelyekről az ügyfél tudja, hogy MI-vel működnek (2.1), utána a tevékenységek területenként (2.2–2.9), végül a tervezett bevezetések (2.10) és az esetlista megerősítése (2.11).'
+  - 'Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), mélyítés nélkül. Két irányból: először a tevékenységek területenként (2.2–2.9), utána a felírtakon túli programok, amelyekről az ügyfél tudja, hogy MI-vel működnek (2.1; Éva döntése, 2026-11-07), végül a tervezett bevezetések (2.10) és az esetlista megerősítése (2.11).'
 - id: 2.közös_szabályok_a_2_modulban
   modul: 2
   szakasz: 2.közös_szabályok_a_2_modulban
@@ -984,7 +985,7 @@ szabalyok:
   szakasz: 2.2_2_2_9_területenkénti_kérdések
   cim: 2.2–2.9 Területenkénti kérdések
   leiras:
-  - 'Elv: tevékenységről kérdez, nem „MI-ről”. Minden terület egy kérdés; igen válasz esetén: „Melyik program ez, és pontosan mire használják?”, majd új programnál a 2.E. A sorrend a modulterv szerinti.'
+  - 'Elv: tevékenységről kérdez, nem „MI-ről”. A 2. modul ezekkel kezd (Éva döntése, 2026-11-07). Minden terület egy kérdés; igen válasz esetén: „Melyik program ez, és pontosan mire használják?”, majd új programnál a 2.E. A sorrend a modulterv szerinti.'
   - 'A 2.8 kiegészült a fizetőképesség megítélésével (a modulterv korábbi mintakérdéséhez képest): a bérlő- és hitel-előszűrés (III. melléklet 5. b) határa) ügyfele ezt jellemzően nem pénzügyi programként, hanem „ügyfélpontozásként” ismeri. A modulterv (v9) ennek megfelelően frissült.'
 - id: '2.11'
   modul: 2

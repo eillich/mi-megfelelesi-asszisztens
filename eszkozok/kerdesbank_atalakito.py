@@ -28,6 +28,7 @@ KIMENET = GYOKER / "kerdesbank" / "kerdesbank.yaml"
 CIMKEK = {
     "Mezőkulcs": "mezokulcs",
     "Kérdés": "kerdes",
+    "Kérdés, ha még nincs felírt program": "kerdes_elso",
     "Válaszlehetőségek": "valaszlehetosegek",
     "Válaszlehetőségek (`hozzaferes_modja`)": "valaszlehetosegek",
     "Ha nem érti": "ha_nem_erti",

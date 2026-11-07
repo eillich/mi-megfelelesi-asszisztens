@@ -34,6 +34,8 @@ VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 
 # A területi igen/nem kérdések és a 2.10: ha a válasz már programot vagy tervet nevez meg, a modell ezeket is
 # kinyeri, és a beszélgetés a következő (programfelvételi) lépésre átviszi (élő próba, 2026-11-06).
 PROGRAMOS_IGEN_NEM = set(TERULETEK) | {"2.10"}
+# a felhasználási cél lépései: a modell rövid célt ad (16. szabály, Éva döntése, 2026-11-07)
+ROVID_CEL_LEPESEK = {"3.1", "3.T.1"}
 
 # Ha az ügyfél igennel válaszolt, de a programot nem tudja megnevezni: „ismeretlen program” eset jön létre
 # a terület megnevezésével (Éva döntése, 2026-11-06); a program neve a 2.E.1-gyel a tennivalólistára kerül.
@@ -65,7 +67,7 @@ KIMENET_SEMA: dict = {
     "type": "object",
     "properties": {
         "szandek": {"type": "string", "enum": list(SZANDEKOK)},
-        "ertek": {"description": "zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél igen vagy nem",
+        "ertek": {"description": "zárt kérdésnél a kód; többesnél kódok listája; igen/nem kérdésnél igen vagy nem; a 3.1-nél és a 3.T.1-nél a rövid cél",
                   "anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "null"}]},
         "adatok": {"type": "object", "description": "összetett lépések adatai (lásd az utasítás 4. pontját)"},
         "reszben_nem_tudja": {"type": "array", "items": {"type": "string"}},
@@ -446,6 +448,9 @@ class Ertelmezo:
                     raise ValueError("ennél a kérdésnél nincs „nem tudom”")
                 return [Valasz(nem_tudja=True, szoveg=szoveg)]
             if t == "szabad":
+                if lepes.kerdes_id in ROVID_CEL_LEPESEK and isinstance(ertek, str) and 0 < len(ertek.strip()) <= 120:
+                    # 16. szabály: a rövid cél a mező értéke (címke, összefoglaló); a szó szerinti válasz megmarad
+                    return [Valasz(ertek.strip(), szoveg)]
                 return [Valasz(None, szoveg)]
             if t == "igen_nem":
                 if ertek not in ("igen", "nem"):
