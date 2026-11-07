@@ -1054,6 +1054,11 @@ class Vezerlo:
               and e.hasznalat_allapota == "jelenlegi"]
         for n, eset in enumerate(uj, start=1):
             yield from self._eset_lepesei(ugy, eset, n, len(uj), most)
+            # az új eset iratai is, mint minden más használatnál (Éva döntése, 2026-11-07)
+            iratok = self._eset_iratai(ugy, eset)
+            if iratok:
+                iratok.kulcs = f"P{kor}/{iratok.kulcs}"
+                yield iratok
 
     def _potlas_lepes(self, ugy: Ugy, t: Tennivalo, kulcs: str) -> Lepes:
         extra = {"potlas": t.kulcs, "program": self._program(ugy, t.eset_id) if t.eset_id else None,

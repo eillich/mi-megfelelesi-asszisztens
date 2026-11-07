@@ -601,7 +601,7 @@ Rögzített keret. A tartalmat az asszisztens a mentett mezőkből tölti ki, eg
 > Üdvözlöm újra! A tennivalólistáján [n] megválaszolandó kérdés szerepel. Ezeket teszem fel egymás után; ha valamelyikre még most sem tudja a választ, nyugodtan mondja, hogy „nem tudom”. Kezdhetjük?
 
 - A kérdések a kérdésbank rögzített szövegei, a tennivalólista sorrendjében. A pótlásnál sem nyílik meg a lezárt kérdés.
-- **Ha egy területi kérdésre (2.2–2.9) a pótlásban „igen” a válasz** (Éva döntése, 2026-11-07): a 2. modul programfelvétele és a 2.E, utána az új eset teljes mélyítése a 3. modul szerint, ahogy a lezárás előtti kiegészítésnél (5.4). Az új eset kérdései a pótlásban megválaszolhatók; a 4.3 iratkérdései elmaradnak, az ügyvéd a tanácsadáson kéri el.
+- **Ha egy területi kérdésre (2.2–2.9) a pótlásban „igen” a válasz** (Éva döntése, 2026-11-07): a 2. modul programfelvétele és a 2.E, utána az új eset teljes mélyítése a 3. modul szerint, ahogy a lezárás előtti kiegészítésnél (5.4). Az új eset kérdései a pótlásban megválaszolhatók, és a 4.3 iratkérdései is elhangzanak, mint minden más használatnál (Éva döntése, 2026-11-07: „Ha mindegyik használatnál megkérdezzük, akkor kérdezzük meg itt is.”).
 - **Ugyanaz a program több esetben:** a 2.E kérdése egyszer hangzik el, a válasz a program minden esetére rögzül. A használatra vonatkozó kérdések esetenként maradnak.
 - **Részleges válasz:** ha az ügyfél a 2.E-re csak a program nevét tudja, a név rögzül, és csak a hiányzó rész marad a listán; a szállító kérdése elmarad, ha a névből kiderül.
 

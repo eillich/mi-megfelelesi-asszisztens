@@ -1156,7 +1156,7 @@ szabalyok:
   - cim: ''
     szoveg: A kérdések a kérdésbank rögzített szövegei, a tennivalólista sorrendjében. A pótlásnál sem nyílik meg a lezárt kérdés.
   - cim: ''
-    szoveg: '**Ha egy területi kérdésre (2.2–2.9) a pótlásban „igen” a válasz** (Éva döntése, 2026-11-07): a 2. modul programfelvétele és a 2.E, utána az új eset teljes mélyítése a 3. modul szerint, ahogy a lezárás előtti kiegészítésnél (5.4). Az új eset kérdései a pótlásban megválaszolhatók; a 4.3 iratkérdései elmaradnak, az ügyvéd a tanácsadáson kéri el.'
+    szoveg: '**Ha egy területi kérdésre (2.2–2.9) a pótlásban „igen” a válasz** (Éva döntése, 2026-11-07): a 2. modul programfelvétele és a 2.E, utána az új eset teljes mélyítése a 3. modul szerint, ahogy a lezárás előtti kiegészítésnél (5.4). Az új eset kérdései a pótlásban megválaszolhatók, és a 4.3 iratkérdései is elhangzanak, mint minden más használatnál (Éva döntése, 2026-11-07: „Ha mindegyik használatnál megkérdezzük, akkor kérdezzük meg itt is.”).'
   - cim: Ugyanaz a program több esetben
     szoveg: a 2.E kérdése egyszer hangzik el, a válasz a program minden esetére rögzül. A használatra vonatkozó kérdések esetenként maradnak.
   - cim: Részleges válasz

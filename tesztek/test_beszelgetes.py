@@ -686,6 +686,8 @@ def test_potlasban_igen_a_teruletre_programfelvetel_es_teljes_melyites(tmp_path)
         assert k in kulcsok
     assert uj.mezok["felhasznalok"].allapot == "megvalaszolt"
     assert vege.lepes.tipus == "potlas_vege"
+    # az új eset iratai is elhangzanak (Éva döntése, 2026-11-07)
+    assert f"P1/{uj.eset_id}/4.3" in kulcsok and uj.dokumentumok
 
 
 def test_potlasban_a_programnev_rogzul_a_szallito_kerdes_elmarad(tmp_path):
