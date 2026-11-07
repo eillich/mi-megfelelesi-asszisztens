@@ -161,7 +161,8 @@ class Beszelgetes:
         if e.pontositas:
             self._fuggo(ugy, lepes, "pontositas", e.pontositas, elso=rogzitendo, pontositas=e.pontositas)
             return uzenetek
-        if e.ellentmondas:
+        if e.ellentmondas and lepes.tipus != "osszefoglalo":
+            # az összefoglaló javítása nem ellentmondás: a javítás rögzül (ELO-4)
             szov = (self.szoveg("ellentmondas").replace("[korábbi idézet]", e.ellentmondas["korabbi"])
                     .replace("[mostani idézet]", e.ellentmondas["mostani_idezet"]))
             self._fuggo(ugy, lepes, "ellentmondas", szov, elso=rogzitendo,

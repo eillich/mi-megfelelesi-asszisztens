@@ -249,6 +249,15 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     ugy, _ = aktualis(bat)
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
     assert ugy.esetek[0].mezok["eszkoz_neve"].ertek == "csevegőprogram"
+    # 3a (Éva döntése, 2026-11-07): a lezárás után a beszélgetés megáll, a pótlás csak új belépéssel indul
+    assert any("véget ért" in x.value for x in bat.success)
+    assert not bat.chat_input
+    assert not any("A tennivalólistáján" in u for u in [m.value for c in bat.chat_message for m in c.markdown])
+    gomb(bat, "Új belépés ügyfélként").click().run()
+    assert not bat.exception
+    szovegek = [m.value for c in bat.chat_message for m in c.markdown]
+    assert sum("A tennivalólistáján" in u for u in szovegek) == 1   # egyszer, üres képernyőn
+    assert not any("a felmérést lezártam" in u for u in szovegek)
 
 
 def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):

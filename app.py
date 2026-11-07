@@ -176,6 +176,7 @@ def tesztelo_panel():
     if sb.button("Új belépés ügyfélként", help="Mintha az ügyfél később visszatérne (folytatás, pótlás)."):
         ss.belepve.discard(ss.ugy_id)
         ss.befejezve, ss.magyarazat = None, None
+        ss.naplo[ss.ugy_id] = []   # új belépés: üres képernyő, mint egy valódi visszatérésnél (ELO-4: dupla üdvözlés)
         st.rerun()
 
     with sb.expander("Értelmezett tények", expanded=False):
@@ -384,8 +385,11 @@ def beszelgetes_nezet(ugy):
         return
     for u in uzenetek:
         naplo().append(("assistant", u))
-    if f.lepes.tipus in ("lezaras", "potlas_vege") and uzenetek \
-            and vezerlo.kovetkezo(ugy, most()).tipus in ("vege", "nincs_hozzaferes"):
+    # a lezárás és a pótlás vége után a beszélgetés megáll; a pótlás az „Új belépés ügyfélként”-tel indul,
+    # mintha az ügyfél később visszatérne (Éva döntése, 2026-11-07, 3a)
+    if f.lepes.tipus in ("lezaras", "potlas_vege") and uzenetek and (
+            ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas")
+            or vezerlo.kovetkezo(ugy, most()).tipus in ("vege", "nincs_hozzaferes")):
         ss.befejezve = uzenetek[-1]
     ss.szamlalo += 1
     st.rerun()
