@@ -232,6 +232,11 @@ class Tennivalo:
 _MEGEROSITETT = re.compile(r"^(.*?) \[megerősítés\] (igen|jól|így van|rendben|pontosan)[.!]?$", re.I | re.S)
 
 
+def puszta_igen(szoveg: str | None) -> bool:
+    """A válasz csak „igen”, részletek nélkül (pl. az Igen gomb)."""
+    return (szoveg or "").strip().rstrip(".!").casefold() in ("igen", "igen, van", "van", "igen, jelzi", "jelzi")
+
+
 def olvashato(szoveg: str) -> str:
     """A szó szerinti válasz az összefoglalóhoz, a technikai jelölések nélkül (ELO-4: „[megerősítés] …”)."""
     m = _MEGEROSITETT.match(szoveg.strip())
@@ -365,6 +370,9 @@ class Vezerlo:
         yield self._kerdes_lepes("4.1", "korabbi_intezkedes", tipus="szabad",
                                  extra={"nem_gomb": True})
         if ugy.mezok["korabbi_intezkedes"].allapot == "megvalaszolt" and ugy.mezok["korabbi_intezkedes"].ertek != "nem":
+            if puszta_igen(ugy.mezok["korabbi_intezkedes"].ugyfel_valasza):
+                # csak „igen”: mit tettek (Éva döntése, 2026-11-07)
+                yield self._pontosito("4.1/mit", "4.1", 1, mezo="korabbi_intezkedes")
             yield Lepes("4.1/iratok", "intezkedes_iratok", kerdes_id="4.1",
                         szoveg=idezetek(b.kerdes("4.1").pontositas)[0], nem_tudom=False)
         irat = ugy.ertelmezes.get("megkereses_irat")
@@ -610,6 +618,9 @@ class Vezerlo:
             if mezok["kozvetlen_interakcio"].ertek == "igen":
                 yield self._kerdes_lepes("3.9.1", "kozvetlen_interakcio", tipus="szabad", eset=eset,
                                          kulcs=f"{e}/3.9.1")
+                if puszta_igen(self._rekord(ugy, f"{e}/3.9.1").get("ugyfel_valasza")):
+                    # csak „igen”: a pontos bemutatkozás (Éva döntése, 2026-11-07)
+                    yield self._pontosito(f"{e}/3.9.1/pont", "3.9.1", 2, mezo="kozvetlen_interakcio", eset=eset)
 
         # 10. lépés – készített tartalom
         fajta = teny("tartalom_fajtaja")

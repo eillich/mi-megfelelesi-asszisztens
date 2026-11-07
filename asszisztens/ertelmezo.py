@@ -29,7 +29,7 @@ SZANDEKOK = ("valasz", "nem_tudom", "nem_erti", "csak_jogi_kerdes", "nem_kapcsol
 
 # A vezérlő saját lépésként teszi fel ezeket a pontosító kérdéseket (zárt válaszból eldönthető feltétel),
 # ezért a modell nem választhatja őket: (kérdés, a pontosító idézet sorszáma).
-VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 0), ("3.7", 0), ("3.8", 0)}
+VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 0), ("3.7", 0), ("3.8", 0), ("4.1", 0)}
 
 # A területi igen/nem kérdések és a 2.10: ha a válasz már programot vagy tervet nevez meg, a modell ezeket is
 # kinyeri, és a beszélgetés a következő (programfelvételi) lépésre átviszi (élő próba, 2026-11-06).

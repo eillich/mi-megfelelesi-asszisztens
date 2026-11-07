@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v14, 2026. november 7.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v15, 2026. november 7.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -411,7 +411,7 @@ kerdesek:
   mezokulcs_leiras: '`kozvetlen_interakcio` (a bemutatkozás szó szerint)'
   kerdes: Ha valaki a programmal beszél vagy ír, jelzi neki a program, hogy nem emberrel beszél? Hogyan mutatkozik be?
   ha_nem_erti: 'Például a csevegőablak így kezd: »Szia, a cég virtuális asszisztense vagyok«, vagy egy névvel mutatkozik be, mintha munkatárs lenne.'
-  pontositas: 'ha a válasz bizonytalan („azt hiszem”, „talán”): „Emlékszik, mit mond vagy ír pontosan az elején?”'
+  pontositas: 'ha a válasz bizonytalan („azt hiszem”, „talán”), vagy csak igen, részletek nélkül (Éva döntése, 2026-11-07): „Emlékszik, mit mond vagy ír pontosan az elején?”'
   tipp: 'A legegyszerűbb, ha kipróbálja: írjon vagy telefonáljon a programnak, és figyelje meg, hogyan mutatkozik be.'
 - id: 3.10.0
   modul: 3
@@ -509,7 +509,7 @@ kerdesek:
   mezokulcs_leiras: '`korabbi_intezkedes`; a megnevezett iratok a szülőrekord `dokumentumok` listájába kerülnek'
   kerdes: Tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban? Például belső szabályzat, a munkatársak képzése vagy tájékoztatása, vagy egy anyavállalattól kapott előírás.
   ha_nem_erti: Például leírták, mire használhatják a munkatársak a csevegőprogramot, tartottak egy oktatást, vagy tájékoztatták a dolgozókat egy kameráról vagy beléptetőről.
-  pontositas: 'ha igen, minden említett intézkedésnél: „Van erről írásos anyag? Ha igen, megvan Önöknél?” (`atadando` / `nincs` / `nem_tudja`).'
+  pontositas: 'ha igen, minden említett intézkedésnél: „Van erről írásos anyag? Ha igen, megvan Önöknél?” (`atadando` / `nincs` / `nem_tudja`). Ha a válasz csak igen, részletek nélkül, előtte (Éva döntése, 2026-11-07): „Mit tettek pontosan?”'
   feltetel: mindig.
   tipp: Az ügyvezetőtől, a HR-es kollégától vagy attól tudhatja meg, aki a belső szabályzatokat kezeli.
 - id: '4.2'
