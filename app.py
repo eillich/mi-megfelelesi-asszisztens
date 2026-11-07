@@ -375,8 +375,12 @@ def beszelgetes_nezet(ugy):
     try:
         with st.spinner("Rögzítem…"):
             uzenetek = b.valasz(ugy, szoveg, most())
-    except (LezartKerdes, NincsHozzaferes, ValueError) as hiba:
+    except (LezartKerdes, NincsHozzaferes) as hiba:
         st.error(str(hiba))
+        return
+    except Exception as hiba:  # noqa: BLE001 – a váratlan hiba ne vesszen el (ELO-4: egy válasz nyom nélkül eltűnt)
+        hibas_valasz_naplozasa(ugy, f.lepes, szoveg, hiba)
+        st.error("A válasz rögzítése nem sikerült, kérem, válaszoljon újra. (A hiba a modellnaplóban látszik.)")
         return
     for u in uzenetek:
         naplo().append(("assistant", u))
@@ -385,6 +389,18 @@ def beszelgetes_nezet(ugy):
         ss.befejezve = uzenetek[-1]
     ss.szamlalo += 1
     st.rerun()
+
+
+def hibas_valasz_naplozasa(ugy, lepes: Lepes, szoveg: str, hiba: Exception) -> None:
+    """A váratlan hiba a modellnaplóba kerül a mentett (hiba előtti) ügyön, hogy a JSON-ból kiderüljön az oka."""
+    import traceback
+
+    friss = kezelo.tarolo.betoltes(ugy.ugy_azonosito)
+    friss.modell_naplo.append({"idopont": most().isoformat(timespec="seconds"), "kulcs": lepes.kulcs,
+                               "ugyfel_valasza": szoveg, "ervenyes": False, "szandek": None,
+                               "hibak": [f"programhiba: {hiba!r}"],
+                               "nyomkovetes": traceback.format_exc(limit=6)[-1500:], "kimenet": None})
+    kezelo.tarolo.mentes(friss)
 
 
 def jogi_kerdes_doboz(ugy, lepes: Lepes):

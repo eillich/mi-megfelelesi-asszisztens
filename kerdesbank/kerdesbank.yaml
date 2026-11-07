@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v12, 2026. november 7.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v13, 2026. november 7.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -336,7 +336,7 @@ kerdesek:
   valaszlehetosegek: igen / részben, néha / nem / nem tudom (a szó szerinti válasz is rögzül).
   ha_nem_erti: Arra gondolok, hogy amikor valakiről döntenek, például egy jelentkezőről, munkatársról vagy ügyfélről, szóba kerül-e, vagy számít-e, amit a program mutat.
   pontositas: 'ha igen vagy részben: „Miről szóló döntésről van szó?”'
-  feltetel: 'minden jelenlegi esetnél, ha a 4. lépés nem töltötte ki. Rövid út nincs: a mező jogilag döntő, és a programból vagy a célból nem következik megbízhatóan.'
+  feltetel: 'minden jelenlegi esetnél, ha a 4. lépés nem töltötte ki. Kivétel a rövid út (Éva döntése, 2026-11-07): az eset egy programot egy célra jelent, és ha a cél konkrét tartalomkészítés, emberekről szóló döntés nem merül fel (lásd a rövid út táblázatát). Egyébként rövid út nincs: a mező jogilag döntő.'
   tipp: Attól a kollégától tudhatja meg, aki a program eredményét felhasználja.
 - id: '3.6'
   modul: 3
@@ -921,6 +921,10 @@ rovid_ut:
   mezokulcs: kozvetlen_interakcio
   elmarad_ha: a 2. lépés szerint csak munkatársak használják, az eset nem a 2.4 vagy 2.5 területen került elő, és a program az 1. lépés szerint nem válaszol, nem ír és nem telefonál magától kívülállónak
   levezetett_ertek: „nem”
+- lepes: 5. `szemelyekrol_szolo_dontes`
+  mezokulcs: szemelyekrol_szolo_dontes
+  elmarad_ha: az eset nem a 2.6, 2.7 vagy 2.8 területen került elő, a 4. lépés nyitó kérdése elmaradt vagy válasza nem, és az 1. lépés szerint a felhasználási cél konkrét tartalomkészítés (például hirdetés, termékleírás, fordítás, levél megírása), amely kizárja, hogy a program emberekről szóló döntést befolyásoljon; ha a cél általános („mindenre”, „segít a munkában”), a kérdés elhangzik
+  levezetett_ertek: „nem”
 - lepes: 10. `generalt_tartalom` (csak az alapkérdés)
   mezokulcs: generalt_tartalom
   elmarad_ha: a tartalom fajtája az 1. lépésből egyértelmű (pl. levélírás → szöveg; plakát → kép), vagy a program nem készít tartalmat (pl. beléptetés, útvonaltervezés)
@@ -1019,7 +1023,7 @@ szabalyok:
   - cim: ''
     szoveg: '**Esetnyitó szöveg.** Az első esetnél:'
   - cim: ''
-    szoveg: '**Ami a 2. modulban már elhangzott, azt nem kérdezi újra.** Ha egy lépés válasza a 2. modulban már egyértelműen elhangzott, az asszisztens nem teszi fel a rögzített kérdést. Helyette egy mondatban megerősítteti: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?”'
+    szoveg: '**Ami a 2. modulban már elhangzott, azt nem kérdezi újra.** Ha egy lépés válasza a 2. modulban már egyértelműen elhangzott, az asszisztens nem teszi fel a rögzített kérdést. Helyette egy mondatban megerősítteti: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?” A megerősítés fölött a rögzített kérdés is megjelenik, hogy az ügyfél lássa, mire vonatkozik. Ha az ügyfél nem erősíti meg („Nem egészen”, „nem tudom”), a rögzített kérdés hangzik el. A követő kérdéseknél (4.2, 9.1, 10.1) megerősítés nincs, mert az alapkérdésre adott válasz rájuk nem felel (Éva döntése, 2026-11-07).'
   - cim: ''
     szoveg: '**Rövid út egyszerű eszköznél.** Ha egy lépés értéke a korábbi válaszokból egyértelműen következik, a lépés elmarad. A levezetési szabályokat a B rész adja meg. A levezetett értéket a zárás összefoglalója mutatja (5. modul), az ügyfél ott javíthatja.'
   - cim: ''
@@ -1044,8 +1048,8 @@ szabalyok:
   cim: 'A rövid út: levezetett értékek'
   leiras:
   - 'Egy lépés csak az alábbi esetekben marad el. A levezetett érték állapota `megvalaszolt`. Az `ugyfel_valasza` mezőben ez áll: „[levezetve a(z) X. lépés válaszából: …]”. A zárás összefoglalója az ügyfél válaszaival együtt mutatja. Más lépés nem vezethető le.'
-  - A 10.1 (valósághűség), az 5. lépés (döntés emberekről) és a 11. lépés (személyes adat) soha nem vezethető le.
-  - 'Bizonytalan esetben (Éva döntése, 2026-11-01) a 8. lépésnél a rövid út érvényes: ha a 3.8 feltételei közül egyik sem teljesül, és a válaszokból nem derül ki, hogy kívülálló magával a programmal találkozik, a levezetett érték a fenti két szabály egyike (belső kimenetnél az első, egyébként a második). A többi lépésnél bizonytalan esetben a kérdés elhangzik.'
+  - A 10.1 (valósághűség) és a 11. lépés (személyes adat) soha nem vezethető le. Az 5. lépés (döntés emberekről) csak a fenti, a felhasználási célhoz kötött szabállyal (Éva döntése, 2026-11-07).
+  - 'Bizonytalan esetben (Éva döntése, 2026-11-01) a 8. lépésnél a rövid út érvényes: ha a 3.8 feltételei közül egyik sem teljesül, és a válaszokból nem derül ki, hogy kívülálló magával a programmal találkozik, a levezetett érték a fenti két szabály egyike (belső kimenetnél az első, egyébként a második). A többi lépésnél bizonytalan esetben a kérdés elhangzik; az 5. lépésnél is, ha nem egyértelmű, hogy a cél tartalomkészítés.'
   - '*Példa:* egy levélírásra használt, belső felhasználású csevegőprogramnál hat kérdés hangzik el (1., 2., 3., 5., 7. és 11. lépés). A 8., a 9. és a 10. lépés levezetett értéket kap. A 6. lépés elmarad, mert a program nem befolyásol emberekről szóló döntést.'
 - id: 3.tervezett_esetek_rövidített_mélyítés
   modul: 3
