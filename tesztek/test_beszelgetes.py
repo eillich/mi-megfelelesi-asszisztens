@@ -613,7 +613,7 @@ def test_kovetokerdesnel_nincs_megerosites(tmp_path):
 def test_igen_nem_kezdetu_szabad_kerdeseknel_igen_nem_gomb(tmp_path):
     from asszisztens.vezerlo import Lepes
     f = Futtato(tmp_path)
-    for kid in ("3.11", "4.1"):
+    for kid in ("3.11", "4.1", "3.9.1"):
         assert f.b.gombok(Lepes(kid, "szabad", kerdes_id=kid))[:2] == ["Igen", "Nem"]
     assert f.b.gombok(Lepes("3.2", "szabad", kerdes_id="3.2")) == ["Nem tudom"]
 
@@ -761,3 +761,75 @@ def test_osszefoglalo_javitasa_nem_ellentmondas(tmp_path):
     f.amig(lambda k: k.lepes.tipus != "osszefoglalo")
     f.mond("A korábbi intézkedéseknél: van szabályzatunk")
     assert "Melyik a pontos?" not in f.kerdes().uzenetek[-1]
+
+
+
+def test_puszta_igen_utan_a_4_1_nel_mit_tettek(tmp_path):
+    """Éva döntése (2026-11-07, „B”): a 4.1 Igen gombja után „Mit tettek pontosan?”, utána az írásos anyag."""
+    f = Futtato(tmp_path)
+    f.amig(lambda k: k.lepes.kulcs != "4.1")
+    f.mond("Igen")
+    k = f.kerdes()
+    assert k.lepes.kulcs == "4.1/mit" and k.uzenetek[-1] == "Mit tettek pontosan?"
+    f.mond("tavaly szabályzatot írtunk a ChatGPT használatáról")
+    assert "szabályzatot írtunk" in f.ugy.mezok["korabbi_intezkedes"].ugyfel_valasza
+    assert f.kerdes().lepes.kulcs == "4.1/iratok"
+
+
+def test_reszletes_igen_utan_nincs_kulon_kerdes(tmp_path):
+    f = Futtato(tmp_path)
+    f.amig(lambda k: k.lepes.kulcs != "4.1")
+    f.mond("Igen, tavaly tartottunk egy képzést")
+    assert f.kerdes().lepes.kulcs == "4.1/iratok"
+
+
+def test_puszta_igen_utan_a_3_9_1_nel_a_bemutatkozas(tmp_path):
+    f = Futtato(tmp_path, {
+        "2.4": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                "adatok": {"programok": [{"program": "Tidio", "cel": "válaszol a honlapon"}]}},
+        "E1/3.9.0": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
+    f.amig(lambda k: k.lepes.kulcs != "E1/3.9.1")
+    f.mond("Igen")
+    k = f.kerdes()
+    assert k.lepes.kulcs == "E1/3.9.1/pont" and k.uzenetek[-1] == "Emlékszik, mit mond vagy ír pontosan az elején?"
+
+
+def test_puszta_igen():
+    from asszisztens.vezerlo import puszta_igen
+    assert puszta_igen("Igen") and puszta_igen(" igen. ") and not puszta_igen("Igen, szabályzatunk van")
+
+
+
+def test_masodszor_sem_erti_nem_tudja_es_tovabblep(tmp_path):
+    """Éva döntése (2026-11-07): ugyanannál a kérdésnél másodszor sem érti → „nem tudja”, továbblép."""
+    f = Futtato(tmp_path)
+    f.amig(lambda k: k.lepes.kulcs != "1.2")
+    f.mond("Nem értem a kérdést")
+    assert f.kerdes().lepes.kulcs == "1.2"                    # első: magyarázat, újra a kérdés
+    f.mond("Nem értem a kérdést")
+    m = f.ugy.mezok["vallalkozas_formaja"]
+    assert m.allapot == "nem_tudja" and m.ugyfel_valasza.startswith("[nem értette a kérdést]")
+    assert f.kerdes().lepes.kulcs == "1.3"
+    assert f.ugy.modell_naplo[-1]["nem_ertette"] is True
+    assert any(t.mezo == "vallalkozas_formaja" for t in f.v.tennivalok(f.ugy))
+
+
+def test_magyarazat_nelkuli_kerdesnel_nem_ismetel(tmp_path):
+    """A 3.4.0-nak nincs magyarázata: a beírt „nem értem” után nem ismétlődik ugyanaz a kérdés."""
+    f = Futtato(tmp_path, {
+        "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                "adatok": {"programok": [{"program": "Copilot", "cel": "értekezletek leirata"}]}},
+        "E1/3.4.0": {"szandek": "nem_erti", "megjegyzes": "nem érti"}})
+    f.amig(lambda k: k.lepes.kulcs != "E1/3.4.0")
+    f.mond("ezt nem értem")
+    assert f.ugy.lepesek["E1/3.4.0"]["allapot"] == "nem_tudja"
+    assert f.kerdes().lepes.kulcs != "E1/3.4.0"
+
+
+def test_egy_iratnal_megvan_nincs_nem_tudom_gomb(tmp_path):
+    from asszisztens.vezerlo import Lepes
+    f = Futtato(tmp_path)
+    egy = Lepes("E1/4.3", "iratok", kerdes_id="4.3", extra={"iratok": [("a vállalati szerződés", "szerzodes")]})
+    ketto = Lepes("E1/4.3", "iratok", kerdes_id="4.3", extra={"iratok": [("a", "x"), ("b", "y")]})
+    assert f.b.gombok(egy) == ["Megvan", "Nincs", "Nem tudom"]
+    assert "Megvan" not in f.b.gombok(ketto)   # több iratnál beírja, melyik van meg

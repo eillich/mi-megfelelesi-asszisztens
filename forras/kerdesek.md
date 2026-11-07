@@ -1,8 +1,8 @@
-# Az asszisztens kérdései (v14, 2026. november 7.) – 0–5. modul
+# Az asszisztens kérdései (v15, 2026. november 7.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
-**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén). A v12 a negyedik élő próba (ELO-4) nyomán Éva döntését vezeti át (2026-11-07): a 2.1 a területkérdések után, „a felírtakon túl” kérdésként hangzik el. A v13 ugyanezen próba nyomán (Éva döntése, 2026-11-07): az 5. lépés tartalomkészítő felhasználásnál levezetett értéket kap, a megerősítés fölött a kérdés is megjelenik. A v14 a zárás és a pótlás javításait vezeti át (Éva döntése, 2026-11-07).
+**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén). A v12 a negyedik élő próba (ELO-4) nyomán Éva döntését vezeti át (2026-11-07): a 2.1 a területkérdések után, „a felírtakon túl” kérdésként hangzik el. A v13 ugyanezen próba nyomán (Éva döntése, 2026-11-07): az 5. lépés tartalomkészítő felhasználásnál levezetett értéket kap, a megerősítés fölött a kérdés is megjelenik. A v14 a zárás és a pótlás javításait vezeti át (Éva döntése, 2026-11-07). A v15 a 4.1 új pontosító mondatát (Éva döntése, 2026-11-07).
 
 ## Alapszabályok (Éva döntései, 2026-10-31)
 
@@ -389,7 +389,7 @@ A modulterv (v9) három feltételes kérdése (4.1–4.3). Előttük egy nyitó 
 - **Mezőkulcs:** `kozvetlen_interakcio` (a bemutatkozás szó szerint)
 - **Kérdés:** „Ha valaki a programmal beszél vagy ír, jelzi neki a program, hogy nem emberrel beszél? Hogyan mutatkozik be?”
 - **Ha nem érti:** „Például a csevegőablak így kezd: »Szia, a cég virtuális asszisztense vagyok«, vagy egy névvel mutatkozik be, mintha munkatárs lenne.”
-- **Pontosítás:** ha a válasz bizonytalan („azt hiszem”, „talán”): „Emlékszik, mit mond vagy ír pontosan az elején?”
+- **Pontosítás:** ha a válasz bizonytalan („azt hiszem”, „talán”), vagy csak igen, részletek nélkül (Éva döntése, 2026-11-07): „Emlékszik, mit mond vagy ír pontosan az elején?”
 - **Tipp (felvetés):** „A legegyszerűbb, ha kipróbálja: írjon vagy telefonáljon a programnak, és figyelje meg, hogyan mutatkozik be.”
 
 #### 3.10 Készített tartalom (10. lépés)
@@ -477,7 +477,7 @@ Cél: a korábbi MI-megfelelési intézkedések (`korabbi_intezkedes`) és azokn
 - **Mezőkulcs:** `korabbi_intezkedes`; a megnevezett iratok a szülőrekord `dokumentumok` listájába kerülnek
 - **Kérdés:** „Tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban? Például belső szabályzat, a munkatársak képzése vagy tájékoztatása, vagy egy anyavállalattól kapott előírás.”
 - **Ha nem érti:** „Például leírták, mire használhatják a munkatársak a csevegőprogramot, tartottak egy oktatást, vagy tájékoztatták a dolgozókat egy kameráról vagy beléptetőről.”
-- **Pontosítás:** ha igen, minden említett intézkedésnél: „Van erről írásos anyag? Ha igen, megvan Önöknél?” (`atadando` / `nincs` / `nem_tudja`).
+- **Pontosítás:** ha igen, minden említett intézkedésnél: „Van erről írásos anyag? Ha igen, megvan Önöknél?” (`atadando` / `nincs` / `nem_tudja`). Ha a válasz csak igen, részletek nélkül, előtte (Éva döntése, 2026-11-07): „Mit tettek pontosan?”
 - **Feltétel:** mindig.
 - **Tipp:** „Az ügyvezetőtől, a HR-es kollégától vagy attól tudhatja meg, aki a belső szabályzatokat kezeli.”
 
@@ -637,6 +637,8 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
 
 > Korábban azt mondta: „[korábbi idézet]”. Most úgy értem: „[mostani idézet]”. Melyik a pontos?
 
+**Ha az ügyfél nem érti a kérdést** (Éva döntése, 2026-11-07): először a rögzített magyarázat (a kérdés *Ha nem érti* sora) és a kérdés ismét. Ha ugyanannál a kérdésnél másodszor sem érti, vagy a kérdésnek nincs magyarázata, az asszisztens nem ismétel tovább: a válasz `nem_tudja` állapottal, `[nem értette a kérdést]` jelöléssel rögzül, a tennivalólistára kerül, és a beszélgetés továbblép. A lezárásnál (5.4) a kérdés marad, mert a lezáráshoz kifejezett válasz kell.
+
 **Értelmezhetetlen válasz:**
 
 > Elnézést, ezt nem egészen értettem. Megismétlem a kérdést:
@@ -692,3 +694,4 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   2. *Igen a pótlásban egy területi kérdésre: programfelvétel és teljes mélyítés* (3b, „B”). Ez a 2026-11-01-i nyitott kérdések 1. pontjának eldöntése. A negyedik élő próbában a 2.4 (program válaszol az ügyfeleknek) és a 2.6 (HR) „igen” válasza után a program kiléte elveszett. *Ügyfél:* a pótlás hosszabb, de csak akkor, ha új programot említ. *Ügyvéd:* éppen a jogilag fontos új esetekről kap teljes képet. *Dolgozat:* a 3. modul ugyanazokkal a szabályokkal fut a pótlásban is.
   3. *Részleges válasz a 2.E-re* (3c) és *a 2.E egy tétel ugyanannál a programnál* (3d).
   4. *Az összefoglaló* (3e): a cégformánál az ügyfél saját szava; az ismeretlen csomag „(csomag: még utánanéz)”; technikai jelölések nélkül; az összefoglaló javítása nem ellentmondás.
+- **A v15 módosítása – pontosítás a puszta igen után (Éva döntése, 2026-11-07: „A B legyen! Igen, jóváhagyom a mondatot.”):** a 4.1 és a 3.9.1 Igen/Nem gyorsválasz-gombot kap. Ha a válasz csak igen, részletek nélkül, a 4.1-nél új rögzített mondat jön: „Mit tettek pontosan?”; a 3.9.1-nél a meglévő pontosítás: „Emlékszik, mit mond vagy ír pontosan az elején?”. *Ügyfél:* egy kattintás és egy rövid kérdés. *Ügyvéd:* az intézkedés tartalma és a bemutatkozó szöveg nem vész el. Ugyanezzel a verzióval: ha az ügyfél másodszor sem érti a kérdést, vagy nincs magyarázat, „nem tudom” állapottal rögzül és továbblép (Éva döntése, 2026-11-07: „Most tedd be!”); *Ügyfél:* nem kerül körbe; *Ügyvéd:* a munkaanyagban látja, melyik kérdést nem értette; *Dolgozat:* mérhető, melyik kérdés érthetetlen.
