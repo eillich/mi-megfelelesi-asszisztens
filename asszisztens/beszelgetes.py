@@ -20,6 +20,11 @@ from .adatmodell import Ugy, iso
 from .ertelmezo import Ertelmezes, Ertelmezo
 from .vezerlo import CIMKEK, Lepes, Valasz, Vezerlo, cimke
 
+MEGEROSITES_GOMBOK = ["Igen", "Nem egészen"]
+# követő kérdések: az alapkérdés mezőjét kérdezik tovább, az előre elmondott válasz nem rájuk felel
+KOVETO_KERDESEK = {"3.4.2", "3.9.1", "3.10.1"}
+# igen/nem kezdetű szabad kérdések: Igen/Nem gyorsválasz (ELO-4)
+IGEN_NEM_SZABAD = {"3.11", "4.1"}
 MODELL_NELKULI = ("nyitas", "potlas_belepes", "potlas_vege", "vege", "nincs_hozzaferes")
 
 
@@ -47,14 +52,18 @@ class Beszelgetes:
         lepes = self.v.kovetkezo(ugy, most)
         fuggo = ugy.beszelgetes.get("fuggo")
         if fuggo and fuggo["kulcs"] == lepes.kulcs:
-            gombok = ["Nincs több"] if fuggo["tipus"] == "meg_program" else self.gombok(lepes)
-            return Fordulo([*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]], lepes, gombok)
+            # újrarajzoláskor (Streamlit) is a függő kérdés saját gombjai (ELO-4: a megerősítésnél csak a
+            # „Nem tudom” maradt)
+            gombok = {"meg_program": ["Nincs több"], "megerosites": MEGEROSITES_GOMBOK}.get(fuggo["tipus"])
+            return Fordulo([*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]], lepes, gombok or self.gombok(lepes))
         elore = self._elore(ugy, lepes)
         if elore:
-            szoveg = self.szoveg("megerosites").replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"])
+            # a rögzített kérdés a megerősítés fölött, hogy az ügyfél lássa, mire vonatkozik (Éva döntése, 2026-11-07)
+            szoveg = (lepes.szoveg + "\n\n" + self.szoveg("megerosites")
+                      .replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"]))
             ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": "megerosites", "kerdes_szoveg": szoveg}
             self.kezelo.tarolo.mentes(ugy)
-            return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, szoveg], lepes, ["Igen", "Nem egészen"])
+            return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, szoveg], lepes, MEGEROSITES_GOMBOK)
         return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, lepes.szoveg], lepes, self.gombok(lepes),
                        vege=lepes.tipus in ("vege", "nincs_hozzaferes"))
 
@@ -76,7 +85,7 @@ class Beszelgetes:
         nt = ["Nem tudom"] if lepes.nem_tudom else []
         if t in ("zart", "tobbes"):
             return [c for c, _ in lepes.valaszok] + nt
-        if t == "igen_nem":
+        if t == "igen_nem" or (t == "szabad" and (lepes.kerdes_id in IGEN_NEM_SZABAD or lepes.extra.get("nem_gomb"))):
             return ["Igen", "Nem"] + nt
         if t in ("nyitas", "potlas_belepes"):
             return ["Kezdhetjük"]
@@ -95,7 +104,8 @@ class Beszelgetes:
         return nt
 
     def _elore(self, ugy: Ugy, lepes: Lepes) -> dict | None:
-        if not (lepes.eset_id and lepes.mezo) or lepes.tipus not in ("zart", "tobbes", "szabad"):
+        if (not (lepes.eset_id and lepes.mezo) or lepes.tipus not in ("zart", "tobbes", "szabad")
+                or lepes.kerdes_id in KOVETO_KERDESEK):
             return None
         return ugy.beszelgetes.get("elore", {}).get(f"{lepes.eset_id}/{lepes.mezo}")
 
@@ -111,6 +121,9 @@ class Beszelgetes:
         if lepes.tipus in MODELL_NELKULI:
             return self._modell_nelkul(ugy, lepes, szoveg, most)
 
+        if (fuggo or {}).get("tipus") == "megerosites" and szoveg in ("Nem egészen", "Nem tudom"):
+            return self._nem_erositette_meg(ugy, lepes, szoveg, most)
+
         elozmeny, rogzitendo = self._elozmeny(ugy, lepes, fuggo, szoveg)
         gyors = self._gombvalasz(lepes, szoveg, fuggo)
         e = gyors if gyors else self.e.ertelmez(ugy, lepes, rogzitendo, elozmeny)
@@ -121,6 +134,9 @@ class Beszelgetes:
             for q in e.jogi_kerdesek:
                 visszajelzes = self.v.jogi_kerdes(ugy, q, most, lepes.eset_id)
             uzenetek.append(visszajelzes)
+
+        if (fuggo or {}).get("tipus") == "megerosites" and e.ervenyes and e.szandek in ("nem_tudom", "nem_erti"):
+            return uzenetek + self._nem_erositette_meg(ugy, lepes, szoveg, most, naplozva=True)
 
         ismetles = (fuggo or {}).get("ismetles", 0)
         if not e.ervenyes or e.szandek == "nem_kapcsolodik":
@@ -156,6 +172,18 @@ class Beszelgetes:
         return uzenetek
 
     # --- segédek ---------------------------------------------------------------------
+
+    def _nem_erositette_meg(self, ugy: Ugy, lepes: Lepes, szoveg: str, most: datetime,
+                            naplozva: bool = False) -> list[str]:
+        """A megerősítés elmaradt: az előre feljegyzett válasz elvetve, a rögzített kérdés hangzik el
+        (Éva döntése, 2026-11-07). Nem „nem tudom”: a kérdésre az ügyfél még nem válaszolt."""
+        ugy.beszelgetes.get("elore", {}).pop(f"{lepes.eset_id}/{lepes.mezo}", None)
+        if not naplozva:
+            self._naplo(ugy, lepes, f"[megerősítés] {szoveg}",
+                        Ertelmezes(True, szandek="nem_erti", megjegyzes="nem erősítette meg, a kérdés következik"),
+                        most)
+        self.kezelo.tarolo.mentes(ugy)
+        return []
 
     def _gombvalasz(self, lepes: Lepes, szoveg: str, fuggo: dict | None) -> Ertelmezes | None:
         """A „Nem értem a kérdést” és az egyszerű kérdéseknél a „Nem tudom” gomb egyértelmű: modellhívás

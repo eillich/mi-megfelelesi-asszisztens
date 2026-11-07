@@ -261,3 +261,20 @@ def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):
     bat.run()
     assert not bat.exception
     assert kezelo.tarolo.betoltes("TESZT-UI").ertelmezes.get("hatarido_kerdes") is False
+
+
+def test_varatlan_hiba_a_modellnaploba_kerul(bat, monkeypatch):
+    """ELO-4: a 3.5 „részben, néha” válasza nyom nélkül eltűnt; a váratlan hiba most naplózva van."""
+    from asszisztens import beszelgetes
+
+    gomb(bat, "Kezdhetjük").click().run()
+
+    def hibas(self, ugy, szoveg, most):
+        raise RuntimeError("próbahiba")
+
+    monkeypatch.setattr(beszelgetes.Beszelgetes, "valasz", hibas)
+    bat.chat_input[0].set_value("Egy partnerünk kérdőívet küldött.").run()
+    assert not bat.exception
+    assert any("nem sikerült" in e.value for e in bat.error)
+    ugy, _ = aktualis(bat)
+    assert ugy.modell_naplo[-1]["hibak"] == ["programhiba: RuntimeError('próbahiba')"]

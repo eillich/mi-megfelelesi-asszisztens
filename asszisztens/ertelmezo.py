@@ -51,7 +51,7 @@ LEPES_TENYEI: dict[str, tuple[str, ...]] = {
     "1.1": ("hatarido_kerdes", "megkereses_irat"),
     "1.6": ("termekes_tevekenyseg",),
     "2.E.1": ("szallito_a_nevbol",),
-    "3.1": ("jel_4", "elemzest_mar_elmondta", "magatol_kommunikal", "tartalom_fajtaja"),
+    "3.1": ("jel_4", "elemzest_mar_elmondta", "magatol_kommunikal", "tartalom_fajtaja", "cel_tartalomkeszites"),
     "3.2": ("jel_4", "elemzest_mar_elmondta", "kivulallo_hasznalja"),
     "3.3": ("jel_4", "elemzest_mar_elmondta", "csak_kesz_tartalom"),
     "3.4.0": ("rangsorol_pontoz",),

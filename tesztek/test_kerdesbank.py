@@ -123,11 +123,13 @@ def test_minden_modulnak_vannak_kerdesei(modul):
     assert betolt().modul_kerdesei(modul)
 
 
-def test_a_rovid_ut_negy_szabalya_es_mezoi():
+def test_a_rovid_ut_ot_szabalya_es_mezoi():
+    # az 5. lépés szabálya Éva döntése (2026-11-07, v13)
     assert [r["mezokulcs"] for r in ADAT["rovid_ut"]] == [
         "sajat_nev_alatt",
         "sajat_nev_alatt",
         "kozvetlen_interakcio",
+        "szemelyekrol_szolo_dontes",
         "generalt_tartalom",
     ]
 

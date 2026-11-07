@@ -150,6 +150,10 @@ TENYEK: tuple[Teny, ...] = (
     Teny("jel_4", "eset",
          "A program értekezletet, hívást, beszélgetést rögzít, vagy emberekről szóló adatokkal dolgozik (1–3. lépés)",
          "elhangzik-e a 4.0 nyitó kérdés (ha az eset nem a 2.6–2.8 területről jött)", "a 4.0 elhangzik"),
+    Teny("cel_tartalomkeszites", "eset",
+         "A felhasználási cél konkrét tartalomkészítés, emberekről szóló döntés nem merül fel (1. lépés)",
+         "elmarad-e az 5. lépés (levezetett „nem”), ha az eset nem a 2.6–2.8 területről jött, és a 4.0 elmaradt "
+         "vagy válasza nem", "az 5. lépés elhangzik"),
     Teny("elemzest_mar_elmondta", "eset", "Az ügyfél már elmondta, hogy a program emberekről elemzést készít",
          "a 4.0 elmarad, rögtön a 4.1 következik", "a 4.0 elhangzik"),
     Teny("rangsorol_pontoz", "eset", "A 4.0 vagy a 4.2 válasza szerint a program rangsorol vagy pontoz",
@@ -541,8 +545,13 @@ class Vezerlo:
         # 5. lépés – döntés emberekről (ha a 4. lépés nem töltötte ki)
         dontes = mezok["szemelyekrol_szolo_dontes"]
         if dontes.ertek is None and dontes.allapot != "nem_tudja":
+            nyitas = self._rekord(ugy, f"{e}/3.4.0")
             if self._kesz(ugy, f"{e}/3.4.2") and teny("dontes_4_2") is not None:
                 self._dontes_4_2_alapjan(ugy, eset, teny("dontes_4_2"), most)
+            elif (not (teruletek & EMBEREKROL_TERULETEK) and not elemzes and teny("cel_tartalomkeszites") is True
+                  and (not nyitas_kell or nyitas.get("ertek") == "nem")):
+                # rövid út a felhasználási célhoz kötve (Éva döntése, 2026-11-07)
+                self._levezetes(ugy, eset, "szemelyekrol_szolo_dontes", "nem", 1, 3, most)
             else:
                 yield self._kerdes_lepes("3.5", "szemelyekrol_szolo_dontes", eset=eset)
         if mezok["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben"):
@@ -605,7 +614,8 @@ class Vezerlo:
     def _levezetes(self, ugy: Ugy, eset: Eset, mezo: str, ertek: Any, lepes: str, szabaly: int,
                    most: datetime) -> None:
         """A rövid út: a lépés elmarad, a levezetett érték a kérdésbank rövid út táblázatából jön."""
-        sorszam = {"sajat_nev_alatt": "3.8", "kozvetlen_interakcio": "3.9.0", "generalt_tartalom": "3.10.0"}[mezo]
+        sorszam = {"sajat_nev_alatt": "3.8", "kozvetlen_interakcio": "3.9.0", "generalt_tartalom": "3.10.0",
+                   "szemelyekrol_szolo_dontes": "3.5"}[mezo]
         kulcs = f"{eset.eset_id}/{sorszam}"
         if kulcs in ugy.lepesek:
             return
@@ -1253,7 +1263,9 @@ class Vezerlo:
                               ("szemelyekrol_szolo_dontes", "Döntés emberekről"),
                               ("emberi_ellenorzes", "Ki dönt végül"), ("sajat_nev_alatt", "A cég nevén fut-e"),
                               ("kozvetlen_interakcio", "Közvetlenül beszélnek-e vele kívülállók")):
-                if em[mezo].allapot != "nem_kerdeztuk" and not (em[mezo].ugyfel_valasza or "").startswith("[levezetve"):
+                # a levezetett döntés is látszik, hogy az ügyfél javíthassa (Éva döntése, 2026-11-07)
+                if em[mezo].allapot != "nem_kerdeztuk" and (mezo == "szemelyekrol_szolo_dontes"
+                                                            or not (em[mezo].ugyfel_valasza or "").startswith("[levezetve")):
                     sor += f" {nev}: {sz(mezo, em[mezo])}."
             sor += (f" Érintettek: {sz('erintett_szemelyek', em['erintett_szemelyek'])}. "
                     f"Személyes adat: {sz('szemelyes_adat', em['szemelyes_adat'])}.")
