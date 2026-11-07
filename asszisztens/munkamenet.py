@@ -88,8 +88,16 @@ class Munkamenetkezelo:
                     feltarasi_terulet=feltarasi_terulet)
         eset.mezok["eszkoz_neve"] = Mezo(eszkoz_neve, ugyfel_valasza, "megvalaszolt")
         ugy.esetek.append(eset)
+        if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
+            # a pótlásban felvett eset (Éva döntése, 2026-11-07): a mezői a pótlásban kitölthetők
+            self._naplo(ugy, f"eset_felveve_potlasban:{eset.eset_id}", most)
         self._mentes(ugy, most, kerdes_id)
         return eset
+
+    @staticmethod
+    def potlasban_felvett_esetek(ugy: Ugy) -> set[str]:
+        return {n["esemeny"].split(":")[1] for n in ugy.munkamenet.esemenynaplo
+                if n["esemeny"].startswith("eset_felveve_potlasban:")}
 
     # --- válaszok ---------------------------------------------------------------
 
@@ -103,7 +111,8 @@ class Munkamenetkezelo:
         mezok, keszlet = self._mezok(ugy, eset_id)
         ertek_ellenorzese(mezo, ertek, keszlet)
         if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
-            if mezok[mezo].allapot not in TENNIVALO_ALLAPOTOK:
+            potlasban_felvett = eset_id is not None and eset_id in self.potlasban_felvett_esetek(ugy)
+            if mezok[mezo].allapot not in TENNIVALO_ALLAPOTOK and not potlasban_felvett:
                 raise LezartKerdes(
                     f"A(z) {mezo} mező le van zárva; javítás csak javítási kérésként rögzíthető."
                 )

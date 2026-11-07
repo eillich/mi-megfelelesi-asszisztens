@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v13, 2026. november 7.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v14, 2026. november 7.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -1155,6 +1155,12 @@ szabalyok:
   tetelek:
   - cim: ''
     szoveg: A kérdések a kérdésbank rögzített szövegei, a tennivalólista sorrendjében. A pótlásnál sem nyílik meg a lezárt kérdés.
+  - cim: ''
+    szoveg: '**Ha egy területi kérdésre (2.2–2.9) a pótlásban „igen” a válasz** (Éva döntése, 2026-11-07): a 2. modul programfelvétele és a 2.E, utána az új eset teljes mélyítése a 3. modul szerint, ahogy a lezárás előtti kiegészítésnél (5.4). Az új eset kérdései a pótlásban megválaszolhatók; a 4.3 iratkérdései elmaradnak, az ügyvéd a tanácsadáson kéri el.'
+  - cim: Ugyanaz a program több esetben
+    szoveg: a 2.E kérdése egyszer hangzik el, a válasz a program minden esetére rögzül. A használatra vonatkozó kérdések esetenként maradnak.
+  - cim: Részleges válasz
+    szoveg: ha az ügyfél a 2.E-re csak a program nevét tudja, a név rögzül, és csak a hiányzó rész marad a listán; a szállító kérdése elmarad, ha a névből kiderül.
   - cim: Mezőkulcs
     szoveg: '`javitasi_keresek` (az eredeti válasz nem íródik felül).'
   - cim: ''
