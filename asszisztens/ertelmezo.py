@@ -243,6 +243,7 @@ class Ertelmezes:
                                                               # programok vagy tervek (a következő lépéshez)
     uj_programok: list[dict] = field(default_factory=list)
     jogi_kerdesek: list[str] = field(default_factory=list)
+    program_neve: str | None = None                          # az „ismeretlen program” neve, ha elhangzott (21.)
     ellentmondas: dict | None = None
     megjegyzes: str = ""
     hibak: list[str] = field(default_factory=list)
@@ -396,6 +397,8 @@ class Ertelmezo:
                          if mz.allapot == "megvalaszolt" and mz.ugyfel_valasza and m != "eszkoz_neve"]
             if rogzitett:
                 k.append("  ehhez az esethez eddig rögzítve: " + "; ".join(rogzitett))
+            if e.mezok["eszkoz_neve"].ertek == ISMERETLEN_PROGRAM:
+                k.append("  a program neve még nem ismert: ha az ügyfél megnevezi, adatok.program_neve (21. szabály)")
         return k
 
     # --- hívás és ellenőrzés -----------------------------------------------------
@@ -417,6 +420,9 @@ class Ertelmezo:
             return Ertelmezes(False, hibak=[f"ismeretlen szándék: {szandek}"])
         e = Ertelmezes(True, szandek=szandek, megjegyzes=str(ki.get("megjegyzes") or ""))
         e.jogi_kerdesek = [str(q).strip() for q in ki.get("jogi_kerdesek") or [] if str(q).strip()]
+        nev = str((ki.get("adatok") or {}).get("program_neve") or "").strip()
+        if nev and lepes.eset_id and ugy.eset(lepes.eset_id).mezok["eszkoz_neve"].ertek == ISMERETLEN_PROGRAM:
+            e.program_neve = nev[:80]
 
         # pontosítás: csak a megadott rögzített kérdések közül, és csak egyszer
         p = ki.get("pontositas")
@@ -548,6 +554,9 @@ class Ertelmezo:
                 meglevo(d["meglevo_eset"])
             for p in d.get("programok") or []:
                 program, cel = str(p.get("program") or "").strip(), str(p.get("cel") or "").strip()
+                if not program and cel:
+                    # a nevét nem tudja, de a cél ismert (ELO-5: „Nem tudom a nevét, … webshop chat”)
+                    program = ISMERETLEN_PROGRAM
                 if not program:
                     continue
                 if p.get("meglevo_eset"):
@@ -650,9 +659,14 @@ class Ertelmezo:
         if t == "intezkedes_iratok":
             ki_lista = []
             for x in d.get("intezkedesek") or []:
-                if x.get("megnevezes") and x.get("allapot") in {k for _, k in IRAT_VALASZOK}:
-                    ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg,
-                                           adatok={"megnevezes": x["megnevezes"], "allapot": x["allapot"]}))
+                # az utasítás korábbi táblázata „iras” néven adta meg (ELO-5: az irat elveszett) – mindkettő jó
+                allapot = x.get("allapot") or x.get("iras")
+                if not x.get("megnevezes"):
+                    continue
+                if allapot not in {k for _, k in IRAT_VALASZOK}:
+                    raise ValueError(f"érvénytelen irat-állapot: {x.get('megnevezes')}={allapot}")
+                ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg,
+                                       adatok={"megnevezes": x["megnevezes"], "allapot": allapot}))
             return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
 
         if t == "jogi_kerdesek":

@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v16, 2026. november 8.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v17, 2026. november 8.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -544,13 +544,6 @@ kerdesek:
   kerdes: A(z) [program] programhoz megvan-e a szállítóval kötött szerződés, és a szállító termékleírása vagy használati útmutatója?
   feltetel: a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), és nem szabványos előfizetéssel érik el
   indok: a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1))
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: 4.3.2
   modul: 4
   szakasz: '4.3'
@@ -560,13 +553,6 @@ kerdesek:
   kerdes: A(z) [program] programhoz megvan-e a szállítóval kötött szerződés?
   feltetel: 'a program a cég nevén vagy arculatával fut (8. lépés: a cég nevén, mindkettő vagy nem tudom), és nem szabványos előfizetéssel érik el'
   indok: a szerep és a kötelezettségek megosztása (25. cikk)
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: 4.3.3
   modul: 4
   szakasz: '4.3'
@@ -576,13 +562,6 @@ kerdesek:
   kerdes: A(z) [program] fejlesztéséről van-e írásos megállapodás a fejlesztővel? Megvannak-e annak a szolgáltatónak a feltételei vagy a vele kötött szerződés, amelynek a mesterséges intelligenciájára a program épül? Ha a programot az ügyfeleiknek is adják, megvan-e a velük kötött szerződés?
   feltetel: saját fejlesztés vagy megbízott fejlesztő munkája
   indok: szolgáltatói szerep, a felelősség megosztása (25. cikk)
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: 4.3.4
   modul: 4
   szakasz: '4.3'
@@ -592,13 +571,6 @@ kerdesek:
   kerdes: A(z) [program] programra kötött vállalati szerződés megvan Önöknél?
   feltetel: 'egyedi vállalati szerződés (2.E: `vallalati_szerzodes`)'
   indok: az egyedi feltételek nem nyilvánosak; a szerep és a felhasználás korlátai ebből derülnek ki
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: 4.3.5
   modul: 4
   szakasz: '4.3'
@@ -608,13 +580,6 @@ kerdesek:
   kerdes: Van-e a termékükhöz leírás vagy dokumentáció, amelyet az ügyfeleik kapnak?
   feltetel: a program a cég ügyfeleinek eladott termék vagy szolgáltatás része (2.5. terület)
   indok: a szolgáltatói tájékoztatás meglévő alapja (13. cikk, 50. cikk)
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: 4.3.6
   modul: 4
   szakasz: '4.3'
@@ -624,13 +589,6 @@ kerdesek:
   kerdes: A(z) [program] programhoz megvan-e a szállító termékleírása vagy használati útmutatója?
   feltetel: 'a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), szabványos előfizetéssel érik el (2.E: ingyenes fiók, egyéni vagy a cég által fizetett üzleti előfizetés), és a szállító nem ismert szolgáltató (2026-11-08)'
   indok: a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1)); a szabványos csomag feltételei nyilvánosak
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: '5.1'
   modul: 5
   szakasz: '5.1'
@@ -1149,16 +1107,21 @@ szabalyok:
   cim: 4.3 Az esetek iratai
   tetelek:
   - cim: ''
+    szoveg: '**Ismeretlen nevű programnál** (Éva döntése, 2026-11-08): „A(z) [program] programhoz” helyett „Ehhez a programhoz”, „A(z) [program] programra” helyett „Erre a programra”, „A(z) [program] fejlesztéséről” helyett „A program fejlesztéséről”; a program címkéje a kérdés fölött mutatja, melyikről van szó.'
+  - cim: Válaszlehetőségek
+    szoveg: 'iratonként: megvan / nincs / nem tudom.'
+  - cim: Ha nem érti
+    szoveg: „Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.”
+  - cim: Tipp
+    szoveg: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
+
+      - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
+
+      - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
+  - cim: ''
     szoveg: '**Tervezett eseteknél** a 4.3 elmarad. A szállító még nincs kiválasztva vagy nincs szerződés, és a rövidített mélyítés szerint ezek a mezők `nem_kerdeztuk` állapotúak.'
   leiras:
   - Programonként egy kérdés, csak az alábbi esetekben. Ha egy esetre több feltétel is teljesül, az iratfajtákat egy kérdésben sorolja fel.
-  valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
-  ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
-  tipp: '- szerződésnél: „A szerződéseket kezelő kollégától vagy az ügyvezetőtől tudhatja meg.”
-
-    - termékleírásnál, útmutatónál: „Általában a szállító honlapján vagy az ügyfélfiókban található; a szállítótól is kérheti.”
-
-    - fejlesztési megállapodásnál: „A fejlesztést intéző kollégától vagy a fejlesztőtől tudhatja meg.”'
 - id: '5'
   modul: 5
   szakasz: '5'
