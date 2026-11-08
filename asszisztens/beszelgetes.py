@@ -54,10 +54,13 @@ class Beszelgetes:
         if fuggo and fuggo["kulcs"] == lepes.kulcs:
             # újrarajzoláskor (Streamlit) is a függő kérdés saját gombjai (ELO-4: a megerősítésnél csak a
             # „Nem tudom” maradt)
-            gombok = {"meg_program": ["Nincs több"], "megerosites": MEGEROSITES_GOMBOK}.get(fuggo["tipus"])
+            # „Használnak-e erre még más programot?” eldöntendő: Igen / Nem (Éva, 2026-11-08); az Igen után a
+            # „Melyik program ez…?” kérdésre gépel
+            gombok = {"meg_program": [] if fuggo.get("igen_volt") else ["Igen", "Nem"],
+                      "megerosites": MEGEROSITES_GOMBOK}.get(fuggo["tipus"])
             # a megerősítés a bevezetővel (esetnyitó) együtt jelenik meg újra (ELO-5: az esetnyitó eltűnt)
             uzenetek = fuggo.get("uzenetek") or [*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]]
-            return Fordulo(list(uzenetek), lepes, gombok or self.gombok(lepes))
+            return Fordulo(list(uzenetek), lepes, self.gombok(lepes) if gombok is None else gombok)
         elore = self._elore(ugy, lepes)
         if elore:
             # a rögzített kérdés a megerősítés fölött, hogy az ügyfél lássa, mire vonatkozik (Éva döntése, 2026-11-07)
@@ -95,8 +98,12 @@ class Beszelgetes:
             return ["Kezdhetjük"]
         if t == "potlas_vege":
             return ["Befejezés"]
-        if t in ("programfelvetel", "tervezett_felvetel", "intezkedes_iratok"):
-            return ["Nincs több"]
+        if t in ("programfelvetel", "tervezett_felvetel"):
+            # „Melyik program ez…?”, „Mire használnák…?”: a „Nincs több” nem illett hozzá (Éva, 2026-11-08)
+            return ["Nem tudom"]
+        if t == "intezkedes_iratok":
+            # „Van erről írásos anyag? Ha igen, megvan Önöknél?”
+            return ["Igen, megvan", "Nincs", "Nem tudom"]
         if t == "jogi_kerdesek":
             return ["Nincs több kérdésem"]
         if t == "esetlista":
@@ -118,8 +125,46 @@ class Beszelgetes:
 
     # --- az ügyfél válasza --------------------------------------------------------------
 
+    # --- visszalépés: „Előző válasz javítása” (Éva döntése, 2026-11-08) ------------------------------------
+
+    VISSZALEPES_MAX = 20
+
+    def visszaleheto(self, ugy: Ugy) -> bool:
+        """Csak a lezárás előtt, és ha van korábbi válasz (a pótlásban a javítási kérés marad, 5.6)."""
+        tarolo = self.kezelo.tarolo
+        return (ugy.munkamenet.munkamenet_allapota in ("folyamatban", "lezaratlan")
+                and hasattr(tarolo, "pillanatkepek") and bool(tarolo.pillanatkepek(ugy.ugy_azonosito)))
+
+    def _pillanatkep(self, ugy: Ugy, szoveg: str) -> None:
+        tarolo = self.kezelo.tarolo
+        if not hasattr(tarolo, "pillanatkepek") or ugy.munkamenet.munkamenet_allapota not in ("folyamatban",
+                                                                                            "lezaratlan"):
+            return
+        lista = tarolo.pillanatkepek(ugy.ugy_azonosito)
+        lista.append({"allapot": ugy.szotarra(), "valasz": szoveg})
+        tarolo.pillanatkepek_mentese(ugy.ugy_azonosito, lista[-self.VISSZALEPES_MAX:])
+
+    def vissza(self, ugy: Ugy, most: datetime) -> Ugy:
+        """Az utolsó válasz előtti állapot visszaállítása. A visszavont válasz és a modellhívások nem vesznek el:
+        a modellnaplóban „visszavonva” jelöléssel, a beszélgetésállapotban a visszavont válaszok között maradnak."""
+        tarolo = self.kezelo.tarolo
+        lista = tarolo.pillanatkepek(ugy.ugy_azonosito)
+        if not lista:
+            return ugy
+        utolso = lista.pop()
+        regi = Ugy.szotarbol(utolso["allapot"])
+        uj_naplo = ugy.modell_naplo[len(regi.modell_naplo):]
+        regi.modell_naplo += [{**n, "visszavonva": True} for n in uj_naplo]
+        regi.beszelgetes["visszavont"] = ugy.beszelgetes.get("visszavont", []) + [
+            {"valasz": utolso["valasz"], "kerdes": self.v.kovetkezo(regi, most).kulcs, "idopont": iso(most)}]
+        tarolo.mentes(regi)
+        tarolo.pillanatkepek_mentese(ugy.ugy_azonosito, lista)
+        return regi
+
     def valasz(self, ugy: Ugy, szoveg: str, most: datetime) -> list[str]:
         lepes = self.v.kovetkezo(ugy, most)
+        if lepes.tipus not in MODELL_NELKULI:      # a nyitás „Kezdhetjük”-jére nem lehet visszalépni
+            self._pillanatkep(ugy, szoveg)
         allapot = ugy.beszelgetes
         fuggo = allapot.get("fuggo") if (allapot.get("fuggo") or {}).get("kulcs") == lepes.kulcs else None
         allapot.pop("fuggo", None)
@@ -128,6 +173,13 @@ class Beszelgetes:
         if lepes.tipus in MODELL_NELKULI:
             return self._modell_nelkul(ugy, lepes, szoveg, most)
 
+        if (fuggo or {}).get("tipus") == "meg_program" and szoveg == "Igen" and not fuggo.get("igen_volt"):
+            # „Használnak-e erre még más programot?” → Igen: a rögzített követő kérdés, modellhívás nélkül
+            fuggo.update(igen_volt=True, kerdes_szoveg=self.v._teruleti_kovetes(),
+                         uzenetek=[*self._cimke(ugy, lepes), self.v._teruleti_kovetes()])
+            ugy.beszelgetes["fuggo"] = fuggo
+            self.kezelo.tarolo.mentes(ugy)
+            return []
         if (fuggo or {}).get("tipus") == "megerosites" and szoveg in ("Nem egészen", "Nem tudom"):
             return self._nem_erositette_meg(ugy, lepes, szoveg, most)
 
