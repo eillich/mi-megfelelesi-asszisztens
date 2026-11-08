@@ -257,7 +257,12 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     assert not bat.exception
     szovegek = [m.value for c in bat.chat_message for m in c.markdown]
     assert sum("A tennivalólistáján" in u for u in szovegek) == 1   # egyszer, üres képernyőn
-    assert not any("a felmérést lezártam" in u for u in szovegek)
+    # a korábbi beszélgetés nem vész el: lenyitható részben (Éva döntése, 2026-11-08)
+    korabbi = [x for x in bat.expander if x.label.startswith("Korábbi beszélgetés")]
+    assert len(korabbi) == 1
+    assert any("a felmérést lezártam" in m.value for c in korabbi[0].chat_message for m in c.markdown)
+    fo = [m.value for c in bat.main.chat_message for m in c.markdown]
+    assert sum("a felmérést lezártam" in u for u in fo) == 1        # csak a lenyitható részben
 
 
 def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):

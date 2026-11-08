@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v16, 2026. november 8.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v17, 2026. november 8.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'

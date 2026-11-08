@@ -76,6 +76,7 @@ ss = st.session_state
 ss.setdefault("ugy_id", None)
 ss.setdefault("eltolas_nap", 0)
 ss.setdefault("naplo", {})          # ügyenként a beszélgetés: [(szerep, szöveg)]
+ss.setdefault("korabbi", {})        # ügyenként a korábbi belépések beszélgetései (lenyitható, csak megtekintésre)
 ss.setdefault("belepve", set())     # mely ügyekbe lépett már be ebben a böngészőmunkamenetben
 ss.setdefault("befejezve", None)    # a zárás vagy a pótlás végén kiírt szöveg
 ss.setdefault("magyarazat", None)   # a „Nem értem” gomb után megjelenő magyarázat (lépéskulcs)
@@ -182,7 +183,11 @@ def tesztelo_panel():
     if sb.button("Új belépés ügyfélként", help="Mintha az ügyfél később visszatérne (folytatás, pótlás)."):
         ss.belepve.discard(ss.ugy_id)
         ss.befejezve, ss.magyarazat = None, None
-        ss.naplo[ss.ugy_id] = []   # új belépés: üres képernyő, mint egy valódi visszatérésnél (ELO-4: dupla üdvözlés)
+        # új belépés: üres képernyő, mint egy valódi visszatérésnél (ELO-4: dupla üdvözlés); a korábbi beszélgetés
+        # nem vész el, lenyitható részbe kerül (Éva döntése, 2026-11-08)
+        if ss.naplo.get(ss.ugy_id):
+            ss.korabbi.setdefault(ss.ugy_id, []).append(ss.naplo[ss.ugy_id])
+        ss.naplo[ss.ugy_id] = []
         st.rerun()
 
     with sb.expander("Értelmezett tények", expanded=False):
@@ -323,6 +328,11 @@ def ugyfelnezet():
         if folytatas:
             naplo().append(("assistant", folytatas))
 
+    for i, regi in enumerate(ss.korabbi.get(ss.ugy_id, []), start=1):
+        with st.expander(f"Korábbi beszélgetés ({i}.)", expanded=False):
+            for szerep, szoveg in regi:
+                with st.chat_message(szerep):
+                    st.markdown(szoveg)
     for szerep, szoveg in naplo():
         with st.chat_message(szerep):
             st.markdown(szoveg)
@@ -358,6 +368,13 @@ def beszelgetes_nezet(ugy):
     """4. mérföldkő: az ügyfél gépel vagy gyorsválasz-gombot nyom; a választ a modell értelmezi."""
     b = beszelgetes_rendszer(ss.ertelmezo)
     f = b.kerdes(ugy, most())
+    if f.lepes.tipus == "potlas_vege":
+        # a pótlás vége egyszer, gomb nélkül jelenik meg, és a beszélgetés megáll (ELO-5: kétszer jelent meg)
+        b.valasz(ugy, "Befejezés", most())
+        naplo().append(("assistant", "\n\n".join(f.uzenetek)))
+        ss.befejezve = f.uzenetek[-1]
+        ss.szamlalo += 1
+        st.rerun()
     with st.chat_message("assistant"):
         for u in f.uzenetek:
             st.markdown(u)

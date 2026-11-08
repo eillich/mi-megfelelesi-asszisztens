@@ -233,6 +233,7 @@ class Tennivalo:
 # ---------------------------------------------------------------------------
 
 _MEGEROSITETT = re.compile(r"^(.*?) \[megerősítés\] (igen|jól|így van|rendben|pontosan)[.!]?$", re.I | re.S)
+_MEGEROSITES_KOZEPEN = re.compile(r" \[megerősítés\] (igen|jól|így van|rendben|pontosan)[.!]?(?= \[)", re.I)
 
 
 def puszta_igen(szoveg: str | None) -> bool:
@@ -242,6 +243,7 @@ def puszta_igen(szoveg: str | None) -> bool:
 
 def olvashato(szoveg: str) -> str:
     """A szó szerinti válasz az összefoglalóhoz, a technikai jelölések nélkül (ELO-4: „[megerősítés] …”)."""
+    szoveg = _MEGEROSITES_KOZEPEN.sub("", szoveg)   # „… [megerősítés] Igen [pontosítás: …] kb 50” (ELO-5)
     m = _MEGEROSITETT.match(szoveg.strip())
     if m:
         szoveg = m.group(1)
@@ -733,7 +735,13 @@ class Vezerlo:
         program = self._program(ugy, e)
         szovegek, iratok = [], []
         for kid in teljesul:
-            szovegek.append(self.bank.kerdes(kid).kerdes.replace("[program]", program))
+            szoveg = self.bank.kerdes(kid).kerdes
+            if program == "ismeretlen program":
+                # a név nem ismert: a címke fölötte mutatja, melyik programról van szó (ELO-5)
+                szoveg = (szoveg.replace("A(z) [program] programhoz", "Ehhez a programhoz")
+                          .replace("A(z) [program] programra", "Erre a programra")
+                          .replace("A(z) [program] fejlesztéséről", "A program fejlesztéséről"))
+            szovegek.append(szoveg.replace("[program]", program))
             for nev, tipus in self.IRAT_FELTETELEK[kid]:
                 if nev not in [i for i, _ in iratok]:
                     iratok.append((nev, tipus))
@@ -853,6 +861,9 @@ class Vezerlo:
         ertek = valasz.ertek
         if lepes.tipus == "szabad" and ertek is None:
             ertek = valasz.szoveg
+        if lepes.mezo == "elofizetes_kezdete" and isinstance(ertek, str):
+            # az érték a végső válasz, a pontosító kérdés nélkül; a szó szerinti válasz teljesen megmarad (ELO-5)
+            ertek = re.split(r"\[pontosítás: „[^”]*”\] ", ertek)[-1].strip()
         if lepes.mezo == "elofizetes_kezdete" and ugy.ertelmezes.get(f"{lepes.eset_id}/kezdete_pontos") is False:
             # nem pontos dátum: a közelítő válasz megmarad, a kérdés a tennivalólistára kerül (Éva, 2026-11-08)
             self.kezelo.valasz(ugy, lepes.mezo, None, valasz.szoveg, most, lepes.eset_id, "nem_tudja",
@@ -1174,6 +1185,13 @@ class Vezerlo:
                 else:
                     self.kezelo.valasz(ugy, mezo, ertek, szoveg, most, lepes.eset_id)
             allapot = "nem_tudja" if meg_nem_tudja else "megvalaszolt"
+            regi_csomag = ugy.eset(lepes.eset_id).mezok["elofizetesi_konstrukcio"]
+            uj_csomag = (d.get("csomag") or "").strip()
+            if ("elofizetesi_konstrukcio" not in lepes.extra["hianyzo"] and uj_csomag
+                    and regi_csomag.allapot == "megvalaszolt" and uj_csomag.casefold() != str(regi_csomag.ertek).casefold()):
+                # a lezárt csomagnév eltérése: javítási kérés az ügyvédnek, az eredeti nem íródik felül (5.6; ELO-5)
+                self.kezelo.javitasi_keres(ugy, "elofizetesi_konstrukcio", f"[pótlás 2.E.1] {uj_csomag}", most,
+                                           lepes.eset_id)
             for tars in lepes.extra.get("tarsak", []):
                 self._2e_potlas_tarsra(ugy, ugy.eset(lepes.eset_id), ugy.eset(tars), lepes.extra["hianyzo"], most)
         elif lepes.tipus == "iratok":
@@ -1448,12 +1466,14 @@ class Vezerlo:
             return "(még utánanéz)"
         if m.allapot == "nem_kerdeztuk":
             return "–"
+        levezetve = bool(m.ugyfel_valasza and m.ugyfel_valasza.startswith("[levezetve"))
         if mezo in CIMKEK:
             szoveg = cimke(mezo, m.ertek)
-            reszletek = self._pontositasok(m.ugyfel_valasza or "", szoveg)
-            if reszletek:
-                # a pontosítás, a bemutatkozás (3.9.1) és a valósághűség (3.10.1) is látszik (Éva, 2026-11-08)
-                szoveg += f" ({'; '.join(reszletek)})"
+            # a levezetés jelölése az értékhez tartozik, utána a pontosítás, a bemutatkozás (3.9.1) és a
+            # valósághűség (3.10.1) (Éva, 2026-11-08; ELO-5: a jelölés rossz helyen állt)
+            reszek = (["a korábbi válaszai alapján"] if levezetve else []) + self._pontositasok(
+                m.ugyfel_valasza or "", szoveg)
+            return szoveg + (f" ({'; '.join(reszek)})" if reszek else "")
         elif isinstance(m.ertek, str) and m.ertek.strip():
             szoveg = olvashato(m.ertek)   # a 3.1-nél a rövid cél, egyébként a szó szerinti válasz
         else:

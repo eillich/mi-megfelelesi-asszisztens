@@ -16,7 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .adatmodell import Ugy, iso
+from .adatmodell import Mezo, Ugy, iso
 from .ertelmezo import Ertelmezes, Ertelmezo
 from .vezerlo import CIMKEK, Lepes, Valasz, Vezerlo, cimke
 
@@ -55,15 +55,19 @@ class Beszelgetes:
             # újrarajzoláskor (Streamlit) is a függő kérdés saját gombjai (ELO-4: a megerősítésnél csak a
             # „Nem tudom” maradt)
             gombok = {"meg_program": ["Nincs több"], "megerosites": MEGEROSITES_GOMBOK}.get(fuggo["tipus"])
-            return Fordulo([*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]], lepes, gombok or self.gombok(lepes))
+            # a megerősítés a bevezetővel (esetnyitó) együtt jelenik meg újra (ELO-5: az esetnyitó eltűnt)
+            uzenetek = fuggo.get("uzenetek") or [*self._cimke(ugy, lepes), fuggo["kerdes_szoveg"]]
+            return Fordulo(list(uzenetek), lepes, gombok or self.gombok(lepes))
         elore = self._elore(ugy, lepes)
         if elore:
             # a rögzített kérdés a megerősítés fölött, hogy az ügyfél lássa, mire vonatkozik (Éva döntése, 2026-11-07)
             szoveg = (lepes.szoveg + "\n\n" + self.szoveg("megerosites")
                       .replace("[idézet az ügyfél korábbi válaszából]", elore["idezet"]))
-            ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": "megerosites", "kerdes_szoveg": szoveg}
+            uzenetek = [*self._cimke(ugy, lepes), *lepes.bevezeto, szoveg]
+            ugy.beszelgetes["fuggo"] = {"kulcs": lepes.kulcs, "tipus": "megerosites", "kerdes_szoveg": szoveg,
+                                        "uzenetek": uzenetek}
             self.kezelo.tarolo.mentes(ugy)
-            return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, szoveg], lepes, MEGEROSITES_GOMBOK)
+            return Fordulo(uzenetek, lepes, MEGEROSITES_GOMBOK)
         return Fordulo([*self._cimke(ugy, lepes), *lepes.bevezeto, lepes.szoveg], lepes, self.gombok(lepes),
                        vege=lepes.tipus in ("vege", "nincs_hozzaferes"))
 
@@ -171,7 +175,8 @@ class Beszelgetes:
         if e.pontositas:
             self._fuggo(ugy, lepes, "pontositas", e.pontositas, elso=rogzitendo, pontositas=e.pontositas)
             return uzenetek
-        if e.ellentmondas and lepes.tipus != "osszefoglalo":
+        if e.ellentmondas and lepes.tipus != "osszefoglalo" and not lepes.extra.get("potlas"):
+            # a pótlásban sincs ellentmondás-kérdés: a lezárt válasz eltérése javítási kérés (5.6; ELO-5)
             # az összefoglaló javítása nem ellentmondás: a javítás rögzül (ELO-4)
             szov = (self.szoveg("ellentmondas").replace("[korábbi idézet]", e.ellentmondas["korabbi"])
                     .replace("[mostani idézet]", e.ellentmondas["mostani_idezet"]))
@@ -307,6 +312,12 @@ class Beszelgetes:
         uzenetek: list[str] = []
         for kulcs, ertek in e.tenyek.items():
             ugy.ertelmezes[kulcs] = ertek
+        if e.program_neve:
+            # az „ismeretlen program” neve később elhangzott (ELO-5: „AI chat a neve”)
+            eset = ugy.eset(lepes.eset_id)
+            regi = eset.mezok["eszkoz_neve"]
+            eset.mezok["eszkoz_neve"] = Mezo(e.program_neve, f"{regi.ugyfel_valasza or ''} | [{lepes.kerdes_id}] "
+                                             f"{e.program_neve}".strip(" |"), "megvalaszolt")
         uzenetek += self._rogzit_sorban(ugy, lepes, e.valaszok, most)
         elore = ugy.beszelgetes.setdefault("elore", {})
         # az igen/nem válaszban már megnevezett programok vagy tervek a következő lépésbe kerülnek
