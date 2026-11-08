@@ -76,6 +76,7 @@ ss = st.session_state
 ss.setdefault("ugy_id", None)
 ss.setdefault("eltolas_nap", 0)
 ss.setdefault("naplo", {})          # ügyenként a beszélgetés: [(szerep, szöveg)]
+ss.setdefault("naplo_hossz", {})    # ügyenként: a beszélgetés hossza az egyes válaszok előtt (visszalépéshez)
 ss.setdefault("korabbi", {})        # ügyenként a korábbi belépések beszélgetései (lenyitható, csak megtekintésre)
 ss.setdefault("belepve", set())     # mely ügyekbe lépett már be ebben a böngészőmunkamenetben
 ss.setdefault("befejezve", None)    # a zárás vagy a pótlás végén kiírt szöveg
@@ -389,11 +390,19 @@ def beszelgetes_nezet(ugy):
         for i, g in enumerate(gombok):
             if oszlopok[i % 4].button(g, key=kulcs(f"gomb{i}"), width="stretch"):
                 valasztott = g
+    # „Előző válasz javítása” a lezárás előtt (Éva döntése, 2026-11-08)
+    if b.visszaleheto(ugy) and st.button("← Előző válasz javítása", key=kulcs("vissza")):
+        b.vissza(ugy, most())
+        hosszak = ss.naplo_hossz.get(ss.ugy_id) or [0]
+        del naplo()[hosszak.pop():]
+        ss.szamlalo += 1
+        st.rerun()
     beirt = st.chat_input("Írja be a válaszát…", key=kulcs("chat"))
     szoveg = valasztott or beirt
     if not szoveg:
         jogi_kerdes_doboz(ugy, f.lepes)
         return
+    ss.naplo_hossz.setdefault(ss.ugy_id, []).append(len(naplo()))
     naplo().append(("assistant", "\n\n".join(f.uzenetek)))
     naplo().append(("user", szoveg))
     try:

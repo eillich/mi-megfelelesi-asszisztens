@@ -1,4 +1,4 @@
-# Az asszisztens kérdései (v17, 2026. november 8.) – 0–5. modul
+# Az asszisztens kérdései (v18, 2026. november 8.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
@@ -737,3 +737,7 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   2. *Pótlás:* a lezárt válasz eltérő új értéke (például más csomagnév) nem ellentmondás-kérdés, hanem javítási kérés az ügyvédnek, az 5.6 szerint.
   3. *A pótlás vége* egyszer jelenik meg, gomb nélkül; utána a beszélgetés megáll.
   4. *Új belépéskor* a korábbi beszélgetés nem tűnik el: a képernyő tetején lenyitható „Korábbi beszélgetés” részbe kerül (Claude javaslata, Éva elfogadta). Az ügyfél üres képernyővel kezd.
+- **A v18 módosításai – gyorsválaszok és visszalépés (Éva döntése, 2026-11-08: az 1. és 2. felvetés az ELO-6 előtt):**
+  1. *Az újabb program kérdése eldöntendő:* Igen és Nem gomb a korábbi Nincs több helyett. Igen után a területi követő kérdés jön (Melyik program ez, és pontosan mire használják?), az ügyfél begépeli. A programfelvétel első kérdésénél Nem tudom gomb (ismeretlen program), az intézkedések iratainál Igen, megvan / Nincs / Nem tudom.
+  2. *Előző válasz javítása:* a lezárás előtt az ügyfél lépésenként visszaléphet; a válasz előtti állapot áll vissza, minden következményével. A visszavont válasz és a modellhívás nem vész el (a mentett adatokban jelölve, az ügyvéd látja). A pótlásban nincs visszalépés, ott a javítási kérés érvényes (5.6).
+  3. *A tennivalólista letöltése és az ügyvédi nézet* az 5. mérföldkőben készül, a terv szerint (Éva döntése).

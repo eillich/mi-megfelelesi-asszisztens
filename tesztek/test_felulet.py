@@ -292,3 +292,16 @@ def test_varatlan_hiba_a_modellnaploba_kerul(bat, monkeypatch):
     assert any("nem sikerült" in e.value for e in bat.error)
     ugy, _ = aktualis(bat)
     assert ugy.modell_naplo[-1]["hibak"] == ["programhiba: RuntimeError('próbahiba')"]
+
+
+def test_elozo_valasz_javitasa_a_feluleten(bat):
+    gomb(bat, "Kezdhetjük").click().run()
+    bat.chat_input[0].set_value("Egy partnerünk kérdőívet küldött.").run()
+    ugy, lepes = aktualis(bat)
+    elotte = lepes.kulcs
+    gomb(bat, "← Előző válasz javítása").click().run()
+    assert not bat.exception
+    ugy, lepes = aktualis(bat)
+    assert lepes.kulcs != elotte and ugy.beszelgetes["visszavont"][-1]["valasz"] == "Egy partnerünk kérdőívet küldött."
+    szovegek = [m.value for c in bat.main.chat_message for m in c.markdown]
+    assert "Egy partnerünk kérdőívet küldött." not in szovegek

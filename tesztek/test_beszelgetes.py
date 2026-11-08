@@ -202,7 +202,7 @@ def test_tobb_program_egy_valaszban_a_tenyekkel(tmp_path):
     assert f.v.eset_csoportja(f.ugy, f.ugy.eset("E2")) == 1
     k = f.kerdes()
     assert k.lepes.kulcs == "2.1/programok" and k.uzenetek == ["Használnak-e erre még más programot?"]
-    assert k.gombok == ["Nincs több"]
+    assert k.gombok == ["Igen", "Nem"]          # eldöntendő kérdés (Éva, 2026-11-08)
     f.mond("Nem, nincs több.")
     assert f.kerdes().lepes.kulcs == "E1/2.E.1"
 
@@ -1049,3 +1049,55 @@ def test_elofizetes_kezdete_erteke_a_vegso_valasz(tmp_path):
     f.mond("2026.06.01")
     m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
     assert m.ertek == "2026.06.01" and "idén júniusban" in m.ugyfel_valasza
+
+
+
+# --- gombok és visszalépés (Éva döntései, 2026-11-08) ----------------------------------------------
+
+def test_meg_program_igen_utan_a_koveto_kerdes(tmp_path):
+    f = Futtato(tmp_path, {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+                           "2.2/programok": [
+                               {"szandek": "valasz", "megjegyzes": "x", "adatok": {"programok": [
+                                   {"program": "Copilot", "cel": "levelek"}]}},
+                               {"szandek": "valasz", "megjegyzes": "x", "adatok": {"programok": [
+                                   {"program": "DeepL", "cel": "fordítás"}], "kesz": True}}]})
+    f.amig(lambda k: k.lepes.kulcs != "2.2/programok")
+    assert f.kerdes().gombok == ["Nem tudom"]
+    f.mond("Copilot levelekhez")
+    hivas = len(f.kliens.hivasok)
+    f.mond("Igen")
+    k = f.kerdes()
+    assert len(f.kliens.hivasok) == hivas                       # modellhívás nélkül
+    assert k.uzenetek[-1] == "Melyik program ez, és pontosan mire használják?" and k.gombok == []
+    f.mond("DeepL fordításra")
+    assert [e.mezok["eszkoz_neve"].ertek for e in f.ugy.esetek] == ["Copilot", "DeepL"]
+
+
+def test_intezkedes_iratainal_megvan_nincs_gomb(tmp_path):
+    from asszisztens.vezerlo import Lepes
+    f = Futtato(tmp_path)
+    assert f.b.gombok(Lepes("4.1/iratok", "intezkedes_iratok", kerdes_id="4.1")) == ["Igen, megvan", "Nincs", "Nem tudom"]
+
+
+def test_elozo_valasz_javitasa(tmp_path):
+    """Éva döntése (2026-11-08): visszalépés a lezárás előtt; a visszavont válasz megmarad az ügyvédnek."""
+    f = Futtato(tmp_path)
+    f.amig(lambda k: k.lepes.kulcs != "1.3")
+    assert f.b.visszaleheto(f.ugy)
+    f.mond("kb. 10-en")
+    assert f.kerdes().lepes.kulcs == "1.4"
+    naplo_hossz = len(f.ugy.modell_naplo)
+    f.ugy = f.b.vissza(f.ugy, f.most)
+    assert f.kerdes().lepes.kulcs == "1.3" and "1.3" not in f.ugy.lepesek
+    assert f.ugy.mezok["letszam_sav"].allapot == "nem_kerdeztuk"
+    assert f.ugy.beszelgetes["visszavont"][-1]["valasz"] == "kb. 10-en"
+    assert len(f.ugy.modell_naplo) == naplo_hossz and f.ugy.modell_naplo[-1]["visszavonva"] is True
+    f.mond("kb. 60-an")
+    assert f.kerdes().lepes.kulcs == "1.4"
+
+
+def test_lezaras_utan_nincs_visszalepes(tmp_path):
+    f = Futtato(tmp_path)
+    f.amig(lambda k: k.lepes.tipus != "lezaras")
+    f.mond("Igen")
+    assert not f.b.visszaleheto(f.ugy)
