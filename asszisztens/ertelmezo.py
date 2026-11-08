@@ -114,6 +114,60 @@ class Kliens(Protocol):
         """A modell kimenete (az eszköz bemenete) és a tokenhasználat."""
 
 
+ARBEVETEL_HATAROK = ((800e6, "800 millió Ft"), (4e9, "4 milliárd Ft"), (20e9, "20 milliárd Ft"))
+
+
+SZAMNEVEK = (("kétszázötven", 250), ("kilencszáz", 900), ("nyolcszáz", 800), ("hétszáz", 700), ("hatszáz", 600),
+             ("ötszáz", 500), ("négyszáz", 400), ("háromszáz", 300), ("kétszáz", 200), ("száz", 100),
+             ("kilencven", 90), ("nyolcvan", 80), ("hetven", 70), ("hatvan", 60), ("ötven", 50), ("negyven", 40),
+             ("harminc", 30), ("huszon", 20), ("húsz", 20), ("tizen", 10), ("tíz", 10), ("kilenc", 9),
+             ("nyolc", 8), ("hét", 7), ("hat", 6), ("öt", 5), ("négy", 4), ("három", 3), ("kettő", 2), ("két", 2),
+             ("egy", 1))
+
+
+def szamok_a_szovegben(szoveg: str) -> list[float]:
+    """Számjegyes és betűvel írt számok („kb. ötvenen”, „négy milliárd”) – közelítő felismerés."""
+    t = szoveg.casefold()
+    szamok = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", t)]
+    for szo in re.findall(r"[a-záéíóöőúüű]+", t):
+        ertek, i = 0, 0
+        while i < len(szo):
+            talalat = next(((nev, n) for nev, n in SZAMNEVEK if szo.startswith(nev, i)), None)
+            if not talalat:
+                break
+            ertek += talalat[1]
+            i += len(talalat[0])
+        if ertek and i >= len(szo) - 2:   # toldalék: „ötvenen”, „tízen” (de nem „egyéni”)
+            szamok.append(float(ertek))
+    return szamok
+
+
+def letszam_hatara(szoveg: str) -> str | None:
+    """Az 1.3 pontosításához: a válaszban szereplő létszámhoz legközelebbi sávhatár (10, 50 vagy 250).
+    Ha nincs szám a válaszban, None (a kérdésbank alapszövege marad: 50)."""
+    import math
+    szamok = szamok_a_szovegben(szoveg)
+    if not szamok:
+        return None
+    n = max(1, sum(szamok) / len(szamok))   # „48–52” → 50
+    return str(min((10, 50, 250), key=lambda h: abs(math.log(n / h))))
+
+
+def sav_hatara(szoveg: str) -> str | None:
+    """Az 1.4 pontosításához („Inkább [határ] alatt vagy felett?”): a válaszban szereplő összeghez legközelebbi
+    árbevétel-sávhatár. Ha a válaszban nincs összeg, None (a pontosítás nem hangzik el)."""
+    import math
+    t = szoveg.casefold()
+    m = re.search(r"([0-9a-záéíóöőúüű.,]+)\s*(milliárd|mrd|millió|m\b)", t)
+    if not m:
+        return None
+    szamok = szamok_a_szovegben(m.group(1))
+    if not szamok:
+        return None
+    osszeg = szamok[0] * (1e9 if m.group(2) in ("milliárd", "mrd") else 1e6)
+    return min(ARBEVETEL_HATAROK, key=lambda h: abs(math.log(osszeg / h[0])))[1]
+
+
 class AnthropicKliens:
     """Claude API, előírt szerkezetű kimenettel (eszközhívás), az állandó utasítás gyorsítótárazásával."""
 
@@ -217,7 +271,7 @@ class Ertelmezo:
         except KeyError:
             return []
         return [(i, sz) for i, sz in enumerate(idezetek(k.pontositas))
-                if (lepes.kerdes_id, i) not in VEZERLO_PONTOSITOI and sz.rstrip().endswith("?")]
+                if (lepes.kerdes_id, i) not in VEZERLO_PONTOSITOI and "?" in sz]   # a 2.E.4 pontosítója „.”-tal zárul
 
     def tenyek_a_lepeshez(self, lepes: Lepes) -> list[tuple[str, Any]]:
         kulcsok = LEPES_TENYEI.get(lepes.kerdes_id or "", ())
@@ -372,6 +426,16 @@ class Ertelmezo:
                 hibak.append("pontosítás már volt ennél a kérdésnél")
             elif p not in valaszthato:
                 hibak.append(f"nem megadott pontosító kérdés: {p}")
+            elif lepes.kerdes_id == "1.3":
+                # „Inkább 50 alatt vagy 50 felett?” – a kérdésbank szerint „ugyanígy 10-nél és 250-nél”
+                hatar = letszam_hatara(szoveg)
+                e.pontositas = valaszthato[p].replace("50", hatar) if hatar else valaszthato[p]
+            elif "[határ]" in valaszthato[p]:
+                hatar = sav_hatara(szoveg)
+                if hatar:
+                    e.pontositas = valaszthato[p].replace("[határ]", hatar)
+                else:
+                    hibak.append("a sávhatár nem állapítható meg a válaszból")
             else:
                 e.pontositas = valaszthato[p]
 

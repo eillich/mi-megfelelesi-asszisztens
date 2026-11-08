@@ -922,3 +922,36 @@ def test_osszefoglaloban_bemutatkozas_valosaghuseg_pontositas(tmp_path):
     assert "igen (bemutatkozás: „Azt írja: a cég virtuális asszisztense vagyok”)" in o
     assert "kép (valósághűség: „rajzolt hatású”)" in o
     assert "Döntés emberekről: igen (kit hívnak be interjúra)" in o
+
+
+def test_pontosito_kerdesek_kinalata(tmp_path):
+    """Az élő próba előtti ellenőrzés: a 2.E.4 pontosítója „.”-tal zárul, mégis választható; a példák nem."""
+    from asszisztens.vezerlo import Lepes
+    f = Futtato(tmp_path)
+    kinalat = dict(f.b.e.pontosito_kerdesek(Lepes("E1/2.E.4", "szabad", kerdes_id="2.E.4", eset_id="E1",
+                                                mezo="elofizetes_kezdete")))
+    assert list(kinalat.values()) == ["Meg tudja mondani a pontos dátumot? Ha most nem, később is pótolhatja."]
+    assert all("?" in s for s in dict(f.b.e.pontosito_kerdesek(Lepes("3.1", "szabad", kerdes_id="3.1"))).values())
+
+
+def test_arbevetel_pontositas_a_savhatarral(tmp_path):
+    from asszisztens.ertelmezo import sav_hatara
+    assert sav_hatara("kb. 800 millió") == "800 millió Ft"
+    assert sav_hatara("olyan 4,2 milliárd körül") == "4 milliárd Ft"
+    assert sav_hatara("nem tudom pontosan") is None
+    assert sav_hatara("nyolcszáz millió körül") == "800 millió Ft" and sav_hatara("négy milliárd") == "4 milliárd Ft"
+    f = Futtato(tmp_path, {"1.4": {"szandek": "valasz", "megjegyzes": "határeset", "pontositas": 0}})
+    f.amig(lambda k: k.lepes.kulcs != "1.4")
+    f.mond("kb. 800 millió forint")
+    assert f.kerdes().uzenetek[-1] == "Inkább 800 millió Ft alatt vagy felett?"
+
+
+def test_letszam_pontositas_a_legkozelebbi_hatarral(tmp_path):
+    from asszisztens.ertelmezo import letszam_hatara
+    assert letszam_hatara("kb. 10-en") == "10" and letszam_hatara("48–52") == "50" and letszam_hatara("240 körül") == "250"
+    assert letszam_hatara("kb. ötvenen") == "50" and letszam_hatara("tízen vagyunk") == "10"
+    assert letszam_hatara("sokan") is None
+    f = Futtato(tmp_path, {"1.3": {"szandek": "valasz", "megjegyzes": "határeset", "pontositas": 2}})
+    f.amig(lambda k: k.lepes.kulcs != "1.3")
+    f.mond("kb. 10-en vagyunk")
+    assert f.kerdes().uzenetek[-1] == "Inkább 10 alatt vagy 10 felett?"

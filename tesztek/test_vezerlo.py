@@ -655,3 +655,11 @@ def test_a_2_1_a_teruletek_utan_a_felirtakon_tul_kerdez(kornyezet):
     f2 = Futtato(kezelo2, v2, ugy2)
     f2.amig(lambda f: v2.kovetkezo(f.ugy, f.most).kulcs != "2.1")
     assert v2.kovetkezo(ugy2, f2.most).szoveg.startswith("Használnak-e a munkájuk során olyan programot")
+
+
+def test_csak_irat_maradt_nincs_potlasra_hivo_mondat(kornyezet):
+    from asszisztens.vezerlo import Tennivalo
+    kezelo, v, ugy = uj(kornyezet, "T-009")
+    v.tennivalok = lambda u: [Tennivalo("x#irat", None, "4.2", "kérdőív", None, "irat_kuldendo", irat="kérdőív")]
+    szoveg = v.tennivalolista_szovege(ugy)
+    assert "A hiányzó válaszokat" not in szoveg and "Az iratokat e-mailben küldje el" in szoveg

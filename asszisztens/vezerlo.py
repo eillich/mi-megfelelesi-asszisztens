@@ -1336,6 +1336,9 @@ class Vezerlo:
             return self.bank.szoveg("tennivalolista_ures").szoveg
         lista = self._lista(ugy, tetelek, jogi_kerdesek=True)
         szoveg = re.sub(r"\[A tennivalólista:[^\]]*\]", lambda _: lista, self.bank.szoveg("tennivalolista_atadasa").szoveg)
+        if not any(t.tipus != "irat_kuldendo" for t in tetelek):
+            # nincs megválaszolandó kérdés: a pótlásra hívó mondat elmarad, az iratokról szóló marad
+            szoveg = re.sub(r"A hiányzó válaszokat itt pótolhatja:[^.]*\. ", "", szoveg)
         return (self._email_beillesztese(szoveg)
                 .replace("[ügyszám]", ugy.ugy_azonosito)
                 .replace("[dátum]", magyar_datum(ugy.munkamenet.hozzaferes_megszunese)))
