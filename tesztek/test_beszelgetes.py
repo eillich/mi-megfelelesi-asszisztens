@@ -706,7 +706,7 @@ def test_potlasban_a_programnev_rogzul_a_szallito_kerdes_elmarad(tmp_path):
     assert "P1/E1/mezo:eszkoz_szallitoja" not in kulcsok
     assert f.ugy.lepesek["P1/E1/mezo:eszkoz_szallitoja"]["allapot"] == "levezetve"
     assert e1.mezok["eszkoz_szallitoja"].allapot == "megvalaszolt"
-    assert "**DeepL:** Pontosan melyik programot" in vege.uzenetek[-1]
+    assert "*DeepL – " in vege.uzenetek[-1] and "- Pontosan melyik programot" in vege.uzenetek[-1]
 
 
 def test_azonos_program_2E_tetele_osszevonva(tmp_path):
@@ -833,3 +833,92 @@ def test_egy_iratnal_megvan_nincs_nem_tudom_gomb(tmp_path):
     ketto = Lepes("E1/4.3", "iratok", kerdes_id="4.3", extra={"iratok": [("a", "x"), ("b", "y")]})
     assert f.b.gombok(egy) == ["Megvan", "Nincs", "Nem tudom"]
     assert "Megvan" not in f.b.gombok(ketto)   # több iratnál beírja, melyik van meg
+
+
+# --- a zárás kimenetei (Éva döntései, 2026-11-08) ----------------------------------------------
+
+def _chatgpt(tmp_path, **tobbi):
+    k = {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                 "adatok": {"programok": [{"program": "ChatGPT", "cel": "levelek"}]}},
+         "E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"szallito_a_nevbol": True},
+                      "adatok": {"program": "ChatGPT", "csomag": "ChatGPT Business", "hozzaferes": "ceges_elofizetes"}}}
+    k.update(tobbi)
+    return Futtato(tmp_path, k)
+
+
+def test_elofizetes_kezdete_pontos_datum(tmp_path):
+    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": True}}})
+    k = f.amig(lambda k: k.lepes.kulcs != "E1/2.E.4")
+    assert k.uzenetek[-1] == "Pontosan mióta használják ezt a programot ezzel az előfizetéssel?"
+    f.mond("2024. március 4. óta")
+    m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
+    assert m.allapot == "megvalaszolt" and m.ertek == "2024. március 4. óta"
+
+
+def test_elofizetes_kezdete_nem_pontos_a_listara_kerul(tmp_path):
+    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": False}}})
+    f.amig(lambda k: k.lepes.kulcs != "E1/2.E.4")
+    f.mond("tavaly óta")
+    m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
+    assert m.allapot == "nem_tudja" and m.ugyfel_valasza == "tavaly óta"   # a közelítő válasz megmarad
+    assert any(t.mezo == "elofizetes_kezdete" for t in f.v.tennivalok(f.ugy))
+
+
+def test_sajat_fejlesztesnel_nincs_kezdet_kerdes(tmp_path):
+    f = _chatgpt(tmp_path, **{"E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x", "adatok": {
+        "program": "ChatGPT", "csomag": "API", "hozzaferes": "sajat_fejlesztes_api"}}})
+    f.amig(lambda k: not k.lepes.kulcs.startswith("2.3"))
+    assert "E1/2.E.4" not in f.ugy.lepesek
+
+
+def test_ismert_szolgaltatonal_nincs_termekleiras_keres_feljegyzes_van(tmp_path):
+    """Éva döntése (2026-11-08, „a)”): ismert szolgáltató, szabványos előfizetés → nincs 4.3.6."""
+    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": True}},
+                              "E1/3.5": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
+    f.amig(lambda k: k.lepes.tipus != "lezaras")
+    assert "E1/4.3" not in f.ugy.lepesek
+    fj = f.ugy.lepesek["E1/4.3/ismert"]["megjegyzes"]
+    assert "az ügyvéd keresi meg" in fj and "a válaszom" in fj
+
+
+def test_tennivalolista_reszei_email_es_indok(tmp_path):
+    f = Futtato(tmp_path, {"1.4": {"szandek": "nem_tudom", "megjegyzes": "x"},
+                           "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                                   "adatok": {"programok": [{"program": "csevegő", "cel": "levelek"}]}},
+                           "E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x", "adatok": {
+                               "program": "csevegő", "csomag": "egyedi", "hozzaferes": "vallalati_szerzodes"}},
+                           "E1/4.3": {"szandek": "valasz", "megjegyzes": "x",
+                                      "adatok": {"a vállalati szerződés": "atadando"}}})
+    f.v.iroda_email = "iroda@example.com"
+    f.amig(lambda k: k.lepes.tipus != "lezaras")
+    f.ugy.ugyfel_jogi_kerdesei.append(__import__("asszisztens.adatmodell", fromlist=["JogiKerdes"]).JogiKerdes(
+        "Kell-e szabályzat?"))
+    szoveg = f.v.tennivalolista_szovege(f.ugy)
+    for resz in ("**Megválaszolandó kérdések**", "*Általános*", "**Elküldendő iratok** (e-mailben: **iroda@example.com**",
+                 "- csevegő – a vállalati szerződés. *A feltételei nem nyilvánosak",
+                 "**Az ügyvédnek feltett kérdései**", "„Kell-e szabályzat?”",
+                 "e-mailben küldje el az ügyvédnek (**iroda@example.com**)"):
+        assert resz in szoveg, resz
+    f.v.iroda_email = None
+    assert "[e-mail-cím]" not in f.v.tennivalolista_szovege(f.ugy) and "()" not in f.v.tennivalolista_szovege(f.ugy)
+
+
+def test_osszefoglaloban_bemutatkozas_valosaghuseg_pontositas(tmp_path):
+    f = Futtato(tmp_path, {
+        "2.4": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
+                "adatok": {"programok": [{"program": "Tidio", "cel": "válaszol a honlapon"}]}},
+        "E1/3.9.0": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+        "E1/3.10.0": {"szandek": "valasz", "ertek": ["kep"], "megjegyzes": "x"},
+        "E1/3.3": {"szandek": "valasz", "ertek": ["nyilvanos"], "megjegyzes": "x"},
+        "E1/3.5": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
+    valaszok = {"E1/3.9.1": "Azt írja: a cég virtuális asszisztense vagyok", "E1/3.10.1": "rajzolt hatású",
+                "E1/3.5/pont": "kit hívnak be interjúra"}
+    for _ in range(300):
+        k = f.kerdes()
+        if k.lepes.tipus == "osszefoglalo":
+            break
+        f.mond(valaszok.get(k.lepes.kulcs, "a válaszom"))
+    o = f.v.osszefoglalo(f.ugy)
+    assert "igen (bemutatkozás: „Azt írja: a cég virtuális asszisztense vagyok”)" in o
+    assert "kép (valósághűség: „rajzolt hatású”)" in o
+    assert "Döntés emberekről: igen (kit hívnak be interjúra)" in o

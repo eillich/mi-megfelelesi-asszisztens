@@ -49,6 +49,7 @@ ALKERDES_AZONOSITO = {
     ("2.E", "Program és előfizetés"): "2.E.1",
     ("2.E", "Fejlesztő és alapmodell"): "2.E.2",
     ("2.E", "Szállító"): "2.E.3",
+    ("2.E", "Az előfizetés kezdete"): "2.E.4",
 }
 
 # egy szakasz azonosító kulcsai; ha csak ezek vannak, a szakasz üres
@@ -75,6 +76,13 @@ SZOVEG_AZONOSITOK = [
     "lezaras_megerositese",
     "tennivalolista_atadasa",
     "tennivalolista_ures",
+    "irat_indok_szallitoi_szerzodes",
+    "irat_indok_termekleiras",
+    "irat_indok_fejlesztes",
+    "irat_indok_vallalati",
+    "irat_indok_ugyfel_dokumentacio",
+    "irat_indok_megkereses",
+    "irat_indok_intezkedes",
     "potlas_belepes",
     "potlas_lezart_valasz_javitasa",
     "potlas_vege",

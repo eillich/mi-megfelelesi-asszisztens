@@ -1,8 +1,8 @@
-# Az asszisztens kérdései (v15, 2026. november 7.) – 0–5. modul
+# Az asszisztens kérdései (v16, 2026. november 8.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
-**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén). A v12 a negyedik élő próba (ELO-4) nyomán Éva döntését vezeti át (2026-11-07): a 2.1 a területkérdések után, „a felírtakon túl” kérdésként hangzik el. A v13 ugyanezen próba nyomán (Éva döntése, 2026-11-07): az 5. lépés tartalomkészítő felhasználásnál levezetett értéket kap, a megerősítés fölött a kérdés is megjelenik. A v14 a zárás és a pótlás javításait vezeti át (Éva döntése, 2026-11-07). A v15 a 4.1 új pontosító mondatát (Éva döntése, 2026-11-07).
+**Állapot:** a 0–2. modul Éva jóváhagyásával végleges (2026-10-31; a 2. modul a 2.9-es felvetéssel együtt). A 3. modul A részét (közös szabályok, 1–5. lépés) Éva a négy felvetéssel együtt jóváhagyta (2026-10-31). A B részt (6–11. lépés, rövid út, tervezett esetek, átvezetés) Éva a felvetésekkel és a 6. lépés módosításával jóváhagyta (2026-10-31). A 4. modult Éva jóváhagyta (2026-10-31), a 2.E módosításával együtt (a pontos program és előfizetési csomag, a fejlesztő és az alapmodell minden esetben). Az 5. modult Éva jóváhagyta (2026-10-31), a tanácsadás formájára vonatkozó új kérdéssel (5.2). A kérdésbank ezzel teljes (0–5. modul). A v8 Éva kipróbálása (2026-11-01) nyomán készült, Éva jóváhagyásával: nyelvhelyességi javítások, a 2.4 és a 2.6 eldöntendő kérdés lett (a 2.6 a III. melléklet 4. pontjához igazítva), új esetnyitó szövegek (tervezett esethez is), semleges példák az 1.6-ban. A v9 Éva két döntését vezeti át (2026-11-01): a 3.8 bizonytalan esetben elmarad (rövid út), és szabványos előfizetésnél a 4.3 nem kéri a szállítói szerződést (lásd a Felvetések és döntések rész végén). A v12 a negyedik élő próba (ELO-4) nyomán Éva döntését vezeti át (2026-11-07): a 2.1 a területkérdések után, „a felírtakon túl” kérdésként hangzik el. A v13 ugyanezen próba nyomán (Éva döntése, 2026-11-07): az 5. lépés tartalomkészítő felhasználásnál levezetett értéket kap, a megerősítés fölött a kérdés is megjelenik. A v14 a zárás és a pótlás javításait vezeti át (Éva döntése, 2026-11-07). A v15 a 4.1 új pontosító mondatát (Éva döntése, 2026-11-07). A v16 (Éva döntései, 2026-11-08): az előfizetés kezdete (2.E), ismert szolgáltatónál nincs iratkérés, az iratok indoka és az iroda e-mail-címe a tennivalólistán.
 
 ## Alapszabályok (Éva döntései, 2026-10-31)
 
@@ -183,6 +183,15 @@ Cél: a teljes esetlista (egy eset = egy program egy felhasználási célra), m�
 - **Feltétel:** csak ha a program vagy a csomag nevéből nem derül ki (a „ChatGPT Business” például magában hordozza a szállítót).
 - **Ha nem érti:** „Ki árulja vagy ki készítette a programot? Elég a cég neve.”
 - **Tipp:** „A szerződésből, a számlából vagy a rendszergazdától tudhatja meg.”
+
+**Az előfizetés kezdete** (Éva döntése, 2026-11-08)
+- **Mezőkulcs:** `elofizetes_kezdete` (szó szerint)
+- **Kérdés:** „Pontosan mióta használják ezt a programot ezzel az előfizetéssel?”
+- **Feltétel:** szabványos előfizetésnél (ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés), vagy ha a hozzáférés módja nem ismert; ismeretlen programnál elmarad. Ugyanannál a programnál egyszer.
+- **Ha nem érti:** „Arra a napra gondolok, amikor a cég ezzel a csomaggal elkezdte használni a programot. A számlán vagy a fiók adatainál általában látszik.”
+- **Pontosítás:** ha a válasz nem pontos dátum (például „pár éve”, „tavaly”): „Meg tudja mondani a pontos dátumot? Ha most nem, később is pótolhatja.” Ha a dátum ezután sem pontos, a közelítő válasz megmarad, és a kérdés a tennivalólistára kerül.
+- **Tipp:** „A számlákból, a program fiókbeállításainál, vagy attól a kollégától tudhatja meg, aki az előfizetést intézi.”
+- **Indok:** ismert szolgáltatónál az ügyvéd a nyilvános feltételeket maga keresi meg, ehhez tudnia kell, mikortól melyik változat vonatkozott a cégre (Éva döntése: pontos időpont kell, de utóbb is pótolható).
 
 ### 2.2–2.9 Területenkénti kérdések
 
@@ -467,7 +476,7 @@ Cél: a korábbi MI-megfelelési intézkedések (`korabbi_intezkedes`) és azokn
 
 ### Közös szabályok a 4. modulban
 
-- **Csak MI-rendeleti jelentőségű irat (az alapszabály szerint).** Az asszisztens csak olyan iratot kér, amelyből az ügyvéd a szerepet, a rendeltetést vagy a meglévő intézkedést ismeri meg. A szabványos előfizetések (ingyenes, egyéni, üzleti csomag) feltételeit nem kéri: a csomagot a 2.E pontosan rögzíti, a feltételei nyilvánosak. Az egyedi vállalati szerződést (`vallalati_szerzodes`) viszont elkéri (Éva döntése, 2026-10-31). Szabványos előfizetésnél (2.E: ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés) a szállítói szerződést akkor sem kéri, ha a program emberekről elemzést készít, döntést befolyásol, vagy a cég nevén fut; ilyenkor csak a termékleírást vagy használati útmutatót (Éva döntése, 2026-11-01: „ne kérje”).
+- **Csak MI-rendeleti jelentőségű irat (az alapszabály szerint).** Az asszisztens csak olyan iratot kér, amelyből az ügyvéd a szerepet, a rendeltetést vagy a meglévő intézkedést ismeri meg. A szabványos előfizetések (ingyenes, egyéni, üzleti csomag) feltételeit nem kéri: a csomagot a 2.E pontosan rögzíti, a feltételei nyilvánosak. Az egyedi vállalati szerződést (`vallalati_szerzodes`) viszont elkéri (Éva döntése, 2026-10-31). Szabványos előfizetésnél (2.E: ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés) a szállítói szerződést akkor sem kéri, ha a program emberekről elemzést készít, döntést befolyásol, vagy a cég nevén fut; ilyenkor csak a termékleírást vagy használati útmutatót (Éva döntése, 2026-11-01: „ne kérje”). Ismert szolgáltatónál (ha a szállító a program nevéből kiderül, például OpenAI, Anthropic, Google, Microsoft) szabványos előfizetésnél ezt sem kéri, mert nyilvános; az ügyvéd a munkaanyagban feljegyzést kap, hogy a dokumentációt maga keresi meg, az előfizetés kezdetétől (Éva döntése, 2026-11-08).
 - **Egy kérdés egy iratfajtára.** Az asszisztens programonként egy kérdésben sorolja fel az iratfajtákat. Minden megnevezett irat állapotot kap: megvan → `atadando`; nincs → `nincs`; nem tudom → `nem_tudja` (a tennivalólistára kerül, tippel).
 - **Ami már elhangzott, azt nem kérdezi újra.** Ha az ügyfél egy iratot korábban említett (az 1.1-ben vagy a mélyítésben), az asszisztens megerősítő mondattal rögzíti: „Úgy jegyeztem fel, hogy a(z) [irat] megvan. Elküldené ezt is az ügyvédnek?”
 - **Ha az ügyfél csatolni akarja:** „Itt nem tudok iratot fogadni. A végén összeírom, mit érdemes elküldeni, és e-mailben küldheti el az ügyvédnek.”
@@ -500,7 +509,7 @@ Programonként egy kérdés, csak az alábbi esetekben. Ha egy esetre több felt
 | saját fejlesztés vagy megbízott fejlesztő munkája | „A(z) [program] fejlesztéséről van-e írásos megállapodás a fejlesztővel? Megvannak-e annak a szolgáltatónak a feltételei vagy a vele kötött szerződés, amelynek a mesterséges intelligenciájára a program épül? Ha a programot az ügyfeleiknek is adják, megvan-e a velük kötött szerződés?” | szolgáltatói szerep, a felelősség megosztása (25. cikk) |
 | egyedi vállalati szerződés (2.E: `vallalati_szerzodes`) | „A(z) [program] programra kötött vállalati szerződés megvan Önöknél?” | az egyedi feltételek nem nyilvánosak; a szerep és a felhasználás korlátai ebből derülnek ki |
 | a program a cég ügyfeleinek eladott termék vagy szolgáltatás része (2.5. terület) | „Van-e a termékükhöz leírás vagy dokumentáció, amelyet az ügyfeleik kapnak?” | a szolgáltatói tájékoztatás meglévő alapja (13. cikk, 50. cikk) |
-| a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), és szabványos előfizetéssel érik el (2.E: ingyenes fiók, egyéni vagy a cég által fizetett üzleti előfizetés) | „A(z) [program] programhoz megvan-e a szállító termékleírása vagy használati útmutatója?” | a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1)); a szabványos csomag feltételei nyilvánosak |
+| a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), szabványos előfizetéssel érik el (2.E: ingyenes fiók, egyéni vagy a cég által fizetett üzleti előfizetés), és a szállító nem ismert szolgáltató (2026-11-08) | „A(z) [program] programhoz megvan-e a szállító termékleírása vagy használati útmutatója?” | a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1)); a szabványos csomag feltételei nyilvánosak |
 
 - **Válaszlehetőségek:** iratonként: megvan / nincs / nem tudom.
 - **Ha nem érti:** „Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.”
@@ -585,15 +594,38 @@ Rögzített keret. A tartalmat az asszisztens a mentett mezőkből tölti ki, eg
 > Köszönöm a válaszait, a felmérést lezártam.
 >
 > **Ami még hátravan:**
-> [A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok.]
+> [A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok; az ügyvédnek feltett kérdések.]
 >
-> A hiányzó válaszokat itt pótolhatja: lépjen be újra, és csak ezeket a kérdéseket teszem fel. Az iratokat e-mailben küldje el az ügyvédnek, a tárgyban ezzel az ügyszámmal: [ügyszám].
+> A hiányzó válaszokat itt pótolhatja: lépjen be újra, és csak ezeket a kérdéseket teszem fel. Az iratokat e-mailben küldje el az ügyvédnek ([e-mail-cím]), a tárgyban ezzel az ügyszámmal: [ügyszám].
 >
 > A hozzáférése a mai naptól, illetve az utolsó pótlástól számított 7. napon szűnik meg (a mai állapot szerint: [dátum]). Az ügyvéd átnézi az anyagot, és időpontot egyeztet Önnel a tanácsadásra.
 
 - **Ha a tennivalólista üres:**
   > Köszönöm a válaszait, a felmérést lezártam. Nincs további teendője. Az ügyvéd átnézi az anyagot, és időpontot egyeztet Önnel a tanácsadásra.
 - A tennivalólista szerkezete: `claude/kimenetek.md` (v7), 1. pont. A tippek a kérdésbank rögzített szövegei.
+- **A tennivalólista részei** (Éva döntése, 2026-11-08): *Megválaszolandó kérdések* esetenként csoportosítva (a program és a cél alcímként; ami nem esethez tartozik, „Általános” alatt); *Elküldendő iratok* (a rész elején az e-mail-cím és az ügyszám), mindegyiknél az alábbi indokkal; *Nézzen utána, létezik-e*, tippel; *Az ügyvédnek feltett kérdései* (a tanácsadáson választ kap rájuk). Az [e-mail-cím] az iroda beállításaiból jön; ha nincs beállítva, a zárójeles rész elmarad.
+- **Miért kérjük – az iratok indoka a tennivalólistán** (Éva döntése, 2026-11-08):
+
+  **A szállítóval kötött szerződés**
+  > Ebből látszik, mire és milyen feltételekkel használhatják a programot.
+
+  **A szállító termékleírása vagy használati útmutatója**
+  > Ebből derül ki, mire szánta a program készítője.
+
+  **A fejlesztési megállapodás, az alapmodell szolgáltatójának feltételei, az ügyfelekkel kötött szerződés**
+  > Ebből derül ki, ki miért felel a program működéséért.
+
+  **A vállalati szerződés**
+  > A feltételei nem nyilvánosak, ezért az ügyvédnek látnia kell.
+
+  **A termék leírása az ügyfeleknek**
+  > Ebből látszik, mit tudnak meg az ügyfeleik a programról.
+
+  **A megkeresés oka szerinti irat (kérdőív, szerződés, kódex)**
+  > Ebből látszik, pontosan mit kérnek Önöktől.
+
+  **Egy korábbi intézkedés irata (például szabályzat)**
+  > Ebből látszik, mit tettek már, és erre lehet építeni.
 
 ### 5.6 Pótlás (a zárás után)
 
@@ -695,3 +727,8 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   3. *Részleges válasz a 2.E-re* (3c) és *a 2.E egy tétel ugyanannál a programnál* (3d).
   4. *Az összefoglaló* (3e): a cégformánál az ügyfél saját szava; az ismeretlen csomag „(csomag: még utánanéz)”; technikai jelölések nélkül; az összefoglaló javítása nem ellentmondás.
 - **A v15 módosítása – pontosítás a puszta igen után (Éva döntése, 2026-11-07: „A B legyen! Igen, jóváhagyom a mondatot.”):** a 4.1 és a 3.9.1 Igen/Nem gyorsválasz-gombot kap. Ha a válasz csak igen, részletek nélkül, a 4.1-nél új rögzített mondat jön: „Mit tettek pontosan?”; a 3.9.1-nél a meglévő pontosítás: „Emlékszik, mit mond vagy ír pontosan az elején?”. *Ügyfél:* egy kattintás és egy rövid kérdés. *Ügyvéd:* az intézkedés tartalma és a bemutatkozó szöveg nem vész el. Ugyanezzel a verzióval: ha az ügyfél másodszor sem érti a kérdést, vagy nincs magyarázat, „nem tudom” állapottal rögzül és továbblép (Éva döntése, 2026-11-07: „Most tedd be!”); *Ügyfél:* nem kerül körbe; *Ügyvéd:* a munkaanyagban látja, melyik kérdést nem értette; *Dolgozat:* mérhető, melyik kérdés érthetetlen.
+- **A v16 módosításai – a zárás kimenetei (Éva döntései, 2026-11-08):**
+  1. *Az előfizetés kezdete (2.E).* Éva: „Abban maradtunk, hogy ha ismert szolgáltatóról van szó, pl. Anthropic, Open AI, nem kérünk dokumentációt, mert az iratok nyilvánosan elérhetőek. Viszont nem tudjuk, hogy mikor fizettek elő, így azt sem, hogy mikori iratokat kell az ügyvédnek keresnie.” Az új kérdés szövege Évától: „Pontosan mióta használják ezt a programot ezzel az előfizetéssel?”; „Ide pontos időpont kell, de utóbb is pótolhatja.” A magyarázat, a pontosítás és a tipp szövege Claude javaslata.
+  2. *Ismert szolgáltatónál a 4.3.6 is elmarad* (Éva döntése: „a)”); az ügyvéd a munkaanyagban feljegyzést kap.
+  3. *Az iroda e-mail-címe* a tennivalólistán és a zárásban (Éva: „az ügyvéd e-mail címét meg kell adni és tájékoztatni kell az ügyfelet, hogy e-mailben küldje meg a szükséges iratokat”); a cím beállításból jön, a kódtárban és a tesztekben kitalált cím.
+  4. *A tennivalólista teljes szerkezete* (a kimenetek 1. pontja szerint) és *az iratok indoka* (Éva: „1-6. jóváhagyom”). *Az összefoglalóban* a bemutatkozás (3.9.1), a valósághűség (3.10.1) és a pontosítások válasza is megjelenik.
