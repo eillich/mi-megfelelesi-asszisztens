@@ -55,10 +55,20 @@ st.set_page_config(page_title="MI-megfelelési asszisztens", page_icon="⚖️",
 
 # --- állapot -----------------------------------------------------------------------------
 
+def beallitas(nev: str) -> str | None:
+    """Beállítás a Streamlit titkos beállításaiból vagy környezeti változóból (nem a kódban)."""
+    try:
+        ertek = st.secrets.get(nev)
+    except Exception:  # nincs secrets.toml
+        ertek = None
+    return ertek or os.environ.get(nev) or None
+
+
 @st.cache_resource
 def rendszer() -> tuple[Munkamenetkezelo, Vezerlo]:
     kezelo = Munkamenetkezelo(JsonTarolo(ADATMAPPA))
-    return kezelo, Vezerlo(kezelo)
+    # az iroda e-mail-címe a tennivalólistán (Éva döntése, 2026-11-08): beállításból, a kódtárban nincs cím
+    return kezelo, Vezerlo(kezelo, iroda_email=beallitas("IRODA_EMAIL"))
 
 
 kezelo, vezerlo = rendszer()
@@ -77,11 +87,7 @@ ss.setdefault("ertelmezo", None)
 
 def api_kulcs() -> str | None:
     """Az API-kulcs a Streamlit titkos beállításaiból vagy környezeti változóból; soha nem a kódban."""
-    try:
-        kulcs_ = st.secrets.get("ANTHROPIC_API_KEY")
-    except Exception:  # nincs secrets.toml
-        kulcs_ = None
-    return kulcs_ or os.environ.get("ANTHROPIC_API_KEY") or None
+    return beallitas("ANTHROPIC_API_KEY")
 
 
 CLAUDE = f"Claude API ({MODELL})"

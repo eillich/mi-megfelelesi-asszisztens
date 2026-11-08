@@ -574,7 +574,7 @@ def test_zaras_tennivalolista_es_potlas(kornyezet):
     assert [t.tipus for t in v.tennivalok(ugy)] == ["irat_kuldendo"]
     # az elküldendő irat még hátravan: nem „Nincs további teendője”
     assert "Nincs további teendője." not in f.uzenetek[-1]
-    assert "Elküldendő irat: csevegő: a vállalati szerződés" in f.uzenetek[-1]
+    assert "- csevegő – a vállalati szerződés. *A feltételei nem nyilvánosak, ezért az ügyvédnek látnia kell.*" in f.uzenetek[-1]
     assert ugy.munkamenet.munkamenet_allapota == "lezarva"
 
 

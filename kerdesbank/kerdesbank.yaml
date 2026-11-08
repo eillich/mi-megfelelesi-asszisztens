@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v15, 2026. november 7.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v16, 2026. november 8.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -155,6 +155,18 @@ kerdesek:
   feltetel: csak ha a program vagy a csomag nevéből nem derül ki (a „ChatGPT Business” például magában hordozza a szállítót).
   ha_nem_erti: Ki árulja vagy ki készítette a programot? Elég a cég neve.
   tipp: A szerződésből, a számlából vagy a rendszergazdától tudhatja meg.
+- id: 2.E.4
+  modul: 2
+  szakasz: 2.E
+  cim: Az előfizetés kezdete
+  mezokulcs:
+  - elofizetes_kezdete
+  mezokulcs_leiras: '`elofizetes_kezdete` (szó szerint)'
+  kerdes: Pontosan mióta használják ezt a programot ezzel az előfizetéssel?
+  feltetel: szabványos előfizetésnél (ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés), vagy ha a hozzáférés módja nem ismert; ismeretlen programnál elmarad. Ugyanannál a programnál egyszer.
+  ha_nem_erti: Arra a napra gondolok, amikor a cég ezzel a csomaggal elkezdte használni a programot. A számlán vagy a fiók adatainál általában látszik.
+  pontositas: 'ha a válasz nem pontos dátum (például „pár éve”, „tavaly”): „Meg tudja mondani a pontos dátumot? Ha most nem, később is pótolhatja.” Ha a dátum ezután sem pontos, a közelítő válasz megmarad, és a kérdés a tennivalólistára kerül.'
+  tipp: A számlákból, a program fiókbeállításainál, vagy attól a kollégától tudhatja meg, aki az előfizetést intézi.
 - id: '2.2'
   modul: 2
   szakasz: 2.2_2_2_9_területenkénti_kérdések
@@ -610,7 +622,7 @@ kerdesek:
   mezokulcs:
   - dokumentumok
   kerdes: A(z) [program] programhoz megvan-e a szállító termékleírása vagy használati útmutatója?
-  feltetel: 'a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), és szabványos előfizetéssel érik el (2.E: ingyenes fiók, egyéni vagy a cég által fizetett üzleti előfizetés)'
+  feltetel: 'a program emberekről elemzést készít vagy döntést befolyásol (4. vagy 5. lépés), szabványos előfizetéssel érik el (2.E: ingyenes fiók, egyéni vagy a cég által fizetett üzleti előfizetés), és a szállító nem ismert szolgáltató (2026-11-08)'
   indok: a rendeltetésből derül ki a besorolás; az alkalmazó a használati utasítás szerint köteles használni (26. cikk (1)); a szabványos csomag feltételei nyilvánosak
   valaszlehetosegek: 'iratonként: megvan / nincs / nem tudom.'
   ha_nem_erti: Például a szolgáltatóval kötött előfizetési szerződés, vagy egy útmutató, amelyet a szállító küldött, illetve a honlapján elérhető.
@@ -832,12 +844,12 @@ szovegek:
     **Ami még hátravan:**
 
 
-    [A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok.]
+    [A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok; az ügyvédnek feltett kérdések.]
 
 
 
 
-    A hiányzó válaszokat itt pótolhatja: lépjen be újra, és csak ezeket a kérdéseket teszem fel. Az iratokat e-mailben küldje el az ügyvédnek, a tárgyban ezzel az ügyszámmal: [ügyszám].
+    A hiányzó válaszokat itt pótolhatja: lépjen be újra, és csak ezeket a kérdéseket teszem fel. Az iratokat e-mailben küldje el az ügyvédnek ([e-mail-cím]), a tárgyban ezzel az ügyszámmal: [ügyszám].
 
 
 
@@ -850,6 +862,55 @@ szovegek:
   szakasz: '5.5'
   cimke: 5.5 A tennivalólista átadása és búcsú
   szoveg: 'Köszönöm a válaszait, a felmérést lezártam. Nincs további teendője. Az ügyvéd átnézi az anyagot, és időpontot egyeztet Önnel a tanácsadásra.
+
+    '
+- id: irat_indok_szallitoi_szerzodes
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből látszik, mire és milyen feltételekkel használhatják a programot.
+
+    '
+- id: irat_indok_termekleiras
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből derül ki, mire szánta a program készítője.
+
+    '
+- id: irat_indok_fejlesztes
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből derül ki, ki miért felel a program működéséért.
+
+    '
+- id: irat_indok_vallalati
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'A feltételei nem nyilvánosak, ezért az ügyvédnek látnia kell.
+
+    '
+- id: irat_indok_ugyfel_dokumentacio
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből látszik, mit tudnak meg az ügyfeleik a programról.
+
+    '
+- id: irat_indok_megkereses
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből látszik, pontosan mit kérnek Önöktől.
+
+    '
+- id: irat_indok_intezkedes
+  modul: 5
+  szakasz: '5.5'
+  cimke: 5.5 A tennivalólista átadása és búcsú
+  szoveg: 'Ebből látszik, mit tettek már, és erre lehet építeni.
 
     '
 - id: potlas_belepes
@@ -1074,7 +1135,8 @@ szabalyok:
   cim: Közös szabályok a 4. modulban
   tetelek:
   - cim: ''
-    szoveg: '**Csak MI-rendeleti jelentőségű irat (az alapszabály szerint).** Az asszisztens csak olyan iratot kér, amelyből az ügyvéd a szerepet, a rendeltetést vagy a meglévő intézkedést ismeri meg. A szabványos előfizetések (ingyenes, egyéni, üzleti csomag) feltételeit nem kéri: a csomagot a 2.E pontosan rögzíti, a feltételei nyilvánosak. Az egyedi vállalati szerződést (`vallalati_szerzodes`) viszont elkéri (Éva döntése, 2026-10-31). Szabványos előfizetésnél (2.E: ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés) a szállítói szerződést akkor sem kéri, ha a program emberekről elemzést készít, döntést befolyásol, vagy a cég nevén fut; ilyenkor csak a termékleírást vagy használati útmutatót (Éva döntése, 2026-11-01: „ne kérje”).'
+    szoveg: '**Csak MI-rendeleti jelentőségű irat (az alapszabály szerint).** Az asszisztens csak olyan iratot kér, amelyből az ügyvéd a szerepet, a rendeltetést vagy a meglévő intézkedést ismeri meg. A szabványos előfizetések (ingyenes, egyéni, üzleti csomag) feltételeit nem kéri: a csomagot a 2.E pontosan rögzíti, a feltételei nyilvánosak. Az egyedi vállalati szerződést (`vallalati_szerzodes`) viszont elkéri (Éva döntése, 2026-10-31). Szabványos előfizetésnél (2.E: ingyenes fiók, egyéni előfizetés, a cég által fizetett üzleti előfizetés) a szállítói szerződést akkor sem kéri, ha a program emberekről elemzést készít, döntést befolyásol, vagy a cég nevén fut; ilyenkor csak a termékleírást vagy használati útmutatót (Éva döntése, 2026-11-01: „ne kérje”). Ismert szolgáltatónál (ha a szállító a program nevéből kiderül, például OpenAI, Anthropic, Google, Microsoft) szabványos előfizetésnél ezt sem kéri, mert nyilvános; az ügyvéd a munkaanyagban feljegyzést kap, hogy a dokumentációt maga keresi
+      meg, az előfizetés kezdetétől (Éva döntése, 2026-11-08).'
   - cim: ''
     szoveg: '**Egy kérdés egy iratfajtára.** Az asszisztens programonként egy kérdésben sorolja fel az iratfajtákat. Minden megnevezett irat állapotot kap: megvan → `atadando`; nincs → `nincs`; nem tudom → `nem_tudja` (a tennivalólistára kerül, tippel).'
   - cim: ''
@@ -1148,6 +1210,18 @@ szabalyok:
     szoveg: ''
   - cim: ''
     szoveg: 'A tennivalólista szerkezete: `claude/kimenetek.md` (v7), 1. pont. A tippek a kérdésbank rögzített szövegei.'
+  - cim: ''
+    szoveg: '**A tennivalólista részei** (Éva döntése, 2026-11-08): *Megválaszolandó kérdések* esetenként csoportosítva (a program és a cél alcímként; ami nem esethez tartozik, „Általános” alatt); *Elküldendő iratok* (a rész elején az e-mail-cím és az ügyszám), mindegyiknél az alábbi indokkal; *Nézzen utána, létezik-e*, tippel; *Az ügyvédnek feltett kérdései* (a tanácsadáson választ kap rájuk). Az [e-mail-cím] az iroda beállításaiból jön; ha nincs beállítva, a zárójeles rész elmarad.'
+  - cim: ''
+    szoveg: '**Miért kérjük – az iratok indoka a tennivalólistán** (Éva döntése, 2026-11-08):'
+  leiras:
+  - '**A szállítóval kötött szerződés**'
+  - '**A szállító termékleírása vagy használati útmutatója**'
+  - '**A fejlesztési megállapodás, az alapmodell szolgáltatójának feltételei, az ügyfelekkel kötött szerződés**'
+  - '**A vállalati szerződés**'
+  - '**A termék leírása az ügyfeleknek**'
+  - '**A megkeresés oka szerinti irat (kérdőív, szerződés, kódex)**'
+  - '**Egy korábbi intézkedés irata (például szabályzat)**'
 - id: '5.6'
   modul: 5
   szakasz: '5.6'

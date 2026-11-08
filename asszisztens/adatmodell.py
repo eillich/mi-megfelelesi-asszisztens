@@ -44,6 +44,7 @@ ESET_MEZOK: dict[str, tuple[str, ...] | None] = {
     "hozzaferes_modja": ("ingyenes_fiok", "egyeni_elofizetes", "ceges_elofizetes", "vallalati_szerzodes",
                          "mas_szoftverbe_epitett", "sajat_fejlesztes_api"),
     "elofizetesi_konstrukcio": None,
+    "elofizetes_kezdete": None,   # Éva döntése, 2026-11-08 (2.E)
     "fejleszto": None,
     "alapmodell_szolgaltato": None,
     # B. Felhasználás

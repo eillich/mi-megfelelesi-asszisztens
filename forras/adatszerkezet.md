@@ -1,10 +1,12 @@
-# Közös adatszerkezet (v12, 2026. október 31.)
+# Közös adatszerkezet (v13, 2026. november 8.)
 
 Ezt az adatszerkezetet használja az asszisztens (4. projekt) és a dokumentumgenerátor (3. projekt). Az ügyfél tennivalólistája és az ügyvédi munkaanyag is ebből készül.
 
 Két szint: a **vállalkozás** (szülőrekord, egy ügyhöz tartozik) és az **MI-használati esetek**, amelyek az ügyhöz kapcsolódnak.
 
-Változás a v11-hez képest (Éva döntése, 2026-10-31, az 5. modul jóváhagyásakor): új szülőrekord-mező: `tanacsadas_formaja` (online / szemelyes / mindegy); megjelenik az összefoglalóban és az ügyvédi munkaanyag fejlécében.
+Változás a v12-höz képest (Éva döntése, 2026-11-08): új esetmező: `elofizetes_kezdete` (az előfizetés kezdete, szó szerint). Indok: ismert szolgáltatónál az ügyvéd a nyilvános feltételeket maga keresi meg, és tudnia kell, mikortól melyik változat vonatkozott a cégre.
+
+Korábbi változás (v11 → v12, Éva döntése, 2026-10-31, az 5. modul jóváhagyásakor): új szülőrekord-mező: `tanacsadas_formaja` (online / szemelyes / mindegy); megjelenik az összefoglalóban és az ügyvédi munkaanyag fejlécében.
 
 Korábbi változás (v10 → v11, Éva döntése, 2026-10-31, a 4. modul kérdéseinek jóváhagyásakor): új esetmezők: `elofizetesi_konstrukcio` (a pontos csomag, szó szerint), `fejleszto` és `alapmodell_szolgaltato` (saját vagy megbízott fejlesztésnél); a `hozzaferes_modja` új értékei: `egyeni_elofizetes`, `vallalati_szerzodes`. Indok, Éva szavaival: „A megfelelőséghez pontosan tudnunk kell, hogy mit használnak, azt is ha saját fejlesztés vagy külső szereplő van.”
 
@@ -97,6 +99,7 @@ Egy eset egy eszköz egy felhasználási célra. Ha ugyanazt az eszközt két c�
 | | `eszkoz_szallitoja` | szabad szöveg |
 | | `hozzaferes_modja` | ingyenes_fiok / egyeni_elofizetes / ceges_elofizetes / vallalati_szerzodes / mas_szoftverbe_epitett / sajat_fejlesztes_api |
 | | `elofizetesi_konstrukcio` | a használt szolgáltatás és csomag pontos neve, szó szerint (pl. üzleti vagy vállalati csomag, API); „nem tudom” válasza a tennivalólistára kerül |
+| | `elofizetes_kezdete` | szabványos előfizetésnél: pontosan mióta használják a programot ezzel az előfizetéssel, szó szerint; ha nem pontos dátum vagy „nem tudom”, a tennivalólistára kerül (a közelítő válasz megmarad) |
 | | `fejleszto` | feltételes (saját vagy megbízott fejlesztésnél): saját munkatárs vagy külső cég, megnevezéssel |
 | | `alapmodell_szolgaltato` | feltételes (saját vagy megbízott fejlesztésnél): melyik szolgáltató MI-modelljére épül, milyen hozzáféréssel (API, vállalati szerződés) |
 | B. Felhasználás | `felhasznalasi_cel` | az ügyfél szavaival |

@@ -104,7 +104,7 @@ TERVEZETT_MAGYARAZAT = {"3.T.1": "3.1", "3.T.2": "3.2", "3.T.3": "3.7"}
 MEZO_KERDES = {
     "vallalkozas_formaja": "1.2", "letszam_sav": "1.3", "arbevetel_sav": "1.4", "kapcsolt_vallalkozas": "1.5",
     "korabbi_intezkedes": "4.1", "eszkoz_szallitoja": "2.E.3", "hozzaferes_modja": "2.E.1",
-    "elofizetesi_konstrukcio": "2.E.1", "fejleszto": "2.E.2", "alapmodell_szolgaltato": "2.E.2",
+    "elofizetesi_konstrukcio": "2.E.1", "elofizetes_kezdete": "2.E.4", "fejleszto": "2.E.2", "alapmodell_szolgaltato": "2.E.2",
     "felhasznalasi_cel": "3.1", "felhasznalok": "3.2", "kimenet_felhasznalasa": "3.3", "elemzes_alapja": "3.4.1",
     "szemelyekrol_szolo_dontes": "3.5", "emberi_ellenorzes": "3.6", "erintett_szemelyek": "3.7",
     "sajat_nev_alatt": "3.8", "kozvetlen_interakcio": "3.9.0", "generalt_tartalom": "3.10.0",
@@ -150,6 +150,9 @@ TENYEK: tuple[Teny, ...] = (
     Teny("jel_4", "eset",
          "A program értekezletet, hívást, beszélgetést rögzít, vagy emberekről szóló adatokkal dolgozik (1–3. lépés)",
          "elhangzik-e a 4.0 nyitó kérdés (ha az eset nem a 2.6–2.8 területről jött)", "a 4.0 elhangzik"),
+    Teny("kezdete_pontos", "eset",
+         "Az előfizetés kezdete pontos dátum (2.E)",
+         "a közelítő válasz a tennivalólistára kerül-e", "a válasz pontosnak számít"),
     Teny("cel_tartalomkeszites", "eset",
          "A felhasználási cél konkrét tartalomkészítés, emberekről szóló döntés nem merül fel (1. lépés)",
          "elmarad-e az 5. lépés (levezetett „nem”), ha az eset nem a 2.6–2.8 területről jött, és a 4.0 elmaradt "
@@ -282,14 +285,17 @@ def cimke(mezo: str, kod: Any) -> str:
 # ---------------------------------------------------------------------------
 
 class Vezerlo:
-    def __init__(self, kezelo: Munkamenetkezelo, bank: Kerdesbank | None = None):
+    def __init__(self, kezelo: Munkamenetkezelo, bank: Kerdesbank | None = None, iroda_email: str | None = None):
         self.kezelo = kezelo
         self.bank = bank or betolt()
+        self.iroda_email = iroda_email   # az iroda e-mail-címe (beállításból; Éva döntése, 2026-11-08)
+        self._most: datetime | None = None
 
     # --- nyilvános felület ------------------------------------------------------
 
     def kovetkezo(self, ugy: Ugy, most: datetime) -> Lepes:
         """A következő megválaszolandó lépés. A rövid út levezetett értékeit közben rögzíti."""
+        self._most = most
         if not self.kezelo.hozzaferes_ervenyes(ugy, most.date()):
             return Lepes("hozzaferes", "nincs_hozzaferes",
                          szoveg=f"A hozzáférés megszűnt ({magyar_datum(ugy.munkamenet.hozzaferes_megszunese)}).")
@@ -423,6 +429,10 @@ class Vezerlo:
             if ugy.ertelmezes.get(f"{e}/szallito_a_nevbol") is not True and not ismeretlen:
                 # ismeretlen programnál, amíg a neve nem ismert, a szállító-kérdés elmarad (Éva döntése, 2026-11-06)
                 yield self._kerdes_lepes("2.E.3", "eszkoz_szallitoja", tipus="szabad", eset=eset)
+            hozzaferes = eset.mezok["hozzaferes_modja"]
+            if not ismeretlen and (hozzaferes.ertek in self.SZABVANYOS_ELOFIZETES or hozzaferes.allapot == "nem_tudja"):
+                # az előfizetés kezdete: mikortól melyik nyilvános feltétel vonatkozott rá (Éva döntése, 2026-11-08)
+                yield self._kerdes_lepes("2.E.4", "elofizetes_kezdete", tipus="szabad", eset=eset)
 
     def _ugyanaz_a_program(self, ugy: Ugy, eset: Eset) -> Eset | None:
         nev = (eset.mezok["eszkoz_neve"].ertek or "").strip().casefold()
@@ -440,8 +450,8 @@ class Vezerlo:
         kulcs = f"{eset.eset_id}/2.E.1"
         if kulcs in ugy.lepesek:
             return
-        for mezo in ("elofizetesi_konstrukcio", "hozzaferes_modja", "fejleszto", "alapmodell_szolgaltato",
-                     "eszkoz_szallitoja"):
+        for mezo in ("elofizetesi_konstrukcio", "elofizetes_kezdete", "hozzaferes_modja", "fejleszto",
+                     "alapmodell_szolgaltato", "eszkoz_szallitoja"):
             forras = elozo.mezok[mezo]
             if forras.allapot != "nem_kerdeztuk":
                 eset.mezok[mezo] = Mezo(forras.ertek, f"[ugyanaz a program, lásd {elozo.eset_id}] "
@@ -678,6 +688,19 @@ class Vezerlo:
     # Éva döntése (2026-11-01, 13. pont): szabványos előfizetésnél nincs szállítói szerződés kérés
     SZABVANYOS_ELOFIZETES = {"ingyenes_fiok", "egyeni_elofizetes", "ceges_elofizetes"}
 
+    def ismert_szolgaltato_feljegyzes(self, ugy: Ugy, eset: Eset) -> str | None:
+        """Az ügyvédnek: ismert szolgáltató szabványos csomagjánál a nyilvános dokumentációt ő keresi meg."""
+        m = eset.mezok
+        if (eset.hasznalat_allapota == "jelenlegi" and m["hozzaferes_modja"].ertek in self.SZABVANYOS_ELOFIZETES
+                and ugy.ertelmezes.get(f"{eset.eset_id}/szallito_a_nevbol") is True):
+            kezdet = m["elofizetes_kezdete"]
+            mikortol = (kezdet.ugyfel_valasza or "").strip() if kezdet.allapot != "nem_kerdeztuk" else ""
+            return (f"Ismert szolgáltató, szabványos előfizetés ({m['elofizetesi_konstrukcio'].ertek or 'csomag: nem ismert'}): "
+                    f"a nyilvános feltételeket és dokumentációt az ügyvéd keresi meg"
+                    + (f", az előfizetés kezdetétől: {mikortol}" + (" (nem pontos)" if kezdet.allapot == "nem_tudja" else "")
+                       if mikortol else "") + ".")
+        return None
+
     def _eset_iratai(self, ugy: Ugy, eset: Eset) -> Lepes | None:
         m = eset.mezok
         e = eset.eset_id
@@ -686,7 +709,16 @@ class Vezerlo:
         if (self._rekord(ugy, f"{e}/3.4.0").get("ertek") == "igen"
                 or ugy.ertelmezes.get(f"{e}/elemzest_mar_elmondta") is True
                 or m["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben")):
-            teljesul.append("4.3.6" if szabvanyos else "4.3.1")
+            if not szabvanyos:
+                teljesul.append("4.3.1")
+            elif ugy.ertelmezes.get(f"{e}/szallito_a_nevbol") is not True:
+                teljesul.append("4.3.6")
+            elif f"{e}/4.3/ismert" not in ugy.lepesek and self._most is not None:
+                # ismert szolgáltató, szabványos előfizetés: nincs iratkérés, a dokumentáció nyilvános; az ügyvéd
+                # maga keresi meg az előfizetés kezdetétől (Éva döntése, 2026-11-08); feljegyzés a munkaanyaghoz
+                self.kezelo.lepes(ugy, f"{e}/4.3/ismert", {
+                    "kerdes_id": "4.3", "eset_id": e, "allapot": "levezetve", "modul": 4,
+                    "megjegyzes": self.ismert_szolgaltato_feljegyzes(ugy, eset)}, self._most)
         if not szabvanyos and (m["sajat_nev_alatt"].ertek in ("ceg_neven", "mindketto")
                                or m["sajat_nev_alatt"].allapot == "nem_tudja"):
             teljesul.append("4.3.2")
@@ -821,6 +853,11 @@ class Vezerlo:
         ertek = valasz.ertek
         if lepes.tipus == "szabad" and ertek is None:
             ertek = valasz.szoveg
+        if lepes.mezo == "elofizetes_kezdete" and ugy.ertelmezes.get(f"{lepes.eset_id}/kezdete_pontos") is False:
+            # nem pontos dátum: a közelítő válasz megmarad, a kérdés a tennivalólistára kerül (Éva, 2026-11-08)
+            self.kezelo.valasz(ugy, lepes.mezo, None, valasz.szoveg, most, lepes.eset_id, "nem_tudja",
+                               lepes.kerdes_id)
+            return "nem_tudja"
         self.kezelo.valasz(ugy, lepes.mezo, ertek, valasz.szoveg, most, lepes.eset_id, "megvalaszolt",
                            lepes.kerdes_id)
         return "megvalaszolt"
@@ -1019,7 +1056,8 @@ class Vezerlo:
                 atadas = self.bank.szoveg("tennivalolista_atadasa").szoveg
                 fejlec = "**Ami még hátravan:**"
                 kuldes = next(m for m in atadas.split("\n") if m.startswith("A hiányzó válaszokat"))
-                kuldes = kuldes[kuldes.index("Az iratokat"):].replace("[ügyszám]", ugy.ugy_azonosito)
+                kuldes = self._email_beillesztese(kuldes[kuldes.index("Az iratokat"):]).replace(
+                    "[ügyszám]", ugy.ugy_azonosito)
                 return Lepes("vege", "vege", szoveg=f"{fejlec}\n\n{self._lista(ugy, osszes)}\n\n{kuldes}")
             return Lepes(belepes, "potlas_belepes", nem_tudom=False,
                          szoveg=self.bank.szoveg("potlas_belepes").szoveg.replace("[n]", str(len(nyitott))),
@@ -1146,7 +1184,18 @@ class Vezerlo:
         elif lepes.mezo:
             mezok = ugy.eset(lepes.eset_id).mezok if lepes.eset_id else ugy.mezok
             regi = mezok[lepes.mezo]
-            if regi.allapot == "nem_tudja":
+            if lepes.mezo == "elofizetes_kezdete" and regi.allapot == "nem_tudja":
+                # a közelítő válasz is megmarad; ha most sem pontos dátum, a listán marad (Éva, 2026-11-08)
+                pontos = not valasz.nem_tudja and ugy.ertelmezes.get(f"{lepes.eset_id}/kezdete_pontos") is not False
+                szoveg = f"{regi.ugyfel_valasza or ''} | [pótlás 2.E.4] {valasz.szoveg or 'nem tudom'}".strip(" |")
+                self.kezelo.valasz(ugy, lepes.mezo, valasz.szoveg if pontos else None, szoveg, most, lepes.eset_id,
+                                   "megvalaszolt" if pontos else "nem_tudja", "2.E.4")
+                allapot = "megvalaszolt" if pontos else "nem_tudja"
+                for tars in lepes.extra.get("tarsak", []):
+                    ugy.eset(tars).mezok["elofizetes_kezdete"] = Mezo(
+                        mezok["elofizetes_kezdete"].ertek, f"[ugyanaz a program, lásd {lepes.eset_id}] {szoveg}",
+                        mezok["elofizetes_kezdete"].allapot)
+            elif regi.allapot == "nem_tudja":
                 if valasz.nem_tudja:
                     self.kezelo.nem_tudja(ugy, lepes.mezo, valasz.szoveg or "nem tudom", most, lepes.eset_id)
                 else:
@@ -1267,7 +1316,8 @@ class Vezerlo:
         elso: dict[tuple, Tennivalo] = {}
         maradt = []
         for t in tetelek:
-            if t.tipus == "kerdes" and t.lepes_tipus in ("esetfelvetel", "fejleszto") and t.eset_id:
+            if t.tipus == "kerdes" and t.eset_id and (t.lepes_tipus in ("esetfelvetel", "fejleszto")
+                                                      or t.mezo == "elofizetes_kezdete"):
                 k = (t.kerdes_id, self._program(ugy, t.eset_id).strip().casefold(), tuple(t.hianyzo))
                 if k in elso:
                     elso[k].tarsak.append(t.eset_id)
@@ -1284,13 +1334,17 @@ class Vezerlo:
         tetelek = self.tennivalok(ugy)
         if not tetelek:
             return self.bank.szoveg("tennivalolista_ures").szoveg
-        lista = self._lista(ugy, tetelek)
-        return (self.bank.szoveg("tennivalolista_atadasa").szoveg
-                .replace("[A tennivalólista: megválaszolandó kérdések programonként, „kitől tudhatja meg” tippel; "
-                         "átadandó iratok, mindegyiknél egy sor arról, miért kérjük; a „nézzen utána, létezik-e” iratok.]",
-                         lista)
+        lista = self._lista(ugy, tetelek, jogi_kerdesek=True)
+        szoveg = re.sub(r"\[A tennivalólista:[^\]]*\]", lambda _: lista, self.bank.szoveg("tennivalolista_atadasa").szoveg)
+        return (self._email_beillesztese(szoveg)
                 .replace("[ügyszám]", ugy.ugy_azonosito)
                 .replace("[dátum]", magyar_datum(ugy.munkamenet.hozzaferes_megszunese)))
+
+    def _email_beillesztese(self, szoveg: str) -> str:
+        """Az [e-mail-cím] helyére az iroda címe; ha nincs beállítva, a zárójeles rész elmarad."""
+        if self.iroda_email:
+            return szoveg.replace("[e-mail-cím]", f"**{self.iroda_email}**")
+        return szoveg.replace(" ([e-mail-cím])", "")
 
     def potlas_vege_szovege(self, ugy: Ugy) -> str:
         sablon = self.bank.szoveg("potlas_vege").szoveg
@@ -1301,29 +1355,90 @@ class Vezerlo:
         if nyitott:
             # a lista után nem áll külön pont (ELO-4: „. .”); a hozzáférés mondata új bekezdés
             koztes = maradt.strip().replace("[frissített lista].", "[frissített lista]").replace(
-                "[frissített lista]", "\n" + self._lista(ugy, nyitott) + "\n\n")
+                "[frissített lista]", "\n\n" + self._lista(ugy, nyitott) + "\n\n").replace(": \n\n", ":\n\n")
             return (eleje.strip() + " " + koztes + hozzaferes.strip()).replace(
                 "[dátum]", magyar_datum(ugy.munkamenet.hozzaferes_megszunese))
         koztes = nem_maradt_mondat.strip() + "."
         return (eleje.strip() + " " + koztes + " " + hozzaferes.strip()).replace(
             "[dátum]", magyar_datum(ugy.munkamenet.hozzaferes_megszunese))
 
-    def _lista(self, ugy: Ugy, tetelek: list[Tennivalo]) -> str:
-        sorok = []
+    def _lista(self, ugy: Ugy, tetelek: list[Tennivalo], jogi_kerdesek: bool = False) -> str:
+        """A tennivalólista részei (kimenetek 1. pont; Éva döntése, 2026-11-08): kérdések esetenként, elküldendő
+        iratok indokkal és az iroda címével, „nézzen utána”, az ügyvédnek feltett kérdések."""
+        reszek = []
         kerdesek = [t for t in tetelek if t.tipus == "kerdes"]
         if kerdesek:
+            csoportok: dict[str | None, list[Tennivalo]] = {}
             for t in kerdesek:
-                elotag = f"**{self._program(ugy, t.eset_id)}:** " if t.eset_id else ""
-                sorok.append(f"- {elotag}{t.szoveg}" + (f"\n  *Tipp: {t.tipp}*" if t.tipp else ""))
-        for t in tetelek:
-            if t.tipus == "irat_kuldendo":
-                elotag = f"{self._program(ugy, t.eset_id)}: " if t.eset_id else ""
-                sorok.append(f"- Elküldendő irat: {elotag}{t.irat}")
-        for t in tetelek:
-            if t.tipus == "irat_letezik":
-                elotag = f"{self._program(ugy, t.eset_id)}: " if t.eset_id else ""
-                sorok.append(f"- Nézzen utána, létezik-e: {elotag}{t.irat}" + (f"\n  *Tipp: {t.tipp}*" if t.tipp else ""))
-        return "\n".join(sorok)
+                csoportok.setdefault(t.eset_id, []).append(t)
+            sorrend = [None] + [e.eset_id for e in self.esetek_sorrendje(ugy)]
+            blokk = ["**Megválaszolandó kérdések**"]
+            for eset_id in sorted(csoportok, key=lambda x: sorrend.index(x) if x in sorrend else len(sorrend)):
+                blokk.append(f"*{self._csoport_cim(ugy, eset_id, csoportok[eset_id])}*")
+                blokk.append("\n".join(f"- {t.szoveg}" + (f"\n  *Tipp: {t.tipp}*" if t.tipp else "")
+                                       for t in csoportok[eset_id]))
+            reszek.append("\n\n".join(blokk))
+        kuldendo = [t for t in tetelek if t.tipus == "irat_kuldendo"]
+        if kuldendo:
+            fej = "**Elküldendő iratok**"
+            if self.iroda_email:
+                fej += f" (e-mailben: **{self.iroda_email}**, a tárgyban: {ugy.ugy_azonosito})"
+            sorok = [f"- {self._irat_neve(ugy, t)}." + (f" *{ind}*" if (ind := self._irat_indoka(t)) else "")
+                     for t in kuldendo]
+            reszek.append(fej + "\n\n" + "\n".join(sorok))
+        letezik = [t for t in tetelek if t.tipus == "irat_letezik"]
+        if letezik:
+            sorok = [f"- {self._irat_neve(ugy, t)}." + (f"\n  *Tipp: {t.tipp}*" if t.tipp else "") for t in letezik]
+            reszek.append("**Nézzen utána, létezik-e**\n\n" + "\n".join(sorok))
+        if jogi_kerdesek and ugy.ugyfel_jogi_kerdesei:
+            sorok = [f"- „{k.kerdes}”" for k in ugy.ugyfel_jogi_kerdesei]
+            reszek.append("**Az ügyvédnek feltett kérdései** (a tanácsadáson választ kap rájuk)\n\n" + "\n".join(sorok))
+        return "\n\n".join(reszek)
+
+    def _csoport_cim(self, ugy: Ugy, eset_id: str | None, tetelek: list[Tennivalo]) -> str:
+        if eset_id is None:
+            return "Általános"
+        program = self._program(ugy, eset_id)
+        if any(t.tarsak for t in tetelek) and all(t.kerdes_id.startswith("2.E") for t in tetelek):
+            return program    # ugyanannak a programnak több esete: csak a program neve
+        cel = self._mezo_szovege("felhasznalasi_cel", ugy.eset(eset_id).mezok["felhasznalasi_cel"])
+        if ugy.eset(eset_id).hasznalat_allapota == "tervezett":
+            return f"Tervezett: {cel}" if cel not in ("–", "") else "Tervezett bevezetés"
+        return f"{program} – {cel}" if cel not in ("–", "", "(még utánanéz)") else program
+
+    def _irat_neve(self, ugy: Ugy, t: Tennivalo) -> str:
+        nev = t.irat[0].upper() + t.irat[1:] if t.irat else ""
+        return f"{self._program(ugy, t.eset_id)} – {t.irat}" if t.eset_id else nev
+
+    IRAT_INDOK = (("szállítóval kötött szerződés", "irat_indok_szallitoi_szerzodes"),
+                  ("termékleírása vagy használati útmutatója", "irat_indok_termekleiras"),
+                  ("fejlesztővel", "irat_indok_fejlesztes"), ("alapmodell", "irat_indok_fejlesztes"),
+                  ("ügyfeleikkel kötött", "irat_indok_fejlesztes"),
+                  ("vállalati szerződés", "irat_indok_vallalati"),
+                  ("termék leírása vagy dokumentációja", "irat_indok_ugyfel_dokumentacio"))
+
+    def _irat_indoka(self, t: Tennivalo) -> str | None:
+        """Az irat egysoros indoka a kérdésbankból (Éva döntése, 2026-11-08)."""
+        if t.kerdes_id == "4.2":
+            azon = "irat_indok_megkereses"
+        elif (t.kerdes_id or "").startswith("4.1"):
+            azon = "irat_indok_intezkedes"
+        else:
+            azon = next((a for minta, a in self.IRAT_INDOK if minta in (t.irat or "")), None)
+        return self.bank.szoveg(azon).szoveg.strip() if azon else None
+
+    RESZLET_NEVEK = {"3.9.1": "bemutatkozás", "3.10.1": "valósághűség"}
+
+    def _pontositasok(self, ugyfel_valasza: str, cimke_szoveg: str) -> list[str]:
+        """A zárt mező szó szerinti válaszához fűzött kiegészítések („… | [3.5] kit hívnak be”)."""
+        reszek = []
+        for kid, szoveg in re.findall(r" \| \[(?:pótlás )?([0-9][0-9.E]*)\] ([^|]+)", ugyfel_valasza):
+            szoveg = olvashato(szoveg).strip()
+            if not szoveg or puszta_igen(szoveg) or szoveg.casefold() in ("nem", "nem tudom", cimke_szoveg.casefold()):
+                continue
+            nev = self.RESZLET_NEVEK.get(kid)
+            reszek.append(f"{nev}: „{szoveg}”" if nev else szoveg)
+        return reszek
 
     def _mezo_szovege(self, mezo: str, m: Mezo) -> str:
         if m.allapot == "nem_tudja":
@@ -1332,6 +1447,10 @@ class Vezerlo:
             return "–"
         if mezo in CIMKEK:
             szoveg = cimke(mezo, m.ertek)
+            reszletek = self._pontositasok(m.ugyfel_valasza or "", szoveg)
+            if reszletek:
+                # a pontosítás, a bemutatkozás (3.9.1) és a valósághűség (3.10.1) is látszik (Éva, 2026-11-08)
+                szoveg += f" ({'; '.join(reszletek)})"
         elif isinstance(m.ertek, str) and m.ertek.strip():
             szoveg = olvashato(m.ertek)   # a 3.1-nél a rövid cél, egyébként a szó szerinti válasz
         else:

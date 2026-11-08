@@ -56,6 +56,7 @@ Az API-kulcs beállítása (csak a tulajdonos végezheti, a kulcs soha nem kerü
 
 1. platform.claude.com → Settings → API keys → **Create key**; lehetőleg egy külön munkaterületen (pl. „Szakdolgozat”), hogy a költség elkülönüljön.
 2. share.streamlit.io → az alkalmazás sorában **⋮ → Settings → Secrets**, és ide egy sorban: `ANTHROPIC_API_KEY = "…a kulcs…"` → **Save**. Az alkalmazás újraindul.
+   - Az iroda e-mail-címe (a tennivalólistán és a zárásban) ugyanide, külön sorba: `IRODA_EMAIL = "iroda@example.com"`. A kipróbáláshoz kitalált cím; valódi cím ne kerüljön a kódtárba. Ha nincs megadva, a szöveg cím nélkül jelenik meg.
 
 ## Ami még nincs
 
