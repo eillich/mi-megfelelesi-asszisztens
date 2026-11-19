@@ -190,6 +190,9 @@ TENYEK: tuple[Teny, ...] = (
          "A célból nyilvánvaló, kiket érint (levél → ügyfelek; hirdetés → nyilvánosság)",
          "a 7. lépés levezetett értéket kap", "a 7. lépés elhangzik",
          ertekek=tuple((c, k) for c, k in CIMKEK["erintett_szemelyek"][1]), tobbes=True),
+    Teny("cel_konkret", "eset",
+         "A 2. modulban megadott cél konkrét feladat (például levélírás, hirdetésképek, webshop-chat), nem általános",
+         "a 3.1 elmarad, a 2. modul célja marad (Éva döntése, 2026-11-19)", "a 3.1 elhangzik vagy megerősítés"),
     Teny("nyilvanos_felulet", "eset",
          "A program nyilvános felületen magától válaszol kívülállóknak (webes chat, gépi hang a telefonban)",
          "a 2., 3., 7. és 9. lépés levezetett értéket kap (bárki használja, nyilvános, közvetlen kapcsolat)",
@@ -590,6 +593,12 @@ class Vezerlo:
         # Éva döntései (2026-11-19, ELO-6 után): programonként csak a cél, és ami a célból nem nyilvánvaló.
         # Kihúzva: 3.2, 3.3, 3.4.0–3.4.3, 3.5, 3.6, 3.8, 3.11 és a 3.7, 3.9.1 pontosítója. Emberekről szóló
         # döntést és automatizálást két általános kérdés kérdez a mélyítés után (3.12, 3.13).
+        if (teny("cel_konkret") is True and mezok["felhasznalasi_cel"].allapot == "megvalaszolt"
+                and f"{e}/3.1" not in ugy.lepesek and self._most is not None):
+            # a 2. modulban elhangzott konkrét cél marad, nincs kérdés és megerősítés (Éva döntése, 2026-11-19)
+            self.kezelo.lepes(ugy, f"{e}/3.1", {"kerdes_id": "3.1", "eset_id": e, "mezo": "felhasznalasi_cel",
+                                                "allapot": "levezetve"}, self._most)
+            ugy.beszelgetes.get("elore", {}).pop(f"{e}/felhasznalasi_cel", None)
         yield self._kerdes_lepes("3.1", "felhasznalasi_cel", tipus="szabad", eset=eset, extra=nyito)
         nyilvanos = teny("nyilvanos_felulet") is True
         if nyilvanos:
@@ -615,27 +624,29 @@ class Vezerlo:
         erintett_celbol = teny("erintettek_a_celbol") or (["ugyfelek", "nyilvanossag"] if nyilvanos else None)
         if erintett_celbol:
             self._celbol(ugy, eset, "3.7", "erintett_szemelyek", list(erintett_celbol), most)
-        yield self._kerdes_lepes("3.7", "erintett_szemelyek", eset=eset)
+        yield self._kerdes_lepes("3.7", "erintett_szemelyek", eset=eset, extra=nyito)
 
         # 9. lépés – közvetlen kapcsolat kívülállóval: csak ha a terület vagy a cél erre utal
         if nyilvanos:
             self._celbol(ugy, eset, "3.9.0", "kozvetlen_interakcio", "igen", most)
         elif not teruletek & {"2.4", "2.5"} and teny("magatol_kommunikal") is not True:
             self._levezetes(ugy, eset, "kozvetlen_interakcio", "nem", "1", 2, most)
-        yield self._kerdes_lepes("3.9.0", "kozvetlen_interakcio", eset=eset)
+        yield self._kerdes_lepes("3.9.0", "kozvetlen_interakcio", eset=eset, extra=nyito)
         if mezok["kozvetlen_interakcio"].ertek == "igen":
-            yield self._kerdes_lepes("3.9.1", "kozvetlen_interakcio", tipus="szabad", eset=eset, kulcs=f"{e}/3.9.1")
+            yield self._kerdes_lepes("3.9.1", "kozvetlen_interakcio", tipus="szabad", eset=eset, kulcs=f"{e}/3.9.1",
+                                     extra=nyito)
 
         # 10. lépés – készített tartalom
         fajta = teny("tartalom_fajtaja")
         if fajta:
             self._levezetes(ugy, eset, "generalt_tartalom", list(fajta), "1", 3, most)
         else:
-            yield self._kerdes_lepes("3.10.0", "generalt_tartalom", eset=eset)
+            yield self._kerdes_lepes("3.10.0", "generalt_tartalom", eset=eset, extra=nyito)
         tartalom = mezok["generalt_tartalom"].ertek or []
         # a valósághűség minden kép-, hang- és videókészítésnél, kivéve, ha a kimenet bizonyosan belső
         if set(tartalom) & {"kep", "hang", "video"} and kimenet != ["belso"]:
-            yield self._kerdes_lepes("3.10.1", "generalt_tartalom", tipus="szabad", eset=eset, kulcs=f"{e}/3.10.1")
+            yield self._kerdes_lepes("3.10.1", "generalt_tartalom", tipus="szabad", eset=eset, kulcs=f"{e}/3.10.1",
+                                     extra=nyito)
 
         # 11. lépés – személyes adat: kivezetve (Éva döntése, 2026-11-19). Bármely programba kerülhet
         # személyes adat és üzleti titok; a belső szabályzat és az ügyvéd kezeli, a munkaanyag jelzi.
@@ -738,8 +749,11 @@ class Vezerlo:
                 self.kezelo.lepes(ugy, f"{e}/4.3/ismert", {
                     "kerdes_id": "4.3", "eset_id": e, "allapot": "levezetve", "modul": 4,
                     "megjegyzes": self.ismert_szolgaltato_feljegyzes(ugy, eset)}, self._most)
-        if not szabvanyos and (m["sajat_nev_alatt"].ertek in ("ceg_neven", "mindketto")
-                               or m["sajat_nev_alatt"].allapot == "nem_tudja"):
+        if (not szabvanyos and (m["sajat_nev_alatt"].ertek in ("ceg_neven", "mindketto")
+                                or m["sajat_nev_alatt"].allapot == "nem_tudja")) \
+                or m["kozvetlen_interakcio"].ertek == "igen":
+            # kívülállókkal közvetlenül kommunikál, a szállító nem ismert: ki a szolgáltató, ki tájékoztat
+            # (50. cikk (1); Éva döntése, 2026-11-19)
             teljesul.append("4.3.2")
         if m["hozzaferes_modja"].ertek == "sajat_fejlesztes_api":
             teljesul.append("4.3.3")
@@ -787,7 +801,7 @@ class Vezerlo:
             magyarazat = self.bank.kerdes(TERVEZETT_MAGYARAZAT[kerdes_id]).ha_nem_erti
         return Lepes(kulcs or (f"{e}/{kerdes_id}" if e else kerdes_id), tipus, kerdes_id=kerdes_id, eset_id=e,
                      mezo=mezo, szoveg=szoveg, valaszok=CIMKEK[mezo][1] if tipus in ("zart", "tobbes") else [],
-                     magyarazat=magyarazat, extra=extra or {})
+                     magyarazat=magyarazat, extra=dict(extra or {}))
 
     def _igen_nem(self, kerdes_id: str, eset: Eset | None = None, ugy: Ugy | None = None) -> Lepes:
         k = self.bank.kerdes(kerdes_id)
@@ -821,7 +835,11 @@ class Vezerlo:
                          4: "atvezetes_4_modul", 5: "atvezetes_5_modul"}.get(modul)
             if atvezetes:
                 lepes.bevezeto.append(b.szoveg(atvezetes).szoveg)
-        if "eset_nyito" in lepes.extra and lepes.eset_id:
+        if "eset_nyito" in lepes.extra and lepes.eset_id and not any(
+                r.get("eset_id") == lepes.eset_id and r.get("modul") == 3 and r.get("allapot") != "levezetve"
+                for r in ugy.lepesek.values()):
+            # az eset első ténylegesen feltett kérdése elé (a 3.1 elmaradhat; Éva döntése, 2026-11-19)
+            lepes.extra["nyito_kiirva"] = True
             eset = ugy.eset(lepes.eset_id)
             if eset.hasznalat_allapota == "tervezett" and not any(
                     r.get("eset_id") and ugy.eset(r["eset_id"]).hasznalat_allapota == "tervezett"

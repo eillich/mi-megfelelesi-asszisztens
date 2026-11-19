@@ -81,7 +81,7 @@ class Beszelgetes:
     def _cimke(self, ugy: Ugy, lepes: Lepes) -> list[str]:
         """Programcímke a 2.E és a 3–4. modul esetkérdései fölött, hogy az ügyfél lássa, melyik programról van
         szó (Éva döntése, 2026-11-06). Felirat, nem kérdésbanki mondat; az esetnyitónál elmarad."""
-        if not lepes.eset_id or "eset_nyito" in lepes.extra:
+        if not lepes.eset_id or lepes.extra.get("nyito_kiirva"):
             return []
         e = ugy.eset(lepes.eset_id)
         program = (e.mezok["eszkoz_neve"].ertek or "").strip()

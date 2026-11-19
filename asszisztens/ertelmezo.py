@@ -35,6 +35,10 @@ VEZERLO_PONTOSITOI = {("1.1", 0), ("1.5", 0), ("3.4.1", 0), ("3.5", 0), ("3.6", 
 # A területi igen/nem kérdések és a 2.10: ha a válasz már programot vagy tervet nevez meg, a modell ezeket is
 # kinyeri, és a beszélgetés a következő (programfelvételi) lépésre átviszi (élő próba, 2026-11-06).
 PROGRAMOS_IGEN_NEM = set(TERULETEK) | {"2.10"}
+
+# A programfelvételnél programonként megadható tények (2. modul; Éva döntése, 2026-11-19)
+PROGRAM_TENYEK = ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban", "cel_konkret", "kimenet_a_celbol",
+                  "erintettek_a_celbol", "nyilvanos_felulet", "tartalom_fajtaja", "jel_4", "magatol_kommunikal")
 # a felhasználási cél lépései: a modell rövid célt ad (16. szabály, Éva döntése, 2026-11-07)
 ROVID_CEL_LEPESEK = {"3.1", "3.T.1"}
 
@@ -54,7 +58,7 @@ LEPES_TENYEI: dict[str, tuple[str, ...]] = {
     "2.E.1": ("szallito_a_nevbol",),
     "2.E.4": ("kezdete_pontos",),
     "3.1": ("jel_4", "elemzest_mar_elmondta", "magatol_kommunikal", "tartalom_fajtaja", "cel_tartalomkeszites",
-            "kimenet_a_celbol", "erintettek_a_celbol", "nyilvanos_felulet"),
+            "kimenet_a_celbol", "erintettek_a_celbol", "nyilvanos_felulet", "cel_konkret"),
     "3.2": ("jel_4", "elemzest_mar_elmondta", "kivulallo_hasznalja"),
     "3.3": ("jel_4", "elemzest_mar_elmondta", "csak_kesz_tartalom"),
     "3.4.0": ("rangsorol_pontoz",),
@@ -305,7 +309,9 @@ class Ertelmezo:
                               "  bevezetés kódjai: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["bevezetes_allapota"][1])]
                 else:
                     sorok.append("  adatok (ha a válasz már megnevez programot): programok [{program, cel, "
-                                 "meglevo_eset, emberekrol_2_modulban, kivulallohoz_jut_2_modulban}]")
+                                 "meglevo_eset, emberekrol_2_modulban, kivulallohoz_jut_2_modulban, cel_konkret, kimenet_a_celbol, "
+                                 "erintettek_a_celbol, nyilvanos_felulet, tartalom_fajtaja, jel_4, magatol_kommunikal}] "
+                                 "(22. szabály)")
                     sorok.append("  már felírt programok: " + self._felirt_programok(ugy))
         sorok += self._osszetett_leiras(ugy, lepes)
         pont = self.pontosito_kerdesek(lepes)
@@ -334,11 +340,33 @@ class Ertelmezo:
         sorok.append(f"  „{szoveg.strip()}”")
         return "\n".join(sorok)
 
+    @staticmethod
+    def _program_tenyei(p: dict) -> dict:
+        """A programfelvételnél programonként megadható tények (Éva döntése, 2026-11-19: ami a célból
+        nyilvánvaló, a mélyítésben nem kérdés); csak megengedett értékkel."""
+        ki = {}
+        for k in PROGRAM_TENYEK:
+            x = p.get(k)
+            t = TENY_KULCSOK[k]
+            jo = {v for _, v in t.ertekek}
+            if t.tobbes:
+                x = x if isinstance(x, list) else ([x] if x else [])
+                if x and all(y in jo for y in x):
+                    ki[k] = x
+            elif isinstance(x, bool) and x in jo:
+                ki[k] = x
+        return ki
+
     def _osszetett_leiras(self, ugy: Ugy, lepes: Lepes) -> list[str]:
         t = lepes.tipus
         if t == "programfelvetel":
-            return ["  adatok: programok [{program, cel, meglevo_eset, emberekrol_2_modulban, "
-                    "kivulallohoz_jut_2_modulban}], kesz", f"  már felírt programok: {self._felirt_programok(ugy)}"]
+            return ["  adatok: programok [{program, cel, meglevo_eset, emberekrol_2_modulban, kivulallohoz_jut_2_modulban, "
+                    "cel_konkret, kimenet_a_celbol, erintettek_a_celbol, nyilvanos_felulet, tartalom_fajtaja, jel_4, "
+                    "magatol_kommunikal}] (22. szabály), kesz",
+                    "  kódok: kimenet_a_celbol: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["kimenet_felhasznalasa"][1])
+                    + "; erintettek_a_celbol: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["erintett_szemelyek"][1])
+                    + "; tartalom_fajtaja: " + "; ".join(f"{c} → {k}" for c, k in CIMKEK["generalt_tartalom"][1]),
+                    f"  már felírt programok: {self._felirt_programok(ugy)}"]
         if t == "esetfelvetel":
             hianyzo = lepes.extra.get("hianyzo")
             return ["  adatok: program, csomag, hozzaferes (kód)",
@@ -577,8 +605,7 @@ class Ertelmezo:
                     raise ValueError(f"hiányzik a cél: {program}")
                 ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
                     "program": program, "cel": cel,
-                    "tenyek": {k: p.get(k) for k in ("emberekrol_2_modulban", "kivulallohoz_jut_2_modulban")
-                               if isinstance(p.get(k), bool)}}))
+                    "tenyek": self._program_tenyei(p)}))
             kesz = d.get("kesz") or nt or ertek == "nem"
             if nt and not ki_lista and not lepes.extra.get("felvett"):
                 # igen volt, de a programot nem tudja megnevezni: „ismeretlen program” eset (Éva döntése)

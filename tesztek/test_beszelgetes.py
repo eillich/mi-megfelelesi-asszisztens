@@ -1109,3 +1109,29 @@ def test_tervezett_eset_neve_nem_ismetlodik_ha_a_celban_van(tmp_path):
                                                  "cel": "hangalapú web asszisztens a webshopban"}, f.most, "2.10")
     szoveg = f.v._esetlista(f.ugy).szoveg
     assert "a webshopban (hangalapú" not in szoveg and eset.eset_id
+
+
+def test_konkret_celnal_a_3_1_elmarad_a_celbol_nyilvanvalo_sem_kerdes(tmp_path):
+    """Éva döntései (2026-11-19): levélíró program – a 2. modul célja konkrét, a kimenet, az érintettek és a tartalom
+    a célból nyilvánvaló, ezért a mélyítésben nincs kérdés."""
+    f = Futtato(tmp_path, {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {"programok": [
+        {"program": "ChatGPT", "cel": "levélírás", "cel_konkret": True, "kimenet_a_celbol": ["ugyfelnek"],
+         "erintettek_a_celbol": ["ugyfelek"], "tartalom_fajtaja": ["szoveg"], "jel_4": False,
+         "magatol_kommunikal": False}]}}})
+    f.amig(lambda k: "3.12" not in f.ugy.lepesek and k.lepes.kulcs != "3.12")
+    mely = [k for k in f.ugy.lepesek if k.startswith("E1/3.")]
+    assert all(f.ugy.lepesek[k].get("allapot") == "levezetve" for k in mely)
+    assert mely and "E1/3.1" in mely
+    assert f.ugy.eset("E1").mezok["felhasznalasi_cel"].ertek == "levélírás"
+
+
+def test_kozvetlenul_kommunikalo_ismeretlen_szallitonal_szerzodes(tmp_path):
+    from asszisztens.adatmodell import Mezo
+    f = Futtato(tmp_path)
+    eset = f.kezelo.uj_eset(f.ugy, "AI chat", "webshop chat", f.most, feltarasi_terulet="2.4")
+    eset.mezok["kozvetlen_interakcio"] = Mezo("igen", "igen", "megvalaszolt")
+    lepes = f.v._eset_iratai(f.ugy, eset)
+    assert lepes and "szerződés" in lepes.szoveg
+    f.kezelo.ertelmezes_beallitasa(f.ugy, f"{eset.eset_id}/szallito_a_nevbol", True)   # ismert szolgáltató
+    f.v._most = f.most
+    assert f.v._eset_iratai(f.ugy, eset) is None

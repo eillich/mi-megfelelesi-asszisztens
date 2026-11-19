@@ -783,3 +783,5 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   3. *Két általános kérdés* a mélyítés után (3.12 döntés emberekről, 3.13 automatizálás); igen válasznál az ügyvéd pontosít. A magyarázat és a tipp szövege Claude javaslata.
   4. *A valósághűség* (3.10.1) minden kép-, hang- és videókészítésnél elhangzik, kivéve, ha a kimenet bizonyosan belső.
   5. *A közvetlen kapcsolat* (3.9.0) csak a 2.4 és a 2.5 területnél, vagy ha a cél szerint a program magától kommunikál kívülállóval; egyébként levezetve nem.
+  6. *A cél kérdése (3.1)* csak akkor hangzik el, ha a 2. modulban megadott cél általános; konkrét célnál (például levélírás, hirdetésképek, webshop-chat) a 2. modul célja marad, megerősítés nélkül. A célból nyilvánvaló tényeket a modell már a programfelvételnél jelzi.
+  7. *Szállítói szerződés (4.3)* akkor is, ha a program kívülállókkal közvetlenül kommunikál, és a szállító nem ismert szolgáltató: ebből derül ki, ki a szolgáltató, és ki tájékoztat arról, hogy gép válaszol (50. cikk (1)).
