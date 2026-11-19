@@ -58,8 +58,30 @@ Az API-kulcs beállítása (csak a tulajdonos végezheti, a kulcs soha nem kerü
 2. share.streamlit.io → az alkalmazás sorában **⋮ → Settings → Secrets**, és ide egy sorban: `ANTHROPIC_API_KEY = "…a kulcs…"` → **Save**. Az alkalmazás újraindul.
    - Az iroda e-mail-címe (a tennivalólistán és a zárásban) ugyanide, külön sorba: `IRODA_EMAIL = "iroda@example.com"`. A kipróbáláshoz kitalált cím; valódi cím ne kerüljön a kódtárba. Ha nincs megadva, a szöveg cím nélkül jelenik meg.
 
+## Az „A” változat (egy nagy prompt) és összehasonlítás a „B”-vel
+
+Az „A” változatban a modell maga vezeti a beszélgetést (`forras/promptok/a_rendszerprompt.md`), ugyanazzal a kérdésbankkal és modellel, mint a „B”. A végén eszközhívással rögzít, és ugyanaz az összefoglaló, tennivalólista és ügyvédi munkaanyag készül. Nincs pótlás, visszalépés, megerősítés és gyorsválasz-gomb (a nyitás „Kezdhetjük” gombja kivételével). Csak a Claude API-val fut.
+
+**Élő kipróbálás**
+
+1. Tesztelői panel → **Felület és értelmező** → **Változat (új ügyhöz): A**. (A megkezdett ügy változata nem változik.)
+2. **Új tesztügy** (kitalált ügyszám és cégnév) → **Ügy létrehozása**. A panelen megjelenik: „Ez az ügy az „A” változat”.
+3. **Kezdhetjük**, majd beszélgetés gépeléssel, ugyanazzal a kitalált céggel és ugyanazokkal a válaszokkal, mint egy korábbi „B” próbán (pl. az ELO-7).
+4. A beszélgetés az 5.2 (a tanácsadás formája) után zárul: a modell rögzít, megjelenik az összefoglaló és a tennivalólista. Utána **Nézet: Ügyvédi munkaanyag**, és **Mentett adatok → Az ügy letöltése (JSON)**.
+
+**Mit hasonlítson össze a „B”-vel** (ugyanazon a kitalált ügyön)
+
+| Szempont | Hol látszik |
+|---|---|
+| A kérdések száma | „A”: a panel **A modell értelmezése** részében; „B”: a beszélgetés kérdései (a JSON `lepesek` része) |
+| Idő | „A”: ugyanott, percben; „B”: az első és az utolsó válasz időpontja |
+| Költség | a modellhívások száma és a tokenek ugyanott (bemenet, gyorsítótárból, kimenet); a díj a Console-ban is |
+| A munkaanyag teljessége | az esetek száma és helyessége; a „(még utánanéz)” és a hiányzó mezők; a jelzések; az iratok; a jogi kérdések |
+| Az ügyfél terhe | fölösleges, ismételt vagy összevont kérdések; érthetőség |
+| Szabálykövetés | adott-e jogi értékelést; kérdezett-e kivezetett dolgot (pl. felhasználók száma); kitalált-e adatot |
+| Hibák | a panel „Elvetve” sorai (érvénytelen kód vagy mező, amit a program nem rögzített) |
+
 ## Ami még nincs
 
-- Az „A” változat (egy nagy prompt), 4. mérföldkő második fele.
-- A teljes tennivalólista és az ügyvédi munkaanyag, a jelzések és a szerepjavaslat (5. mérföldkő).
-- Ügyvédi felület (6.), szimulált ügyfél és értékelés (7.), tartós tárolás és belépés (8.).
+- Az „A” változatban: pótlás, visszalépés, megerősítés, gyorsválasz-gombok, kulcs nélküli bemutató (fejlesztési irány).
+- Szimulált ügyfél és a 20 tesztesetes értékelés (fejlesztési irány), tartós tárolás és belépés (8.).

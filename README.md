@@ -18,7 +18,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 | 1 | A kérdésbank adatfájllá alakítása, szövegellenőrzéssel | kész |
 | 2 | Adatmodell és tárolás (mentés minden válasz után, lezáratlan munkamenet, munkanaptár) | kész |
 | 3 | Modell nélküli változat (a „B” változat vezérlése), kipróbálható Streamlit-felület | jóváhagyásra vár |
-| 4 | A modell bekötése („B”, majd „A” változat) | – |
+| 4 | A modell bekötése („B”, majd „A” változat) | „B” kész; „A” jóváhagyásra vár |
 | 5 | Kimenetek: tennivalólista, munkaanyag, jelzéskatalógus | – |
 | 6 | Ügyvédi felület | – |
 | 7 | Szimulált ügyfél és értékelés | – |
@@ -36,6 +36,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon és ug
 | `tesztek/` | automatikus ellenőrzések |
 | `dokumentacio/` | generált áttekintések; a kipróbálás leírása (`kiprobalas.md`) |
 | `app.py` | a Streamlit-felület (ügyfélnézet és tesztelői panel) |
+| `asszisztens/a_valtozat.py` | az „A” változat: egy nagy prompt (`forras/promptok/a_rendszerprompt.md`), záró eszközhívás |
 
 ## Használat
 

@@ -7,6 +7,8 @@ Két felület (a tesztelői panelen választható):
   (Claude API, ha a titkos beállításokban van `ANTHROPIC_API_KEY`), kulcs nélkül egy szabályalapú bemutató
   értelmező. Az ügyfélnek szóló minden mondat a kérdésbankból jön.
 - Űrlapok (3. mérföldkő): modell nélkül, a válaszlehetőségek űrlapon.
+- „A” változat (a panelen új ügyhöz választható): egy nagy prompt, a modell maga vezeti a beszélgetést, a végén
+  eszközhívással rögzít (`asszisztens/a_valtozat.py`); csak a Claude API-val.
 
 - Főoldal: amit az ügyfél lát. Minden kérdés a jóváhagyott kérdésbankból jön; a válaszlehetőségek
   gombok, „Nem tudom” és „Nem értem a kérdést” mindig van; minden válasz azonnal mentődik.
@@ -26,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from asszisztens.a_valtozat import ABeszelgetes, AnthropicBeszelgeto, statisztika, tennivalolista
 from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
 from asszisztens.bemutato_ertelmezo import bemutato_kliens
 from asszisztens.beszelgetes import Beszelgetes
@@ -87,6 +90,7 @@ ss.setdefault("esemenyek", [])
 ss.setdefault("felulet", "Beszélgetés")
 ss.setdefault("nezet", "Ügyfél")
 ss.setdefault("ertelmezo", None)
+ss.setdefault("valtozat", "B")      # az új ügyek változata; a megkezdett ügyé a mentett (Éva döntése, 2026-11-19)
 
 
 def api_kulcs() -> str | None:
@@ -102,6 +106,21 @@ BEMUTATO = "Bemutató értelmező (szabályalapú, kulcs nélkül)"
 def beszelgetes_rendszer(ertelmezo_neve: str) -> Beszelgetes:
     kliens = AnthropicKliens(api_kulcs()) if ertelmezo_neve == CLAUDE else bemutato_kliens()
     return Beszelgetes(vezerlo, Ertelmezo(vezerlo, kliens))
+
+
+@st.cache_resource
+def a_rendszer() -> ABeszelgetes:
+    """Az „A” változat (egy nagy prompt): csak a Claude API-val fut."""
+    return ABeszelgetes(vezerlo, AnthropicBeszelgeto(api_kulcs()))
+
+
+def ugy_valtozata(ugy) -> str:
+    """A megkezdett ügy változata nem változik: a mentett érték, vagy „B”, ha a „B” beszélgetés már elindult."""
+    if ugy.beszelgetes.get("valtozat"):
+        return ugy.beszelgetes["valtozat"]
+    if ugy.lepesek or ugy.beszelgetes.get("a_uzenetek") is None and ugy.modell_naplo:
+        return "B"
+    return ss.valtozat
 
 
 def most() -> datetime:
@@ -175,6 +194,11 @@ def tesztelo_panel():
         if ss.ertelmezo not in lehetosegek:
             ss.ertelmezo = lehetosegek[0]
         ss.ertelmezo = st.radio("Értelmező", lehetosegek, index=lehetosegek.index(ss.ertelmezo))
+        ss.valtozat = st.radio(
+            "Változat (új ügyhöz)", ["B", "A"], index=["B", "A"].index(ss.valtozat), horizontal=True,
+            help="B: a kód vezérli a kérdezést, a modell értelmez (modulonkénti lépések). "
+                 "A: egy nagy prompt, a modell maga vezeti a beszélgetést (csak Claude API-val, csak Beszélgetés "
+                 "felületen). A megkezdett ügy változata nem változik.")
         if not api_kulcs():
             st.caption("Nincs API-kulcs a titkos beállításokban, ezért csak a bemutató értelmező érhető el. "
                        "Ez rövid, egyértelmű válaszokat ért (gombok, „igen”, „nem tudom”, „ChatGPT – levélírásra”).")
@@ -213,7 +237,12 @@ def tesztelo_panel():
         if valtozott:
             st.rerun()
 
+    if ugy_valtozata(ugy) == "A":
+        sb.info(f"Ez az ügy az „A” változat (egy nagy prompt).")
     with sb.expander("A modell értelmezése"):
+        if ugy_valtozata(ugy) == "A":
+            s = statisztika(ugy)
+            st.markdown(f"- „A” változat: az asszisztens kérdései **{s['kerdesek']}**, időtartam **{s['perc']} perc**")
         hasznalat = [n.get("hasznalat") or {} for n in ugy.modell_naplo]
         st.markdown(f"- Hívások: **{len(ugy.modell_naplo)}**, ebből érvénytelen: "
                     f"{sum(not n['ervenyes'] for n in ugy.modell_naplo)}\n"
@@ -346,7 +375,8 @@ def ugyfelnezet():
 
     # lezárás után a tennivalólista lenyitható és letölthető (Éva döntése, 2026-11-08 és 11-19)
     if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
-        lista = vezerlo.tennivalolista_szovege(ugy)
+        lista = (tennivalolista(vezerlo, ugy) if ugy_valtozata(ugy) == "A"   # az „A”-ban nincs pótlás
+                 else vezerlo.tennivalolista_szovege(ugy))
         with st.expander("Tennivalólista", expanded=False):
             st.markdown(lista)
         st.download_button("A tennivalólista letöltése", lista, file_name=f"tennivalok_{ugy.ugy_azonosito}.md",
@@ -356,6 +386,12 @@ def ugyfelnezet():
         st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
         return
 
+    if ugy_valtozata(ugy) == "A":
+        if not api_kulcs():
+            st.warning("Az „A” változat csak a Claude API-val fut; nincs API-kulcs a titkos beállításokban.")
+            return
+        beszelgetes_nezet(ugy, a_rendszer())
+        return
     if ss.felulet == "Beszélgetés":
         beszelgetes_nezet(ugy)
         return
@@ -379,9 +415,11 @@ def ugyfelnezet():
                     st.rerun()
 
 
-def beszelgetes_nezet(ugy):
-    """4. mérföldkő: az ügyfél gépel vagy gyorsválasz-gombot nyom; a választ a modell értelmezi."""
-    b = beszelgetes_rendszer(ss.ertelmezo)
+def beszelgetes_nezet(ugy, b=None):
+    """4. mérföldkő: az ügyfél gépel vagy gyorsválasz-gombot nyom; a választ a modell értelmezi.
+    Az „A” változat (`b`: ABeszelgetes) ugyanezt a nézetet használja."""
+    a_valtozat = b is not None
+    b = b or beszelgetes_rendszer(ss.ertelmezo)
     f = b.kerdes(ugy, most())
     if f.lepes.tipus == "potlas_vege":
         # a pótlás vége egyszer, gomb nélkül jelenik meg, és a beszélgetés megáll (ELO-5: kétszer jelent meg)
@@ -414,7 +452,8 @@ def beszelgetes_nezet(ugy):
     beirt = st.chat_input("Írja be a válaszát…", key=kulcs("chat"))
     szoveg = valasztott or beirt
     if not szoveg:
-        jogi_kerdes_doboz(ugy, f.lepes)
+        if not a_valtozat:   # az „A”-ban a jogi kérdést a modell jegyzi fel a beszélgetésből
+            jogi_kerdes_doboz(ugy, f.lepes)
         return
     ss.naplo_hossz.setdefault(ss.ugy_id, []).append(len(naplo()))
     naplo().append(("assistant", "\n\n".join(f.uzenetek)))
@@ -433,7 +472,9 @@ def beszelgetes_nezet(ugy):
         naplo().append(("assistant", u))
     # a lezárás és a pótlás vége után a beszélgetés megáll; a pótlás az „Új belépés ügyfélként”-tel indul,
     # mintha az ügyfél később visszatérne (Éva döntése, 2026-11-07, 3a)
-    if f.lepes.tipus in ("lezaras", "potlas_vege") and uzenetek and (
+    if a_valtozat and ugy.munkamenet.munkamenet_allapota == "lezarva":
+        ss.befejezve = uzenetek[-1] if uzenetek else "lezárva"
+    elif f.lepes.tipus in ("lezaras", "potlas_vege") and uzenetek and (
             ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas")
             or vezerlo.kovetkezo(ugy, most()).tipus in ("vege", "nincs_hozzaferes")):
         ss.befejezve = uzenetek[-1]
