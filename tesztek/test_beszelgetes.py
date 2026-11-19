@@ -445,7 +445,7 @@ def test_a_2_modulban_elhangzott_cel_a_3_1_nel_megerosites(tmp_path):
     f.mond("A Copilot leveleket fogalmaz.")
     k = f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
     assert k.uzenetek[-1].endswith("Úgy jegyeztem fel, hogy „leveleket fogalmaz”. Jól értem?")
-    assert "Kezdjük ezzel: Copilot (leveleket fogalmaz). (1. az 1 közül.)" in k.uzenetek
+    assert "Kezdjük ezzel: Copilot (leveleket fogalmaz)." in k.uzenetek
 
 
 def test_a_kontextusban_a_megkereses_oka(tmp_path):
@@ -929,13 +929,14 @@ def test_ismeretlen_program_neve_kesobb_beirodik(tmp_path):
     assert f.ugy.eset(e.eset_id).mezok["eszkoz_neve"].ertek == "AI chat"
 
 
-def test_ismeretlen_programnal_az_iratkerdes_szovege(tmp_path):
+def test_ismeretlen_programnal_nincs_iratkeres(tmp_path):
+    """ELO-7 (Éva döntése, 2026-11-19): amíg a program neve nem ismert, iratot nem kérünk."""
     from asszisztens.adatmodell import Mezo
     f = Futtato(tmp_path)
     eset = f.kezelo.uj_eset(f.ugy, "ismeretlen program", "webshop chat", f.most, feltarasi_terulet="2.4")
     eset.mezok["sajat_nev_alatt"] = Mezo("ceg_neven", "a cég nevén", "megvalaszolt")
-    lepes = f.v._eset_iratai(f.ugy, eset)
-    assert lepes.szoveg.startswith("Ehhez a programhoz megvan-e") and "ismeretlen program program" not in lepes.szoveg
+    eset.mezok["kozvetlen_interakcio"] = Mezo("igen", "igen", "megvalaszolt")
+    assert f.v._eset_iratai(f.ugy, eset) is None
 
 
 def test_potlasban_nincs_ellentmondas_a_csomag_javitasi_keres(tmp_path):
@@ -1135,3 +1136,34 @@ def test_kozvetlenul_kommunikalo_ismeretlen_szallitonal_szerzodes(tmp_path):
     f.kezelo.ertelmezes_beallitasa(f.ugy, f"{eset.eset_id}/szallito_a_nevbol", True)   # ismert szolgáltató
     f.v._most = f.most
     assert f.v._eset_iratai(f.ugy, eset) is None
+
+
+# --- ELO-7 javításai (Éva döntései, 2026-11-19) -----------------------------------------------
+
+def test_elo7_eszkozhivas_nelkuli_valasznal_egyszer_automatikusan_ujraprobal(tmp_path):
+    f = Futtato(tmp_path)
+    eredeti = f.kliens.ertelmez
+    hivasok = {"n": 0}
+
+    def egyszer_hibas(rendszer, uzenet):
+        hivasok["n"] += 1
+        if hivasok["n"] == 1:
+            raise ValueError("a modell nem hívta meg az ertelmezes eszközt")
+        return eredeti(rendszer, uzenet)
+
+    f.kliens.ertelmez = egyszer_hibas
+    from asszisztens.vezerlo import Lepes
+    lepes = Lepes("2.3/programok", "programfelvetel", kerdes_id="2.3", szoveg="Melyik programmal, mire?")
+    e = f.b.e.ertelmez(f.ugy, lepes, "ChatGPT, hirdetésekhez")
+    assert e.ervenyes and hivasok["n"] == 2
+
+
+def test_elo7_programnev_nelkuli_rovid_valasz_a_teruleten_az_ugyfel_szavaival_kerul_fel(tmp_path):
+    f = Futtato(tmp_path, {"2.8/programok": {"szandek": "valasz", "megjegyzes": "csak az eredet",
+                                            "adatok": {"programok": []}}})
+    from asszisztens.vezerlo import Lepes
+    lepes = Lepes("2.8/programok", "programfelvetel", kerdes_id="2.8", szoveg="Melyik programmal, mire?")
+    e = f.b.e.ertelmez(f.ugy, lepes, "saját fejlesztés")
+    assert e.ervenyes
+    hozzaad = [v for v in e.valaszok if v.muvelet == "hozzaad"]
+    assert hozzaad and hozzaad[0].adatok["program"] == "saját fejlesztés" and hozzaad[0].adatok["cel"]

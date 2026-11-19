@@ -768,21 +768,21 @@ szovegek:
   modul: 3
   szakasz: 3.közös_szabályok_a_3_modulban
   cimke: 3.közös_szabályok_a_3_modulban
-  szoveg: 'Kezdjük ezzel: [program] ([cél]). ([n]. a [összesen] közül.)
+  szoveg: 'Kezdjük ezzel: [program] ([cél]).
 
     '
 - id: esetnyito_tovabbi
   modul: 3
   szakasz: 3.közös_szabályok_a_3_modulban
   cimke: 3.közös_szabályok_a_3_modulban
-  szoveg: 'Most nézzük ezt: [program] ([cél]). ([n]. a [összesen] közül.)
+  szoveg: 'Most nézzük ezt: [program] ([cél]).
 
     '
 - id: esetnyito_tervezett
   modul: 3
   szakasz: 3.közös_szabályok_a_3_modulban
   cimke: 3.közös_szabályok_a_3_modulban
-  szoveg: 'Most nézzük ezt a tervezett bevezetést: [cél]. ([n]. a [összesen] közül.)
+  szoveg: 'Most nézzük ezt a tervezett bevezetést: [cél].
 
     '
 - id: tervezett_esetek_bevezetes
@@ -1129,7 +1129,7 @@ szabalyok:
   leiras:
   - 'A további eseteknél:'
   - 'Tervezett esetnél (a program lehet, hogy még nincs kiválasztva):'
-  - A sorszám azért kell, hogy az ügyfél lássa, mennyi van még hátra.
+  - 'Sorszám nincs: sok programnál nincs mélyítő kérdés, ezért a számozás ugrálna (Éva döntése, 2026-11-19). Az „első” szöveg annál a programnál jelenik meg, amelyiknél először hangzik el kérdés.'
 - id: '3.4'
   modul: 3
   szakasz: '3.4'
