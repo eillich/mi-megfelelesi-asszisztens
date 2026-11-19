@@ -252,15 +252,15 @@ Cél: minden jelenlegi esetnél a felhasználás, az érintettek és a szerepjel
   3. Minden más jelenlegi eset.
   4. Tervezett esetek (rövidített mélyítés, B rész).
 - **Esetnyitó szöveg.** Az első esetnél:
-  > Kezdjük ezzel: [program] ([cél]). ([n]. a [összesen] közül.)
+  > Kezdjük ezzel: [program] ([cél]).
 
   A további eseteknél:
-  > Most nézzük ezt: [program] ([cél]). ([n]. a [összesen] közül.)
+  > Most nézzük ezt: [program] ([cél]).
 
   Tervezett esetnél (a program lehet, hogy még nincs kiválasztva):
-  > Most nézzük ezt a tervezett bevezetést: [cél]. ([n]. a [összesen] közül.)
+  > Most nézzük ezt a tervezett bevezetést: [cél].
 
-  A sorszám azért kell, hogy az ügyfél lássa, mennyi van még hátra.
+  Sorszám nincs: sok programnál nincs mélyítő kérdés, ezért a számozás ugrálna (Éva döntése, 2026-11-19). Az „első” szöveg annál a programnál jelenik meg, amelyiknél először hangzik el kérdés.
 - **Ami a 2. modulban már elhangzott, azt nem kérdezi újra.** Ha egy lépés válasza a 2. modulban már egyértelműen elhangzott, az asszisztens nem teszi fel a rögzített kérdést. Helyette egy mondatban megerősítteti: „Úgy jegyeztem fel, hogy [válasz]. Jól értem?” A megerősítés fölött a rögzített kérdés is megjelenik, hogy az ügyfél lássa, mire vonatkozik. Ha az ügyfél nem erősíti meg („Nem egészen”, „nem tudom”), a rögzített kérdés hangzik el. A követő kérdéseknél (4.2, 9.1, 10.1) megerősítés nincs, mert az alapkérdésre adott válasz rájuk nem felel (Éva döntése, 2026-11-07).
 - **Rövid út egyszerű eszköznél.** Ha egy lépés értéke a korábbi válaszokból egyértelműen következik, a lépés elmarad. A levezetési szabályokat a B rész adja meg. A levezetett értéket a zárás összefoglalója mutatja (5. modul), az ügyfél ott javíthatja.
 - **A rögzített sorrendtől nem tér el.** Ha az ügyfél előreszalad (pl. az 1. lépésnél elmondja, hogy ügyfelek is látják az eredményt), az asszisztens a választ a megfelelő mezőbe menti, és annál a lépésnél a megerősítő mondatot használja.
@@ -785,3 +785,11 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   5. *A közvetlen kapcsolat* (3.9.0) csak a 2.4 és a 2.5 területnél, vagy ha a cél szerint a program magától kommunikál kívülállóval; egyébként levezetve nem.
   6. *A cél kérdése (3.1)* csak akkor hangzik el, ha a 2. modulban megadott cél általános; konkrét célnál (például levélírás, hirdetésképek, webshop-chat) a 2. modul célja marad, megerősítés nélkül. A célból nyilvánvaló tényeket a modell már a programfelvételnél jelzi.
   7. *Szállítói szerződés (4.3)* akkor is, ha a program kívülállókkal közvetlenül kommunikál, és a szállító nem ismert szolgáltató: ebből derül ki, ki a szolgáltató, és ki tájékoztat arról, hogy gép válaszol (50. cikk (1)).
+- **A v21 kiegészítései – az ELO-7 élő próba után (Éva döntései, 2026-11-19):**
+  1. *Nehéz esetnél egyáltalán nincs mélyítő kérdés,* a cél (3.1), az érintettek (3.7), a készített tartalom és a valósághűség (3.10.0, 3.10.1) sem. Az ELO-7-ben a kamera- és a pénzügyi program ezeket még megkérdezte.
+  2. *Az esetnyitóban nincs sorszám,* mert sok programnál nincs mélyítő kérdés, és a számozás ugrált. A „Kezdjük ezzel” szöveg annál a programnál jelenik meg, amelyiknél először hangzik el kérdés.
+  3. *A szállító (2.E.3)* nem hangzik el, ha az ügyfél a 2.E.1-nél sem a programot, sem az előfizetést nem tudta megmondani; a szállító ekkor „nem tudja”, és tennivaló lesz belőle.
+  4. *Iratkérés (4.3)* nincs, amíg a program neve nem ismert („ismeretlen program”); a tennivalólista jelzi, hogy ki kell deríteni, melyik program az.
+  5. *Programnév nélküli rövid válasz a területi kérdésnél* (például „saját fejlesztés”): a program az ügyfél szavaival kerül fel, a cél a területből adódik; nincs „nem értettem”.
+  6. *Technikai hiba:* ha a modell nem ad vissza értelmezést, a program egyszer automatikusan újrapróbálja; az ügyfél csak a második sikertelen kísérlet után kap „nem értettem” választ.
+  7. *Szöveghibák:* az irat nevébe nem kerül a pontosítás jelölője; a tervezett bevezetésnél nem jelenik meg a „még nincs kiválasztva”; a 3.1-re adott „nem tudom” nem törli a területből adódó célt.

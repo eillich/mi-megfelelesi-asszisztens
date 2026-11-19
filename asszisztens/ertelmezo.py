@@ -439,8 +439,13 @@ class Ertelmezo:
         uzenet = self.uzenet(ugy, lepes, szoveg, elozmeny)
         try:
             nyers, hasznalat = self.kliens.ertelmez(rendszerutasitas(), uzenet)
-        except Exception as hiba:  # hálózati vagy API-hiba: a vezérlő a kérdést megismétli
-            return Ertelmezes(False, hibak=[f"modellhívás: {hiba}"])
+        except Exception:
+            # egyszeri automatikus újrapróbálás (ELO-7: a modell egyszer nem hívta meg az eszközt);
+            # az ügyfél csak a második sikertelen kísérlet után kap „nem értettem” választ
+            try:
+                nyers, hasznalat = self.kliens.ertelmez(rendszerutasitas(), uzenet)
+            except Exception as hiba:  # hálózati vagy API-hiba: a vezérlő a kérdést megismétli
+                return Ertelmezes(False, hibak=[f"modellhívás (2 kísérlet): {hiba}"])
         e = self.ellenoriz(ugy, lepes, szoveg, nyers, elozmeny)
         e.nyers, e.hasznalat = nyers, hasznalat
         return e
@@ -613,6 +618,13 @@ class Ertelmezo:
                     "program": ISMERETLEN_PROGRAM, "cel": TERULET_NEVEK.get(lepes.kerdes_id, "nem ismert cél"),
                     "tenyek": {}}))
                 return ki_lista + [Valasz(muvelet="kesz", szoveg=szoveg)]
+            if (not ki_lista and not kesz and not lepes.extra.get("felvett") and lepes.kerdes_id in TERULET_NEVEK
+                    and lepes.kerdes_id != "2.1" and szoveg.strip() and len(szoveg.strip()) <= 80
+                    and "[" not in szoveg):
+                # programnév nélküli rövid válasz (ELO-7: „saját fejlesztés”): a program az ügyfél szavaival
+                # kerül fel, a cél a területből adódik (Éva döntése, 2026-11-19)
+                ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
+                    "program": szoveg.strip().rstrip(".!"), "cel": TERULET_NEVEK[lepes.kerdes_id], "tenyek": {}}))
             if not ki_lista and not kesz:
                 raise ValueError("nincs program és nincs „nincs több”")
             # ha új program került fel, a programfelvétel nyitva marad: a beszélgetés rákérdez,

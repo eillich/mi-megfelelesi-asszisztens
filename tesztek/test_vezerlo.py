@@ -240,9 +240,11 @@ def test_az_esetek_rogzitett_csoportsorrendje(kornyezet):
     f.amig(lambda f: "2.11" not in f.ugy.lepesek)
     # a 2.1 a területek után: E1 képkészítő (2.3), E2 toborzó (2.6), E3 csevegő (2.1), E4 tervezett
     assert [e.eset_id for e in v.esetek_sorrendje(ugy)] == ["E2", "E1", "E3", "E4"]
+    # a toborzóprogram nehéz eset: mélyítő kérdés nincs (ELO-7), így a képkészítővel kezdünk;
+    # az esetnyitóban nincs sorszám, és az „első” szöveg annál a programnál jelenik meg (Éva döntése, 2026-11-19)
     lepes = v.kovetkezo(ugy, f.most)
-    assert lepes.kulcs == "E2/3.1"
-    assert any("toborzóprogram" in b and "(1. a 4 közül.)" in b for b in lepes.bevezeto)
+    assert lepes.kulcs == "E1/3.1" and "E2/nehez_eset" in ugy.lepesek
+    assert any(b.startswith("Kezdjük ezzel: képkészítő") and "közül" not in b for b in lepes.bevezeto)
     assert any(b.startswith("Köszönöm. Most a felsorolt programokat") for b in lepes.bevezeto)
 
 
@@ -300,8 +302,8 @@ def test_beallitatlan_tenyeknel_a_vezerlo_kerdez_es_nem_hagy_ki(kornyezet):
 
 
 def test_nehez_eset_elemzes_emberekrol_a_melyebb_kerdesek_elmaradnak(kornyezet):
-    """Éva döntése (2026-11-19): emberekről szóló elemzésnél a 3.4.1–3.4.3, a 3.5 és a 3.6 elmarad, az ügyvéd
-    külön tisztázza. A belső kimenetnél a 3.8 levezetett; a 4.3 irata megmarad."""
+    """Éva döntése (2026-11-19, ELO-7 után): nehéz esetnél egyáltalán nincs mélyítő kérdés, az ügyvéd
+    külön tisztázza. A 4.3 irata megmarad."""
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {
         "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "jelentkezők rangsorolására")),
@@ -309,7 +311,7 @@ def test_nehez_eset_elemzes_emberekrol_a_melyebb_kerdesek_elmaradnak(kornyezet):
         "E1/3.9.0": Valasz("nem", "nem"),
     })
     f.amig(lambda f: "5.1" not in f.ugy.lepesek)
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.7", "3.10.0"]
+    assert _mely_lepesek(f, "E1") == []
     assert "E1/nehez_eset" in ugy.lepesek
     lepes = ugy.lepesek["E1/4.3"]
     assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállító termékleírása vagy használati útmutatója"]
@@ -320,7 +322,7 @@ def test_nehez_eset_kameras_megfigyeles_a_4_lepes_sem(kornyezet):
     f = Futtato(kezelo, v, ugy, {"2.7": igen(), "2.7/programok": lista(("kamerarendszer", "beléptetés"))})
     f.amig(lambda f: "4.1" not in f.ugy.lepesek)
     lepesek = _mely_lepesek(f, "E1")
-    assert not {"3.4.0", "3.4.1", "3.5", "3.6"} & set(lepesek) and "E1/nehez_eset" in ugy.lepesek
+    assert lepesek == [] and "E1/nehez_eset" in ugy.lepesek
 
 
 def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
@@ -381,7 +383,7 @@ def test_tervezett_eset_nyitomondata_a_celt_nevezi_meg(kornyezet):
     })
     f.amig(lambda f: "E1/3.T.1" not in f.ugy.lepesek)
     elso = next(lepes for lepes in f.lepesek if lepes.kulcs == "E1/3.T.1")
-    assert "Most nézzük ezt a tervezett bevezetést: hírlevél küldésre. (1. az 1 közül.)" in elso.bevezeto
+    assert "Most nézzük ezt a tervezett bevezetést: hírlevél küldésre." in elso.bevezeto
     assert not any("még nincs kiválasztva" in b for b in elso.bevezeto)
 
 
@@ -684,8 +686,57 @@ def test_ket_altalanos_kerdes_a_melyites_utan(kornyezet):
     assert [j.azon for j in altalanos_jelzesek(ugy)] == ["V2"]
 
 
-def test_nehez_eset_a_celbol_kerdes_nelkul_es_valosaghu_kep_kimenet_nelkul(kornyezet):
+def test_nehez_eset_a_celbol_mely_kerdes_nelkul(kornyezet):
     _, _, ugy, f = _egy_eset(kornyezet, {"E1/3.10.1": Valasz(None, "valódi fotónak tűnik")},
                              tenyek={"E1/jel_4": True, "E1/tartalom_fajtaja": ["kep"]})
     assert "E1/nehez_eset" in ugy.lepesek
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.7", "3.10.1"]
+    assert _mely_lepesek(f, "E1") == []
+
+
+# --- ELO-7 javításai (Éva döntései, 2026-11-19) -----------------------------------------------
+
+def test_elo7_aki_a_programrol_semmit_sem_tud_attol_a_szallitot_sem_kerdezzuk(kornyezet):
+    _, _, ugy, f = _egy_eset(kornyezet, {
+        "E1/2.E.1": Valasz(adatok={"csomag_nem_tudja": True, "hozzaferes_nem_tudja": True})})
+    assert "E1/2.E.3" not in f.kulcsok()
+    assert ugy.lepesek["E1/2.E.3"]["allapot"] == "levezetve"
+    assert ugy.eset("E1").mezok["eszkoz_szallitoja"].allapot == "nem_tudja"
+
+
+def test_elo7_ismeretlen_nevu_programnal_nincs_iratkeres(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.4": igen(), "2.4/programok": [Valasz(muvelet="hozzaad", adatok={"program": "ismeretlen program",
+                                                                          "cel": "webshop chat"}), kesz()],
+        "E1/3.9.0": igen()})
+    f.amig(lambda f: "5.1" not in f.ugy.lepesek)
+    assert not any(k.startswith("E1/4.3") for k in f.kulcsok())
+
+
+def test_elo7_a_pontositas_jeloloje_nem_kerul_az_irat_nevebe():
+    from asszisztens.vezerlo import irat_neve, tiszta_valasz
+    nyers = "Igen [pontosítás: „Mit tettek pontosan?”] volt egy oktatás"
+    assert tiszta_valasz(nyers) == "volt egy oktatás"
+    assert irat_neve(nyers) == "írásos anyag: volt egy oktatás"
+    assert tiszta_valasz("tartottunk egy oktatást.") == "tartottunk egy oktatást"
+
+
+def test_elo7_a_3_1_nem_tudom_nem_torli_a_teruletbol_adodo_celt(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.3": igen(), "2.3/programok": lista(("képkészítő", "hirdetésekhez")),
+        "E1/3.1": Valasz(nem_tudja=True, szoveg="nem tudom")})
+    f.amig(lambda f: "E1/3.1" not in f.ugy.lepesek)
+    assert ugy.eset("E1").mezok["felhasznalasi_cel"].ertek == "hirdetésekhez"
+
+
+def test_elo7_tervezettnel_nem_jelenik_meg_a_meg_nincs_kivalasztva(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.10": igen(),
+        "2.10/programok": [Valasz(muvelet="hozzaad", adatok={"cel": "hangalapú asszisztens", "bevezetes": "otlet"}),
+                           kesz()]})
+    f.amig(lambda f: "5.1" not in f.ugy.lepesek)
+    szoveg = v.osszefoglalo(ugy)
+    sor = next(s for s in szoveg.split("\n") if "Tervezett bevezetések" in s)
+    assert "még nincs kiválasztva" not in sor and sor.startswith("**Tervezett bevezetések:** teszt válasz")

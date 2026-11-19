@@ -93,9 +93,9 @@ Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapj�
 | atvezetes_2_modul | Átvezetés a 2. modulhoz | Köszönöm. Most arról beszélgetünk, milyen programokat használnak a munkájuk során. Nem kell tudnia, melyikben van mesterséges intelligencia: én kérdezem végig a tevékenységeket, Ön csak elmondja, mit hogyan csinálnak.<br> |
 | esetlista_megerosites | 2.11 Az esetlista megerősítése | Eddig ezeket írtam fel:<br><br>**Jelenleg használt programok:** [program – mire, soronként]<br><br>**Tervezett bevezetések:** [mit – hol tart a döntés]<br><br><br><br>Jól látom, és teljes a lista? Ha eszébe jut még valami, most hozzáteheti.<br> |
 | atvezetes_3_modul | Átvezetés a 3. modulhoz | Köszönöm. Most a felsorolt programokat egyenként nézzük meg kicsit részletesebben.<br> |
-| esetnyito_elso | 3.közös_szabályok_a_3_modulban | Kezdjük ezzel: [program] ([cél]). ([n]. a [összesen] közül.)<br> |
-| esetnyito_tovabbi | 3.közös_szabályok_a_3_modulban | Most nézzük ezt: [program] ([cél]). ([n]. a [összesen] közül.)<br> |
-| esetnyito_tervezett | 3.közös_szabályok_a_3_modulban | Most nézzük ezt a tervezett bevezetést: [cél]. ([n]. a [összesen] közül.)<br> |
+| esetnyito_elso | 3.közös_szabályok_a_3_modulban | Kezdjük ezzel: [program] ([cél]).<br> |
+| esetnyito_tovabbi | 3.közös_szabályok_a_3_modulban | Most nézzük ezt: [program] ([cél]).<br> |
+| esetnyito_tervezett | 3.közös_szabályok_a_3_modulban | Most nézzük ezt a tervezett bevezetést: [cél].<br> |
 | tervezett_esetek_bevezetes | Tervezett esetek: rövidített mélyítés | Végül a tervezett bevezetésekről kérdezek röviden. Ha valamit még nem tudnak, az természetes, nyugodtan mondja, hogy „nem tudom”.<br> |
 | altalanos_kerdesek_bevezetes | Általános kérdések a mélyítés után (Éva döntése, 2026-11-19) | Végül két általános kérdés, az összes programra együtt.<br> |
 | atvezetes_4_modul | Átvezetés a 4. modulhoz | Köszönöm, a programokat végignéztük. Végül néhány kérdés arról, tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban, és milyen iratok vannak erről.<br> |
