@@ -1,4 +1,4 @@
-# Az asszisztens kérdései (v20, 2026. november 19.) – 0–5. modul
+# Az asszisztens kérdései (v21, 2026. november 19.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
@@ -464,6 +464,32 @@ Bizonytalan esetben (Éva döntése, 2026-11-01) a 8. lépésnél a rövid út �
 - **Tipp (mindegyiknél):** „Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg.”
 - A többi esetmező `nem_kerdeztuk` marad, és nem kerül a tennivalólistára (`claude/adatszerkezet.md`, v9).
 
+#### Általános kérdések a mélyítés után (Éva döntése, 2026-11-19)
+
+A programonkénti döntés- és ellenőrzés-kérdések helyett (3.4, 3.5, 3.6) két kérdés a teljes cégre, a jelenlegi esetek mélyítése után. Igen válasznál a részleteket az ügyvéd tisztázza. Átvezetés:
+
+> Végül két általános kérdés, az összes programra együtt.
+
+#### 3.12 Döntés emberekről (általános)
+
+- **Mezőkulcs:** `emberekrol_dontes` (szó szerint)
+- **Kérdés:** „Előfordul-e, hogy valamelyik program alapján döntenek emberekről, vagy értékelik őket? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap.”
+- **Válaszlehetőségek:** igen / nem / nem tudom (a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Arra gondolok, hogy amikor egy jelentkezőről, munkatársról vagy ügyfélről döntenek, számít-e, amit egy program mutat vagy javasol.”
+- **Pontosítás:** ha igen, részletek nélkül: „Melyik programról és milyen döntésről van szó?”
+- **Feltétel:** ha van jelenlegi eset.
+- **Tipp:** „Az ügyvezetőtől vagy attól a kollégától tudhatja meg, aki a program eredményét felhasználja.”
+
+#### 3.13 Automatizálás (általános)
+
+- **Mezőkulcs:** `automatizalt_mukodes` (szó szerint)
+- **Kérdés:** „Van-e olyan program, amelynek az eredménye úgy érvényesül, hogy egy munkatárs nem nézi át? Például magától elutasít egy jelentkezőt, módosít egy árat, vagy választ küld egy ügyfélnek.”
+- **Válaszlehetőségek:** igen / nem / nem tudom (a szó szerinti válasz is rögzül).
+- **Ha nem érti:** „Arra gondolok, hogy a program maga hajt-e végre valamit, és senki nem ellenőrzi előtte.”
+- **Pontosítás:** ha igen, részletek nélkül: „Melyik programról van szó, és mit végez el magától?”
+- **Feltétel:** ha van jelenlegi eset.
+- **Tipp:** „A programokat kezelő kollégától vagy a rendszergazdától tudhatja meg.”
+
 #### Átvezetés a 4. modulhoz
 
 > Köszönöm, a programokat végignéztük. Végül néhány kérdés arról, tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban, és milyen iratok vannak erről.
@@ -751,3 +777,9 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   1. *Ismert szolgáltatónál nincs iratkérdés* (4.3), a hozzáférés módjától függetlenül, mert a feltételek és a dokumentáció nyilvánosak; kivétel az egyedi vállalati szerződés és a saját fejlesztés. Az ügyvéd a munkaanyagban feljegyzést kap, az előfizetés kezdete (2.E.4) ilyenkor is elhangzik.
   2. *Ami a célból nyilvánvaló, azt nem kérdezi, és vissza sem kérdez:* levélnél a kimenet az ügyfélhez jut, az érintettek az ügyfelek; hirdetésnél a kimenet nyilvános, az érintett a nyilvánosság; nyilvános felületen (webes chat, gépi hang) bárki használja, a kimenet nyilvános, kívülállók közvetlenül kommunikálnak vele. Az összefoglaló a korábbi válaszai alapján jelöléssel mutatja, az ügyfél ott javíthat. A gépi bemutatkozás (9.1) továbbra is kérdés.
   3. *A személyes adat kérdése (3.11) kivezetve.* Bármely programba kerülhet személyes adat és üzleti titok; ezt a belső szabályzat és az ügyvéd kezeli. Egyszerű eszközöknél ez adatvédelmi, nem MI-rendeleti kérdés (az alapszabály szerint nem kérdezzük); a különleges adatokat a nehéz eseteknél az ügyvéd tisztázza. Korlát: a T07 elvárt ténye (egészségügyi adat a telefonálótól) így nem rögzül.
+- **A v21 módosításai – a mélyítés egyszerűsítése (Éva döntései, 2026-11-19):**
+  1. *Kihúzva:* az előfizetés kezdete (2.E.4: a szabályzat a jelenre és a jövőre készül); a felhasználók (3.2); a kimenet (3.3, ha a célból nyilvánvaló, levezetve); az elemzés nyitó kérdése és ága (3.4); a döntés emberekről (3.5); ki dönt végül (3.6); a cég nevén (3.8); a 3.5, a 3.7 és a 3.9.1 pontosítója.
+  2. *Nehéz eset kérdés nélkül:* ha az eset a 2.6, 2.7 vagy 2.8 területről jött, vagy a modell a cél alapján jelzi, hogy a program emberekről szóló adatot dolgoz fel; az ügyvéd külön tisztázza.
+  3. *Két általános kérdés* a mélyítés után (3.12 döntés emberekről, 3.13 automatizálás); igen válasznál az ügyvéd pontosít. A magyarázat és a tipp szövege Claude javaslata.
+  4. *A valósághűség* (3.10.1) minden kép-, hang- és videókészítésnél elhangzik, kivéve, ha a kimenet bizonyosan belső.
+  5. *A közvetlen kapcsolat* (3.9.0) csak a 2.4 és a 2.5 területnél, vagy ha a cél szerint a program magától kommunikál kívülállóval; egyébként levezetve nem.

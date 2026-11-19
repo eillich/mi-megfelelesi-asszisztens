@@ -24,7 +24,7 @@ MEGEROSITES_GOMBOK = ["Igen", "Nem egészen"]
 # követő kérdések: az alapkérdés mezőjét kérdezik tovább, az előre elmondott válasz nem rájuk felel
 KOVETO_KERDESEK = {"3.4.2", "3.9.1", "3.10.1"}
 # igen/nem kezdetű szabad kérdések: Igen/Nem gyorsválasz (ELO-4)
-IGEN_NEM_SZABAD = {"3.11", "4.1", "3.9.1"}
+IGEN_NEM_SZABAD = {"3.11", "4.1", "3.9.1", "3.12", "3.13"}
 # „Van erről írásos anyag? Ha igen, megvan Önöknél?” – a gombok jelentése egyértelmű
 INTEZKEDES_GOMBOK = {"Igen, megvan": "atadando", "Nincs": "nincs", "Nem tudom": "nem_tudja"}
 

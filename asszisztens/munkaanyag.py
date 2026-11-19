@@ -52,21 +52,21 @@ def _cel(eset: Eset) -> str:
 # Esetszintű szabályok: azonosító, feltétel, jelzés szövege, jogszabályhely, indok (a mezőkből).
 ESET_SZABALYOK: list[tuple[str, Callable[[Ugy, Eset, set], bool], str, str, Callable[[Eset], str]]] = [
     ("J1",
-     lambda u, e, t: e.feltarasi_terulet == "2.6" or (
+     lambda u, e, t: "2.6" in t or (
          _dontes(e) and set(_ertekek(e, "erintett_szemelyek")) & {"munkavallalok", "allaspalyazok"}),
      "Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztás) – "
      "a nagy kockázatú besorolás vizsgálandó",
      "6. cikk (2), III. melléklet 4. pont",
      lambda e: f"cél: {_cel(e)}; döntés emberekről: {_szo(e, 'szemelyekrol_szolo_dontes') or '–'}"),
     ("J2",
-     lambda u, e, t: "2.8" in t and _dontes(e) and "ugyfelek" in _ertekek(e, "erintett_szemelyek"),
+     lambda u, e, t: "2.8" in t,
      "Ügyfelek fizetőképességét vagy feltételeit érintő döntést támogathat – a hitelképesség-értékelés "
      "(nagy kockázat) vizsgálandó",
      "III. melléklet 5. pont b)",
      lambda e: f"cél: {_cel(e)}"),
     ("J3",
      lambda u, e, t: "2.7" in t or set(_ertekek(e, "elemzes_alapja")) & {"hang", "kep_video"}
-     or (f"{e.eset_id}/nehez_eset" in u.lepesek and "2.6" not in t),
+     or (f"{e.eset_id}/nehez_eset" in u.lepesek and not t & {"2.6", "2.8"}),
      "Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, "
      "kategorizálás, érzelemfelismerés (munkahelyen tiltott), nagy kockázat",
      "5. cikk (1) f), 6. cikk (2), III. melléklet 1. és 4. pont",
@@ -89,11 +89,6 @@ ESET_SZABALYOK: list[tuple[str, Callable[[Ugy, Eset, set], bool], str, str, Call
      "Saját vagy megrendelt fejlesztés – a szolgáltatói szerep vizsgálandó",
      "3. cikk 3. pont",
      lambda e: f"fejlesztő: {_szo(e, 'fejleszto') or '–'}; alapmodell: {_szo(e, 'alapmodell_szolgaltato') or '–'}"),
-    ("J7",
-     lambda u, e, t: _dontes(e) and e.mezok["emberi_ellenorzes"].ertek == "magatol_ervenyesul",
-     "A program eredménye emberi felülvizsgálat nélkül érvényesül – az emberi felügyelet vizsgálandó",
-     "14. cikk, 26. cikk (2)",
-     lambda e: f"az ügyfél válasza: {_szo(e, 'emberi_ellenorzes')}"),
 ]
 
 NAGY_KOCKAZAT_VIZSGALANDO = {"J1", "J2", "J3"}
@@ -120,6 +115,26 @@ def vallalkozas_jelzesei(ugy: Ugy) -> list[Jelzes]:
                        f"korábbi intézkedés: {olvashato(m.ugyfel_valasza or '')}")]
     return [Jelzes("V1", "MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert", "4. cikk",
                    f"korábbi intézkedés: {olvashato(m.ugyfel_valasza or '') or '–'}")]
+
+
+def _igen(m) -> bool:
+    return m.allapot == "megvalaszolt" and not olvashato(m.ugyfel_valasza or "").strip().lower().startswith(("nem", "nincs"))
+
+
+def altalanos_jelzesek(ugy: Ugy) -> list[Jelzes]:
+    """A két általános kérdés (3.12, 3.13; Éva döntése, 2026-11-19) igen vagy nem tudom válasza."""
+    ki = []
+    for mezo, azon, szoveg, hely in (
+            ("emberekrol_dontes", "V2", "Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú "
+                                        "felhasználás vizsgálandó", "6. cikk (2), III. melléklet"),
+            ("automatizalt_mukodes", "V3", "Program eredménye munkatársi átnézés nélkül érvényesül – az emberi "
+                                           "felügyelet vizsgálandó", "14. cikk, 26. cikk (2)")):
+        m = ugy.mezok[mezo]
+        if _igen(m):
+            ki.append(Jelzes(azon, szoveg, hely, f"az ügyfél válasza: {olvashato(m.ugyfel_valasza or '')}"))
+        elif m.allapot == "nem_tudja":
+            ki.append(Jelzes(azon, szoveg + " (az ügyfél nem tudja)", hely, "a tennivalólistán"))
+    return ki
 
 
 def szerepjavaslat(eset: Eset, jelzesek: list[Jelzes]) -> tuple[str, str]:
@@ -166,7 +181,7 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
     esetek = vezerlo.esetek_sorrendje(ugy) + [e for e in ugy.esetek if e.hasznalat_allapota == "tervezett"
                                               and e not in vezerlo.esetek_sorrendje(ugy)]
     jelzesek = {e.eset_id: eset_jelzesei(vezerlo, ugy, e) for e in esetek}
-    vjelzes = vallalkozas_jelzesei(ugy)
+    vjelzes = altalanos_jelzesek(ugy) + vallalkozas_jelzesei(ugy)
     tennivalok = vezerlo.tennivalok(ugy)
     jelenlegi = [e for e in esetek if e.hasznalat_allapota == "jelenlegi"]
     tervezett = [e for e in esetek if e.hasznalat_allapota == "tervezett"]
@@ -191,7 +206,7 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
           "- **Személyes adat, üzleti titok:** bármely programba bekerülhet; a belső szabályzatban és a "
           "tanácsadáson kezelendő (az asszisztens nem kérdez rá).",
           "", "**Jelzések fontossági sorrendben:**", ""]
-    sorrend = ["J3", "J1", "J2", "J7", "J6", "J4", "J5", "J8"]
+    sorrend = ["J3", "J1", "J2", "J6", "J4", "J5", "J8"]
     osszes = [(e, j) for e in esetek for j in jelzesek[e.eset_id]]
     osszes.sort(key=lambda p: sorrend.index(p[1].azon))
     for e, j in osszes:

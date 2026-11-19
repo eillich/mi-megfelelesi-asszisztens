@@ -2,7 +2,7 @@
 
 Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapján, a jóváhagyott forrás: `forras/kerdesek.md`. Ellenőrzéshez készült; a szöveget a forrásban kell módosítani.
 
-Összesen 52 kérdés és 31 rögzített szöveg.
+Összesen 54 kérdés és 32 rögzített szöveg.
 
 ## 1. modul – A vállalkozás
 
@@ -60,6 +60,8 @@ Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapj�
 | 3.T.3 | Kiket érintene, amit a program csinál: munkatársakat, állásra jelentkezőket, ügyfeleket vagy a nyilvánosságot? | erintett_szemelyek | mindig | Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg. |
 | 3.T.4 | Hol tart a döntés: még csak ötlet, mérlegelik, ajánlatot kértek, vagy már eldöntötték? | bevezetes_allapota | csak ha a 2.10-ben nem hangzott el | Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg. |
 | 3.T.5 | Mikorra tervezik? | tervezett_idopont | csak ha a 2.10-ben nem hangzott el | Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg. |
+| 3.12 | Előfordul-e, hogy valamelyik program alapján döntenek emberekről, vagy értékelik őket? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap. | emberekrol_dontes | ha van jelenlegi eset. | Az ügyvezetőtől vagy attól a kollégától tudhatja meg, aki a program eredményét felhasználja. |
+| 3.13 | Van-e olyan program, amelynek az eredménye úgy érvényesül, hogy egy munkatárs nem nézi át? Például magától elutasít egy jelentkezőt, módosít egy árat, vagy választ küld egy ügyfélnek. | automatizalt_mukodes | ha van jelenlegi eset. | A programokat kezelő kollégától vagy a rendszergazdától tudhatja meg. |
 
 ## 4. modul – Intézkedések és dokumentumok
 
@@ -95,6 +97,7 @@ Generált fájl (`eszkozok/attekintes.py`) a `kerdesbank/kerdesbank.yaml` alapj�
 | esetnyito_tovabbi | 3.közös_szabályok_a_3_modulban | Most nézzük ezt: [program] ([cél]). ([n]. a [összesen] közül.)<br> |
 | esetnyito_tervezett | 3.közös_szabályok_a_3_modulban | Most nézzük ezt a tervezett bevezetést: [cél]. ([n]. a [összesen] közül.)<br> |
 | tervezett_esetek_bevezetes | Tervezett esetek: rövidített mélyítés | Végül a tervezett bevezetésekről kérdezek röviden. Ha valamit még nem tudnak, az természetes, nyugodtan mondja, hogy „nem tudom”.<br> |
+| altalanos_kerdesek_bevezetes | Általános kérdések a mélyítés után (Éva döntése, 2026-11-19) | Végül két általános kérdés, az összes programra együtt.<br> |
 | atvezetes_4_modul | Átvezetés a 4. modulhoz | Köszönöm, a programokat végignéztük. Végül néhány kérdés arról, tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban, és milyen iratok vannak erről.<br> |
 | atvezetes_5_modul | Átvezetés az 5. modulhoz | Köszönöm. Már csak a zárás van hátra: összefoglalom, amit rögzítettem, és megmondom, minek kell még utánanéznie.<br> |
 | osszefoglalo_keret | 5.3 A rögzített tények összefoglalója | Összefoglalom, amit rögzítettem. Kérem, nézze át, és ha valamit rosszul írtam, javítsa. Ha most nincs ideje rá, ez nem akadálya a lezárásnak.<br><br><br><br>**A vállalkozás:** [forma], kb. [létszám] fő, éves árbevétel [sáv]; [kapcsolt vállalkozás]; [fő tevékenység]; ügyfelek: [ügyfélkör]. A megkeresés oka: [megkeresés oka, határidővel].<br><br><br><br>**Jelenleg használt programok** (programonként):<br><br>**[n]. [program] ([csomag]) – [cél].** Használja: [felhasználók]. Amit készít: [kimenet; kinek jut el]. [Csak ha elhangzott: emberekről szóló elemzés vagy döntés, ki dönt végül; a cég nevén fut-e; közvetlenül beszélnek-e vele kívülállók, és hogyan mutatkozik be; a kép, hang vagy videó valósághűsége.] Érintettek: [érintettek]. Személyes adat: [személyes adat].<br><br><br><br>**Tervezett bevezetések:** [mit – mire – hol tart a döntés – mikorra].<br><br><br><br>**Korábbi intézkedések és iratok:** [intézkedések; az ügyvédnek elküldendő iratok].<br><br><br><br>**Az ügyvédnek feltett kérdései:** [kérdések, szó szerint].<br><br><br><br>**A tanácsadás:** [online / személyes / mindegy].<br><br><br><br>Jól rögzítettem? Ha valamit javítana, írja meg. Ha minden rendben, írja: „rendben”.<br> |

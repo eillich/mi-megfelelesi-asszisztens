@@ -97,7 +97,7 @@ def test_a_forras_minden_kerdese_kerdeskent_szerepel():
     adat_kerdesei = {k["kerdes"] for k in ADAT["kerdesek"]}
     hianyzo = [k for k in forras_kerdesei + tablazat_kerdesei if k not in adat_kerdesei]
     assert not hianyzo, "Kérdésként nem szereplő kérdés:\n" + "\n".join(hianyzo)
-    assert len(ADAT["kerdesek"]) == 52  # 2.E.4 (2026-11-08)
+    assert len(ADAT["kerdesek"]) == 54  # 3.12, 3.13 (2026-11-19)
 
 
 def test_a_kerdesazonositok_egyediek():

@@ -151,9 +151,10 @@ def test_ertelmezett_teny_a_panelen_es_potlas(at):
     assert not at.exception
     ugy, _ = aktualis(at)
     assert ugy.mezok["arbevetel_sav"].ertek == "2_millio_euro_alatt"
-    # az elküldendő irat (kérdőív) még hátravan, ezért a zárás ezt felsorolja
+    # a mélyítés egyszerűsítése óta (Éva döntései, 2026-11-19) itt nem marad irat; a csak iratos zárást a
+    # vezérlő tesztje ellenőrzi
     vege = [c.markdown[0].value for c in at.chat_message if c.markdown][-1]
-    assert "Nincs további teendője." not in vege and "Elküldendő irat" in vege
+    assert "Nincs további teendője." in vege
 
 
 def test_programfelvetel_cel_nelkul_figyelmeztet(at):
