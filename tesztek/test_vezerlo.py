@@ -314,28 +314,29 @@ def test_a_3_8_elhangzik_ha_kivulallo_nem_csak_kesz_tartalommal_talalkozik(korny
     assert "3.8" in _mely_lepesek(f, "E1")
 
 
-def test_emberekrol_szolo_elemzes_teljes_aga(kornyezet):
-    """Toborzóprogram a 2.6 területről: a 4.0–4.3, a hangalapú elemzés pontosítása, az 5. lépés
-    (a 4.2 válaszából nem derül ki a döntés), a 6. lépés, és a 4.3 szállítói iratai."""
+def test_nehez_eset_elemzes_emberekrol_a_melyebb_kerdesek_elmaradnak(kornyezet):
+    """Éva döntése (2026-11-19): emberekről szóló elemzésnél a 3.4.1–3.4.3, a 3.5 és a 3.6 elmarad, az ügyvéd
+    külön tisztázza. A belső kimenetnél a 3.8 levezetett; a 4.3 irata megmarad."""
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {
         "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "jelentkezők rangsorolására")),
         "E1/3.4.0": igen(),
-        "E1/3.4.1": Valasz(["hang", "szoveg"], "a videóinterjú hangjából és az önéletrajzból"),
-        "E1/3.4.2": Valasz(None, "a HR-es látja"),
-        "E1/3.5": Valasz("igen", "igen, ez alapján hívjuk be"),
-        "E1/3.6": Valasz("vegyes", "néha így, néha úgy"),
         "E1/3.9.0": Valasz("nem", "nem"),
     })
     f.amig(lambda f: "5.1" not in f.ugy.lepesek)
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.4.1", "3.4.1/pont", "3.4.2", "3.4.3",
-                                     "3.5", "3.5/pont", "3.6", "3.6/pont", "3.7", "3.8", "3.9.0", "3.10.0", "3.11"]
-    m = ugy.eset("E1").mezok
-    assert m["szemelyekrol_szolo_dontes"].ertek == "igen"
-    assert m["szemelyekrol_szolo_dontes"].ugyfel_valasza.startswith("a HR-es látja | [3.5] igen")
-    # szabványos (cég által fizetett üzleti) előfizetés: szállítói szerződést nem kér (Éva döntése, 2026-11-01)
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.7", "3.9.0", "3.10.0", "3.11"]
+    assert "E1/nehez_eset" in ugy.lepesek
+    assert ugy.eset("E1").mezok["sajat_nev_alatt"].ertek == "kivulallo_nem_talalkozik"
     lepes = ugy.lepesek["E1/4.3"]
     assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállító termékleírása vagy használati útmutatója"]
+
+
+def test_nehez_eset_kameras_megfigyeles_a_4_lepes_sem(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.7": igen(), "2.7/programok": lista(("kamerarendszer", "beléptetés"))})
+    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
+    lepesek = _mely_lepesek(f, "E1")
+    assert not {"3.4.0", "3.4.1", "3.5", "3.6"} & set(lepesek) and "E1/nehez_eset" in ugy.lepesek
 
 
 def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
@@ -351,23 +352,6 @@ def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
     lepes = ugy.lepesek["E1/4.3"]
     assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállítóval kötött szerződés",
                                                          "a szállító termékleírása vagy használati útmutatója"]
-
-
-def test_a_4_2_valaszabol_kiderulo_dontes_elhagyja_az_5_lepest(kornyezet):
-    kezelo, v, ugy = uj(kornyezet)
-    kezelo.ertelmezes_beallitasa(ugy, "E1/dontes_4_2", "reszben")
-    kezelo.ertelmezes_beallitasa(ugy, "E1/rangsorol_pontoz", False)
-    f = Futtato(kezelo, v, ugy, {
-        "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "szűrésre")),
-        "E1/3.4.0": igen(),
-        "E1/3.4.1": Valasz(["szoveg"], "az önéletrajzokból"),
-        "E1/3.4.2": Valasz(None, "a HR-es nézi meg, és néha ez alapján dönt"),
-    })
-    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
-    lepesek = _mely_lepesek(f, "E1")
-    assert "3.5" not in lepesek and "3.4.3" not in lepesek and "3.6" in lepesek
-    assert ugy.lepesek["E1/3.5"]["allapot"] == "ertelmezve"
-    assert ugy.eset("E1").mezok["szemelyekrol_szolo_dontes"].ertek == "reszben"
 
 
 def test_kozvetlen_kapcsolat_gepi_jelleg_es_valosaghuseg(kornyezet):

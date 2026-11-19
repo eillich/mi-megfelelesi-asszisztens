@@ -1149,3 +1149,45 @@ def test_intezkedes_irata_megnevezes_nelkul_a_4_1_bol(tmp_path):
     f.mond("volt egy oktatás")
     f.mond("igen, a prezentáció megvan")
     assert [(d.megnevezes, d.allapot) for d in f.ugy.dokumentumok] == [("írásos anyag: volt egy oktatás", "atadando")]
+
+
+# --- ELO-6 javításai, 2. kör (Éva döntése, 2026-11-19) ------------------------------------------
+
+def test_csomag_az_ugyfel_szavaival_ha_a_modell_nem_ad_nevet(tmp_path):
+    f = _chatgpt(tmp_path, **{"E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x",
+                                           "adatok": {"program": "Copilot", "csomag": None,
+                                                      "hozzaferes": "mas_szoftverbe_epitett"}}})
+    f.amig(lambda k: k.lepes.kulcs != "E1/2.E.1")
+    f.mond("Ami a MS előfizetéshez jár ingyenesen")
+    m = f.ugy.eset("E1").mezok["elofizetesi_konstrukcio"]
+    assert m.allapot == "megvalaszolt" and m.ertek == "Ami a MS előfizetéshez jár ingyenesen"
+
+
+def test_teruleti_programfelvetel_cel_nelkul_a_terulet_celjaval(tmp_path):
+    f = Futtato(tmp_path, {"2.4": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+                           "2.4/programok": {"szandek": "valasz", "megjegyzes": "x",
+                                             "adatok": {"programok": [{"program": "webshop chat"}]}}})
+    f.amig(lambda k: k.lepes.kulcs != "2.4")
+    f.mond("Igen")
+    f.mond("Nem tudom a nevét, a webshop szolgáltatón keresztül fizetjük, webshop chat")
+    e = f.ugy.esetek[-1]
+    assert e.mezok["eszkoz_neve"].ertek == "webshop chat" and e.mezok["felhasznalasi_cel"].ertek
+
+
+def test_iratkerdes_tobb_feltetelnel_egyszer(tmp_path):
+    from asszisztens.adatmodell import Mezo
+    f = Futtato(tmp_path)
+    eset = f.kezelo.uj_eset(f.ugy, "Szűrő", "jelentkezők", f.most, feltarasi_terulet="2.6")
+    eset.mezok["szemelyekrol_szolo_dontes"] = Mezo("igen", "igen", "megvalaszolt")
+    eset.mezok["sajat_nev_alatt"] = Mezo(None, "nem tudom", "nem_tudja")
+    lepes = f.v._eset_iratai(f.ugy, eset)
+    assert lepes.szoveg.count("?") == 1
+    assert "szerződés" in lepes.szoveg and "termékleírás" in lepes.szoveg
+
+
+def test_tervezett_eset_neve_nem_ismetlodik_ha_a_celban_van(tmp_path):
+    f = Futtato(tmp_path)
+    eset = f.v._tervezett_eset_felvetele(f.ugy, {"program": "hangalapú web asszisztens",
+                                                 "cel": "hangalapú web asszisztens a webshopban"}, f.most, "2.10")
+    szoveg = f.v._esetlista(f.ugy).szoveg
+    assert "a webshopban (hangalapú" not in szoveg and eset.eset_id

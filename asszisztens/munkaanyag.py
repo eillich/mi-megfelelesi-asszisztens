@@ -65,11 +65,12 @@ ESET_SZABALYOK: list[tuple[str, Callable[[Ugy, Eset, set], bool], str, str, Call
      "III. melléklet 5. pont b)",
      lambda e: f"cél: {_cel(e)}"),
     ("J3",
-     lambda u, e, t: "2.7" in t or set(_ertekek(e, "elemzes_alapja")) & {"hang", "kep_video"},
-     "Hang- vagy képalapú elemzés emberekről – biometrikus azonosítás, kategorizálás vagy "
-     "érzelemfelismerés vizsgálandó (munkahelyen az érzelemfelismerés tiltott)",
-     "5. cikk (1) f), III. melléklet 1. pont",
-     lambda e: f"cél: {_cel(e)}; az elemzés alapja: {_szo(e, 'elemzes_alapja') or '–'}"),
+     lambda u, e, t: "2.7" in t or set(_ertekek(e, "elemzes_alapja")) & {"hang", "kep_video"}
+     or (f"{e.eset_id}/nehez_eset" in u.lepesek and "2.6" not in t),
+     "Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, "
+     "kategorizálás, érzelemfelismerés (munkahelyen tiltott), nagy kockázat",
+     "5. cikk (1) f), 6. cikk (2), III. melléklet 1. és 4. pont",
+     lambda e: f"cél: {_cel(e)}; az elemzés alapja: {_szo(e, 'elemzes_alapja') or 'a részleteket nem kérdeztük'}"),
     ("J4",
      lambda u, e, t: e.mezok["kozvetlen_interakcio"].ertek == "igen",
      "Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e "
@@ -224,6 +225,9 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
             szoveg = mz.ugyfel_valasza or ""
             jel = "levezetve" if szoveg.startswith("[levezetve") else ALLAPOT.get(mz.allapot, mz.allapot)
             ki.append(f"| {nev} | {_cella(sz(mezo, mz))} | {_cella(szoveg)} | {jel} |")
+        if f"{e.eset_id}/nehez_eset" in ugy.lepesek:
+            ki += ["", "*Nehéz eset:* az elemzés vagy megfigyelés részleteit (alapja, szempontjai, a döntés, ki dönt "
+                       "végül) az asszisztens nem kérdezte meg; az ügyvéd külön tisztázza."]
         feljegyzes = ugy.lepesek.get(f"{e.eset_id}/4.3/ismert", {}).get("megjegyzes")
         if feljegyzes:
             ki += ["", f"*Feljegyzés:* {feljegyzes}"]

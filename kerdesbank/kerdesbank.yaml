@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v18, 2026. november 8.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v19, 2026. november 19.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -384,7 +384,7 @@ kerdesek:
   - sajat_nev_alatt
   mezokulcs_leiras: '`sajat_nev_alatt`'
   kerdes: Amikor ügyfelek vagy más kívülállók a programmal találkoznak, az Önök cégének nevét, logóját látják vagy hallják, vagy a program gyártójáét?
-  valaszlehetosegek: a cég nevén / a gyártó nevén / mindkettő / nem tudom (a szó szerinti válasz is rögzül).
+  valaszlehetosegek: a cég nevén / a gyártó nevén / mindkettő / kívülálló nem találkozik vele / nem tudom (a szó szerinti válasz is rögzül).
   ha_nem_erti: Például a honlapon a csevegőablak fölött az Önök logója áll, vagy a gyártóé; a telefonban a gépi hang az Önök cégének nevével köszön.
   pontositas: 'ha a cég nevén: „A programot Önök vagy egy megbízott fejlesztő készítette, vagy készen vásárolták, és a saját nevükre állították be?” Ez csak akkor hangzik el, ha a 2.E válaszából nem derül ki.'
   feltetel: '- Csak akkor hangzik el, ha legalább egy teljesül:

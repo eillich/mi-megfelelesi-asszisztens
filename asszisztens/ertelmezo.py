@@ -570,6 +570,8 @@ class Ertelmezo:
                 if azonos:
                     meglevo(azonos)
                     continue
+                if not cel and lepes.kerdes_id in TERULET_NEVEK and lepes.kerdes_id != "2.1":
+                    cel = TERULET_NEVEK[lepes.kerdes_id]   # a területi kérdésből adódik (ELO-6)
                 if not cel:
                     raise ValueError(f"hiányzik a cél: {program}")
                 ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg, adatok={
@@ -593,6 +595,11 @@ class Ertelmezo:
         if t == "esetfelvetel":
             hianyzo = set(lepes.extra.get("hianyzo") or ("elofizetesi_konstrukcio", "hozzaferes_modja"))
             csomag = str(d.get("csomag") or "").strip()
+            if (not csomag and not nt and "csomag" not in reszben and d.get("hozzaferes")
+                    and 0 < len(szoveg.strip()) <= 120 and "[" not in szoveg):
+                # a modell nem adott csomagnevet, de az ügyfél leírta (ELO-6: „Ami a MS előfizetéshez jár
+                # ingyenesen”): az ügyfél szavai a csomag, nem „nem tudom”
+                csomag = szoveg.strip()
             adatok = {"program": str(d.get("program") or lepes.extra.get("program") or "").strip(), "csomag": csomag,
                       "csomag_nem_tudja": nt or "csomag" in reszben or not csomag}
             if "hozzaferes_modja" in hianyzo:

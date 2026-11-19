@@ -1,4 +1,4 @@
-# Az asszisztens kérdései (v18, 2026. november 8.) – 0–5. modul
+# Az asszisztens kérdései (v19, 2026. november 19.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
@@ -370,7 +370,7 @@ A modulterv (v9) három feltételes kérdése (4.1–4.3). Előttük egy nyitó 
 
 - **Mezőkulcs:** `sajat_nev_alatt`
 - **Kérdés:** „Amikor ügyfelek vagy más kívülállók a programmal találkoznak, az Önök cégének nevét, logóját látják vagy hallják, vagy a program gyártójáét?”
-- **Válaszlehetőségek:** a cég nevén / a gyártó nevén / mindkettő / nem tudom (a szó szerinti válasz is rögzül).
+- **Válaszlehetőségek:** a cég nevén / a gyártó nevén / mindkettő / kívülálló nem találkozik vele / nem tudom (a szó szerinti válasz is rögzül).
 - **Ha nem érti:** „Például a honlapon a csevegőablak fölött az Önök logója áll, vagy a gyártóé; a telefonban a gépi hang az Önök cégének nevével köszön.”
 - **Pontosítás:** ha a cég nevén: „A programot Önök vagy egy megbízott fejlesztő készítette, vagy készen vásárolták, és a saját nevükre állították be?” Ez csak akkor hangzik el, ha a 2.E válaszából nem derül ki.
 - **Feltétel (felvetés, lásd lent):**
@@ -741,3 +741,9 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   1. *Az újabb program kérdése eldöntendő:* Igen és Nem gomb a korábbi Nincs több helyett. Igen után a területi követő kérdés jön (Melyik program ez, és pontosan mire használják?), az ügyfél begépeli. A programfelvétel első kérdésénél Nem tudom gomb (ismeretlen program), az intézkedések iratainál Igen, megvan / Nincs / Nem tudom.
   2. *Előző válasz javítása:* a lezárás előtt az ügyfél lépésenként visszaléphet; a válasz előtti állapot áll vissza, minden következményével. A visszavont válasz és a modellhívás nem vész el (a mentett adatokban jelölve, az ügyvéd látja). A pótlásban nincs visszalépés, ott a javítási kérés érvényes (5.6).
   3. *A tennivalólista letöltése és az ügyvédi nézet* az 5. mérföldkőben készül, a terv szerint (Éva döntése).
+- **A v19 módosításai – a hatodik élő próba után (Éva döntése, 2026-11-19):**
+  1. *Nehéz esetek:* ha a program emberekről elemzést készít (4. lépés: igen), vagy kamerás, beléptető megfigyelésről van szó (2.7 terület), a mélyebb kérdések (3.4.1–3.4.3, 3.5, 3.6) elmaradnak, a 2.7 területnél a 4. lépés is. A részleteket az ügyvéd külön tisztázza; a munkaanyag ezt jelzi.
+  2. *A 3.8 belső kimenetnél elmarad* akkor is, ha a program emberekről szóló döntést befolyásol: a levezetett érték: kívülálló nem találkozik vele. Új válaszlehetőség ugyanezzel a szöveggel, ha a kérdés mégis elhangzik.
+  3. *A csomag:* ha az ügyfél leírja (például jár egy másik előfizetéshez), a leírása rögzül, nem a nem tudom.
+  4. *Név vagy cél nélküli program a területi kérdésnél* a terület céljával kerül fel, ismétlés nélkül.
+  5. *A 4.3 több feltételnél* egyetlen kérdés az iratok összesített listájával.

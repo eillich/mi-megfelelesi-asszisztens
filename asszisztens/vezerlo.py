@@ -65,7 +65,8 @@ CIMKEK: dict[str, tuple[str, list[tuple[str, str]]]] = {
     "erintett_szemelyek": ("3.7", [("munkatársak", "munkavallalok"), ("állásra jelentkezők", "allaspalyazok"),
                                    ("ügyfelek", "ugyfelek"), ("bárki, a nyilvánosság", "nyilvanossag")]),
     "sajat_nev_alatt": ("3.8", [("a cég nevén", "ceg_neven"), ("a gyártó nevén", "gyarto_neven"),
-                                ("mindkettő", "mindketto")]),
+                                ("mindkettő", "mindketto"),
+                                ("kívülálló nem találkozik vele", "kivulallo_nem_talalkozik")]),
     "kozvetlen_interakcio": ("3.9.0", [("igen", "igen"), ("nem", "nem")]),
     "generalt_tartalom": ("3.10.0", [("szöveg", "szoveg"), ("kép", "kep"), ("hang", "hang"), ("videó", "video"),
                                      ("egyik sem", "egyik_sem")]),
@@ -505,8 +506,8 @@ class Vezerlo:
             tervezett_sorok = []
             for e, p, c in tervezett:
                 allapot = ugy.eset(e).mezok["bevezetes_allapota"]
-                sor = f"- {c}" + (f" ({p})" if p and p != "még nincs kiválasztva" and p.strip().casefold()
-                                  != (c or "").strip().casefold() else "")
+                sor = f"- {c}" + (f" ({p})" if p and p != "még nincs kiválasztva"
+                                  and p.strip().casefold() not in (c or "").strip().casefold() else "")
                 if allapot.allapot != "nem_kerdeztuk":
                     sor += f" – {self._mezo_szovege('bevezetes_allapota', allapot)}"
                 tervezett_sorok.append(sor)
@@ -575,10 +576,22 @@ class Vezerlo:
         elemzes = False
         if teny("elemzest_mar_elmondta") is True:
             elemzes = True
+        elif "2.7" in teruletek:
+            pass   # kamerás megfigyelés: nehéz eset, a 4. lépés sem hangzik el (Éva döntése, 2026-11-19)
         elif nyitas_kell:
             yield self._igen_nem("3.4.0", eset=eset)
             elemzes = self._rekord(ugy, f"{e}/3.4.0").get("ertek") == "igen"
-        if elemzes:
+        nehez = elemzes or "2.7" in teruletek
+        if nehez:
+            # Éva döntése (2026-11-19): emberekről szóló elemzésnél és kamerás megfigyelésnél a mélyebb
+            # kérdések (az elemzés alapja és szempontjai, a döntés, ki dönt végül) elmaradnak; a részleteket
+            # az ügyvéd külön tisztázza, a munkaanyag ezt jelzi
+            if f"{e}/nehez_eset" not in ugy.lepesek and self._most is not None:
+                self.kezelo.lepes(ugy, f"{e}/nehez_eset", {
+                    "eset_id": e, "allapot": "levezetve", "modul": 3,
+                    "megjegyzes": "emberekről szóló elemzés vagy megfigyelés: a részleteket az ügyvéd külön tisztázza"},
+                    self._most)
+        elif elemzes:
             yield self._kerdes_lepes("3.4.1", "elemzes_alapja", eset=eset)
             alap = mezok["elemzes_alapja"].ertek or []
             if "hang" in alap or "kep_video" in alap:
@@ -589,7 +602,9 @@ class Vezerlo:
 
         # 5. lépés – döntés emberekről (ha a 4. lépés nem töltötte ki)
         dontes = mezok["szemelyekrol_szolo_dontes"]
-        if dontes.ertek is None and dontes.allapot != "nem_tudja":
+        if nehez:
+            pass
+        elif dontes.ertek is None and dontes.allapot != "nem_tudja":
             nyitas = self._rekord(ugy, f"{e}/3.4.0")
             if self._kesz(ugy, f"{e}/3.4.2") and teny("dontes_4_2") is not None:
                 self._dontes_4_2_alapjan(ugy, eset, teny("dontes_4_2"), most)
@@ -599,10 +614,10 @@ class Vezerlo:
                 self._levezetes(ugy, eset, "szemelyekrol_szolo_dontes", "nem", 1, 3, most)
             else:
                 yield self._kerdes_lepes("3.5", "szemelyekrol_szolo_dontes", eset=eset)
-        if mezok["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben"):
+        if not nehez and mezok["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben"):
             yield self._pontosito(f"{e}/3.5/pont", "3.5", 0, mezo="szemelyekrol_szolo_dontes", eset=eset)
-        dontest_befolyasol = (mezok["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben")
-                              or mezok["szemelyekrol_szolo_dontes"].allapot == "nem_tudja")
+        dontest_befolyasol = not nehez and (mezok["szemelyekrol_szolo_dontes"].ertek in ("igen", "reszben")
+                                            or mezok["szemelyekrol_szolo_dontes"].allapot == "nem_tudja")
 
         # 6. lépés – emberi ellenőrzés (csak emberekről szóló döntésnél)
         if dontest_befolyasol:
@@ -623,7 +638,11 @@ class Vezerlo:
         # Éva döntése (2026-11-01, 12. pont): bizonytalan esetben (a tény nincs megállapítva) a rövid út
         # érvényes; a kérdés csak akkor hangzik el, ha a válaszokból kiderül, hogy kívülálló nem csak
         # a kész tartalommal találkozik.
-        if not feltetel_8 and kimenet == ["belso"]:
+        # ELO-6 (Éva, 2026-11-19): belső kimenetnél a „cég nevén” kérdés értelmetlen akkor is, ha a program
+        # emberekről szóló döntést befolyásol; a válasz levezetve „kívülálló nem találkozik vele”
+        belso = (kimenet == ["belso"] and teny("kivulallo_hasznalja") is not True
+                 and not teruletek & {"2.4", "2.5"} and not sajat_fejlesztes)
+        if belso or (not feltetel_8 and kimenet == ["belso"]):
             self._levezetes(ugy, eset, "sajat_nev_alatt", "kivulallo_nem_talalkozik", "2. és 3", 0, most)
         elif not feltetel_8 and teny("csak_kesz_tartalom") is not False:
             self._levezetes(ugy, eset, "sajat_nev_alatt", "csak_kesz_tartalommal_talalkozik", "2. és 3", 1, most)
@@ -757,6 +776,13 @@ class Vezerlo:
             for nev, tipus in self.IRAT_FELTETELEK[kid]:
                 if nev not in [i for i, _ in iratok]:
                     iratok.append((nev, tipus))
+        if len(szovegek) > 1:
+            # több feltétel: a leghosszabb (a legtöbb iratot felsoroló) kérdés, az iratok összesített listájával
+            szovegek = [max(szovegek, key=len)]
+            nevek = [n for n, _ in iratok]
+            if not all(n in szovegek[0] for n in nevek):
+                szovegek = [szovegek[0].split("?")[0].split(" megvan-e")[0] + " megvan-e "
+                            + ", és ".join(nevek) + "?"]
         return Lepes(f"{e}/4.3", "iratok", kerdes_id="4.3", eset_id=e, szoveg=" ".join(szovegek),
                      magyarazat=next(s for s in self.bank.szabalyok if s["id"] == "4.3")["ha_nem_erti"],
                      nem_tudom=False, extra={"iratok": iratok, "feltetelek": teljesul})
@@ -929,7 +955,7 @@ class Vezerlo:
             self.kezelo.valasz(ugy, "eszkoz_neve", d["program"].strip(),
                                f"{regi.ugyfel_valasza} | [2.E.1] {d['program'].strip()}", most, e)
         if d.get("csomag_nem_tudja"):
-            self.kezelo.nem_tudja(ugy, "elofizetesi_konstrukcio", "nem tudom", most, e, "2.E.1")
+            self.kezelo.nem_tudja(ugy, "elofizetesi_konstrukcio", valasz.szoveg or "nem tudom", most, e, "2.E.1")
         else:
             self.kezelo.valasz(ugy, "elofizetesi_konstrukcio", d.get("csomag", "").strip(), d.get("csomag", "").strip(),
                                most, e, kerdes_id="2.E.1")
