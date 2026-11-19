@@ -30,6 +30,7 @@ from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
 from asszisztens.bemutato_ertelmezo import bemutato_kliens
 from asszisztens.beszelgetes import Beszelgetes
 from asszisztens.ertelmezo import MODELL, AnthropicKliens, Ertelmezo
+from asszisztens.munkaanyag import munkaanyag
 from asszisztens.munkamenet import LezartKerdes, Munkamenetkezelo, NincsHozzaferes
 from asszisztens.tarolo import JsonTarolo
 from asszisztens.vezerlo import (
@@ -84,6 +85,7 @@ ss.setdefault("magyarazat", None)   # a „Nem értem” gomb után megjelenő m
 ss.setdefault("szamlalo", 0)        # a beviteli elemek kulcsához: minden válasz után új elemek
 ss.setdefault("esemenyek", [])
 ss.setdefault("felulet", "Beszélgetés")
+ss.setdefault("nezet", "Ügyfél")
 ss.setdefault("ertelmezo", None)
 
 
@@ -180,6 +182,10 @@ def tesztelo_panel():
     if ss.ugy_id is None:
         return
     ugy = kezelo.tarolo.betoltes(ss.ugy_id)
+
+    # 5. mérföldkő: az ügyvédi munkaanyag külön nézetben (Éva döntése, 2026-11-19)
+    ss.nezet = sb.radio("Nézet", ["Ügyfél", "Ügyvédi munkaanyag"], index=["Ügyfél", "Ügyvédi munkaanyag"].index(
+        ss.nezet), horizontal=True)
 
     if sb.button("Új belépés ügyfélként", help="Mintha az ügyfél később visszatérne (folytatás, pótlás)."):
         ss.belepve.discard(ss.ugy_id)
@@ -337,6 +343,14 @@ def ugyfelnezet():
     for szerep, szoveg in naplo():
         with st.chat_message(szerep):
             st.markdown(szoveg)
+
+    # lezárás után a tennivalólista lenyitható és letölthető (Éva döntése, 2026-11-08 és 11-19)
+    if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
+        lista = vezerlo.tennivalolista_szovege(ugy)
+        with st.expander("Tennivalólista", expanded=False):
+            st.markdown(lista)
+        st.download_button("A tennivalólista letöltése", lista, file_name=f"tennivalok_{ugy.ugy_azonosito}.md",
+                           mime="text/markdown", key=kulcs("tennivalo_le"))
 
     if ss.befejezve:
         st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
@@ -794,6 +808,21 @@ def lezaras(ugy, lepes):
                                       adatok={"program": program, "cel": cel}))
 
 
+def ugyvedi_nezet():
+    st.title("Ügyvédi munkaanyag")
+    if ss.ugy_id is None:
+        st.info("Előbb válasszon vagy hozzon létre ügyet a tesztelői panelen.")
+        return
+    ugy = kezelo.tarolo.betoltes(ss.ugy_id)
+    szoveg = munkaanyag(vezerlo, ugy)
+    st.download_button("A munkaanyag letöltése", szoveg, file_name=f"munkaanyag_{ugy.ugy_azonosito}.md",
+                       mime="text/markdown", key=kulcs("munkaanyag_le"))
+    st.markdown(szoveg)
+
+
 esedekes_esemenyek()
 tesztelo_panel()
-ugyfelnezet()
+if ss.nezet == "Ügyvédi munkaanyag":
+    ugyvedi_nezet()
+else:
+    ugyfelnezet()

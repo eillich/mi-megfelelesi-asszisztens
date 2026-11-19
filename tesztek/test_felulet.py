@@ -263,6 +263,13 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     assert any("a felmérést lezártam" in m.value for c in korabbi[0].chat_message for m in c.markdown)
     fo = [m.value for c in bat.main.chat_message for m in c.markdown]
     assert sum("a felmérést lezártam" in u for u in fo) == 1        # csak a lenyitható részben
+    # 5. mérföldkő (Éva döntése, 2026-11-19): lezárás után a tennivalólista lenyitható és letölthető,
+    # az ügyvédi munkaanyag külön nézetben
+    assert any(x.label == "Tennivalólista" for x in bat.expander)
+    bat.sidebar.radio[-1].set_value("Ügyvédi munkaanyag").run()
+    assert not bat.exception
+    assert bat.title[0].value == "Ügyvédi munkaanyag"
+    assert any("## 2. MI-nyilvántartás" in m.value for m in bat.main.markdown)
 
 
 def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):
