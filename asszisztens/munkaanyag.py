@@ -188,6 +188,8 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
           f"kapcsolt vállalkozás: {sz('kapcsolt_vallalkozas', m['kapcsolt_vallalkozas'])}",
           f"- **Tevékenység:** {sz('fo_tevekenyseg', m['fo_tevekenyseg'])}; ügyfelek: {sz('ugyfelkor', m['ugyfelkor'])}",
           f"- **Esetek:** {len(jelenlegi)} jelenlegi, {len(tervezett)} tervezett; nyitott tétel: {len(tennivalok)}",
+          "- **Személyes adat, üzleti titok:** bármely programba bekerülhet; a belső szabályzatban és a "
+          "tanácsadáson kezelendő (az asszisztens nem kérdez rá).",
           "", "**Jelzések fontossági sorrendben:**", ""]
     sorrend = ["J3", "J1", "J2", "J7", "J6", "J4", "J5", "J8"]
     osszes = [(e, j) for e in esetek for j in jelzesek[e.eset_id]]
@@ -227,7 +229,8 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
             ki.append(f"| {nev} | {_cella(sz(mezo, mz))} | {_cella(szoveg)} | {jel} |")
         if f"{e.eset_id}/nehez_eset" in ugy.lepesek:
             ki += ["", "*Nehéz eset:* az elemzés vagy megfigyelés részleteit (alapja, szempontjai, a döntés, ki dönt "
-                       "végül) az asszisztens nem kérdezte meg; az ügyvéd külön tisztázza."]
+                       "végül) és a különleges adatokat (egészségügyi, biometrikus, gyermekek adatai) az asszisztens "
+                       "nem kérdezte meg; az ügyvéd külön tisztázza."]
         feljegyzes = ugy.lepesek.get(f"{e.eset_id}/4.3/ismert", {}).get("megjegyzes")
         if feljegyzes:
             ki += ["", f"*Feljegyzés:* {feljegyzes}"]

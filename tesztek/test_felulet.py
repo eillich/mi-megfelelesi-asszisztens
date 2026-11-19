@@ -108,7 +108,7 @@ def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset(), meddig=None):
 
 def test_teljes_beszelgetes_a_feluleten(at):
     ugy, lepesek = vegigvisz(at)
-    assert {"0", "1.1", "2.1/programok", "E1/2.E.1", "2.11", "E1/3.1", "E1/3.11", "4.1", "5.3", "5.4"} <= set(lepesek)
+    assert {"0", "1.1", "2.1/programok", "E1/2.E.1", "2.11", "E1/3.1", "4.1", "5.3", "5.4"} <= set(lepesek)
     assert ugy.eset("E1").mezok["elofizetesi_konstrukcio"].ertek == "üzleti csomag"
     assert ugy.munkamenet.osszefoglalo_megerositve is True
     assert any("a felmérést lezártam" in c.markdown[0].value for c in at.chat_message if c.markdown)

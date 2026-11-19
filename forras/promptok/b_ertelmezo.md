@@ -35,6 +35,7 @@ Technikai keret: Claude Sonnet 5.5; válaszonként egy hívás; a kimenet előí
 > 19. **A hozzáférés módja a csomagból.** A 2.E-nél, ha a csomag vagy az ügyfél leírása egyértelműen mutatja a hozzáférés módját, add meg a kódját akkor is, ha az ügyfél nem a felsorolt szavakkal mondta: üzleti, csapat- vagy céges csomag (például ChatGPT Business, Claude Team, Copilot for Microsoft 365) → `ceges_elofizetes`; egy másik előfizetéshez vagy programhoz ingyenesen jár, abba van beépítve → `mas_szoftverbe_epitett`; ingyenes fiók → `ingyenes_fiok`. Ha nem egyértelmű, hagyd üresen.
 > 20. **Irat megléte.** Ha az ügyfél szerint egy irat megvan, akkor is `atadando`, ha nem tudja pontosan, hol van („megvan valahol”). `nem_tudja` csak akkor, ha azt sem tudja, létezik-e.
 > 21. **Ismeretlen program neve.** Ha a program neve „ismeretlen program”, és az ügyfél a válaszában megnevezi (például „AI chat a neve”), add meg az `adatok.program_neve` mezőben, szó szerint.
+> 22. **Ami a célból nyilvánvaló.** A 3.1-nél töltsd ki, ha a cél egyértelműen megadja: `kimenet_a_celbol` (levél, ajánlat → ügyfélhez; hirdetés, honlapszöveg, közösségi bejegyzés → nyilvános; belső jegyzet → a cégen belül), `erintettek_a_celbol` (levél → ügyfelek; hirdetés → a nyilvánosság), `nyilvanos_felulet` (igaz, ha a program a honlapon, webshopban vagy telefonon magától válaszol kívülállóknak). Ha a cél általános vagy többféle lehet, hagyd üresen: a vezérlő ilyenkor kérdez.
 
 ## 2. A lépésenkénti üzenet (a vezérlő tölti ki)
 

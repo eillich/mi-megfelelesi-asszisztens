@@ -681,8 +681,7 @@ def test_potlasban_igen_a_teruletre_programfelvetel_es_teljes_melyites(tmp_path)
     kulcsok, vege = _potlas(f, {"P1/2.4": "Igen, a Tidio válaszol a honlapon"})
     uj = next(e for e in f.ugy.esetek if e.mezok["eszkoz_neve"].ertek == "Tidio")
     assert uj.feltarasi_terulet == "2.4"
-    for k in ("P1/2.4/programok", f"{uj.eset_id}/2.E.1", f"{uj.eset_id}/3.1", f"{uj.eset_id}/3.9.0",
-              f"{uj.eset_id}/3.11"):
+    for k in ("P1/2.4/programok", f"{uj.eset_id}/2.E.1", f"{uj.eset_id}/3.1", f"{uj.eset_id}/3.9.0"):
         assert k in kulcsok
     assert uj.mezok["felhasznalok"].allapot == "megvalaszolt"
     assert vege.lepes.tipus == "potlas_vege"

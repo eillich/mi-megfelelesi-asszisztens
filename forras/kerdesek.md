@@ -1,4 +1,4 @@
-# Az asszisztens kérdései (v19, 2026. november 19.) – 0–5. modul
+# Az asszisztens kérdései (v20, 2026. november 19.) – 0–5. modul
 
 A kérdezési modulok (`claude/kerdezesi-modulok.md`, v9) kérdéseinek szövege, az adatszerkezet (`claude/adatszerkezet.md`, v9) mezőihez rendelve. A „kitől tudhatja meg” tippek az ügyfél tennivalólistájára kerülnek (`claude/kimenetek.md`, v7, 1. pont). A 3. modul kérdései a modulterv (v9) rögzített mélyítési sorrendjét és feltételes kérdéseit követik (az elemzés alapja és felhasználása, a rangsorolás szempontjai, a gépi jelleg jelzése, a valósághűség).
 
@@ -425,7 +425,7 @@ A modulterv (v9) három feltételes kérdése (4.1–4.3). Előttük egy nyitó 
 - **Kérdés:** „Kerül-e a programba olyan adat, amelyből valaki azonosítható, például név, e-mail-cím, telefonszám, fénykép vagy hangfelvétel? Ha igen, milyen adatok?”
 - **Ha nem érti:** „Például a levélben szerepel az ügyfél neve, a csevegőablakba a vásárló beírja a telefonszámát, vagy a telefonáló elmondja a panaszát, benne a betegségét.”
 - **Pontosítás:** ha igen, de nem derül ki, milyen adatok: „Milyen adatokról van szó?”
-- **Feltétel:** mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.
+- **Feltétel:** kivezetve (Éva döntése, 2026-11-19): a kérdés nem hangzik el; bármely programba kerülhet személyes adat és üzleti titok, ezt a belső szabályzat és az ügyvéd kezeli, a munkaanyag jelzi. Korábban: mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.
 - **Tipp:** „A programot használó kollégától vagy a rendszergazdától tudhatja meg.”
 
 #### A rövid út: levezetett értékek
@@ -747,3 +747,7 @@ A 4. mérföldkőben a modell értelmezi az ügyfél szabad válaszát (`claude/
   3. *A csomag:* ha az ügyfél leírja (például jár egy másik előfizetéshez), a leírása rögzül, nem a nem tudom.
   4. *Név vagy cél nélküli program a területi kérdésnél* a terület céljával kerül fel, ismétlés nélkül.
   5. *A 4.3 több feltételnél* egyetlen kérdés az iratok összesített listájával.
+- **A v20 módosításai – kevesebb, nyilvánvaló kérdés (Éva döntései, 2026-11-19):**
+  1. *Ismert szolgáltatónál nincs iratkérdés* (4.3), a hozzáférés módjától függetlenül, mert a feltételek és a dokumentáció nyilvánosak; kivétel az egyedi vállalati szerződés és a saját fejlesztés. Az ügyvéd a munkaanyagban feljegyzést kap, az előfizetés kezdete (2.E.4) ilyenkor is elhangzik.
+  2. *Ami a célból nyilvánvaló, azt nem kérdezi, és vissza sem kérdez:* levélnél a kimenet az ügyfélhez jut, az érintettek az ügyfelek; hirdetésnél a kimenet nyilvános, az érintett a nyilvánosság; nyilvános felületen (webes chat, gépi hang) bárki használja, a kimenet nyilvános, kívülállók közvetlenül kommunikálnak vele. Az összefoglaló a korábbi válaszai alapján jelöléssel mutatja, az ügyfél ott javíthat. A gépi bemutatkozás (9.1) továbbra is kérdés.
+  3. *A személyes adat kérdése (3.11) kivezetve.* Bármely programba kerülhet személyes adat és üzleti titok; ezt a belső szabályzat és az ügyvéd kezeli. Egyszerű eszközöknél ez adatvédelmi, nem MI-rendeleti kérdés (az alapszabály szerint nem kérdezzük); a különleges adatokat a nehéz eseteknél az ügyvéd tisztázza. Korlát: a T07 elvárt ténye (egészségügyi adat a telefonálótól) így nem rögzül.

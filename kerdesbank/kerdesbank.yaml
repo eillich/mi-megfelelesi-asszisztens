@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v19, 2026. november 19.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v20, 2026. november 19.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -459,7 +459,7 @@ kerdesek:
   kerdes: Kerül-e a programba olyan adat, amelyből valaki azonosítható, például név, e-mail-cím, telefonszám, fénykép vagy hangfelvétel? Ha igen, milyen adatok?
   ha_nem_erti: Például a levélben szerepel az ügyfél neve, a csevegőablakba a vásárló beírja a telefonszámát, vagy a telefonáló elmondja a panaszát, benne a betegségét.
   pontositas: 'ha igen, de nem derül ki, milyen adatok: „Milyen adatokról van szó?”'
-  feltetel: 'mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.'
+  feltetel: 'kivezetve (Éva döntése, 2026-11-19): a kérdés nem hangzik el; bármely programba kerülhet személyes adat és üzleti titok, ezt a belső szabályzat és az ügyvéd kezeli, a munkaanyag jelzi. Korábban: mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.'
   tipp: A programot használó kollégától vagy a rendszergazdától tudhatja meg.
 - id: 3.T.1
   modul: 3
