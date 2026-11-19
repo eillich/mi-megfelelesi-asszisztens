@@ -26,7 +26,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon, ugyan
 
 Automatikus ellenőrzés: 189 teszt (API-kulcs nélkül, rögzített modellkimenetekkel), GitHub Actionsben minden feltöltésnél.
 
-## A két változat egy élő próbán (kitalált ügy, azonos tényekkel)
+## A két változat egy-egy élő próbán (kitalált ügy; az ELO-8 az ELO-7 cégéből kiindulva, részben eltérő válaszokkal)
 
 | | „B” (ELO-7) | „A” (ELO-8) |
 |---|---|---|
