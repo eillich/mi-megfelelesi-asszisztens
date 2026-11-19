@@ -1101,3 +1101,51 @@ def test_lezaras_utan_nincs_visszalepes(tmp_path):
     f.amig(lambda k: k.lepes.tipus != "lezaras")
     f.mond("Igen")
     assert not f.b.visszaleheto(f.ugy)
+
+
+# --- ELO-6 adatvesztési javítások (Éva jóváhagyása, 2026-11-19) -------------------------------
+
+def test_ket_nev_nelkuli_program_nem_azonos(tmp_path):
+    """ELO-6: a HR-program (név nélkül) a webshop-chat (név nélkül) 2.E-jét kapta, mert mindkettő
+    „ismeretlen program” volt. Két név nélküli program sosem azonos."""
+    nt = {"szandek": "nem_tudom", "megjegyzes": "x"}
+    igen = {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}
+    f = Futtato(tmp_path, {"2.4": igen, "2.4/programok": nt, "2.6": igen, "2.6/programok": nt})
+    f.amig(lambda k: k.lepes.kulcs != "2.4")
+    f.mond("Igen")
+    f.mond("Nem tudom")
+    elso = f.ugy.esetek[-1]
+    f.amig(lambda k: k.lepes.kulcs != "2.6")
+    f.mond("Igen")
+    f.mond("Nem tudom")
+    masodik = f.ugy.esetek[-1]
+    assert masodik is not elso and masodik.mezok["eszkoz_neve"].ertek == "ismeretlen program"
+    assert f.v._ugyanaz_a_program(f.ugy, masodik) is None
+    assert f.kerdes().lepes.kulcs == f"{masodik.eset_id}/2.E.1"      # a saját csomagkérdése elhangzik
+    tetelek = f.v._azonos_program_osszevonasa(f.ugy, f.v.tennivalok(f.ugy))
+    assert all(not t.tarsak for t in tetelek)
+
+
+def test_intezkedes_irata_gombbal_modell_nelkul_rogzul(tmp_path):
+    """ELO-6: „volt egy oktatás” → „Igen, megvan” gomb; a modell nem tudta, mihez kösse, az irat elveszett."""
+    f = Futtato(tmp_path, {"4.1": {"szandek": "valasz", "megjegyzes": "x"}})
+    f.amig(lambda k: k.lepes.kulcs != "4.1")
+    f.mond("volt egy oktatás")
+    k = f.kerdes()
+    assert k.lepes.kulcs == "4.1/iratok" and k.lepes.extra["intezkedes"] == "volt egy oktatás"
+    hivas = len(f.kliens.hivasok)
+    f.mond("Igen, megvan")
+    assert len(f.kliens.hivasok) == hivas                       # modellhívás nélkül
+    assert [(d.megnevezes, d.allapot) for d in f.ugy.dokumentumok] == [("írásos anyag: volt egy oktatás", "atadando")]
+    assert f.kerdes().lepes.kulcs != "4.1/iratok"
+
+
+def test_intezkedes_irata_megnevezes_nelkul_a_4_1_bol(tmp_path):
+    """Szabad szövegnél, ha a modell nem nevez meg iratot, az intézkedés nevét kapja."""
+    f = Futtato(tmp_path, {"4.1": {"szandek": "valasz", "megjegyzes": "x"},
+                           "4.1/iratok": {"szandek": "valasz", "megjegyzes": "x",
+                                          "adatok": {"intezkedesek": [{"allapot": "atadando"}], "kesz": True}}})
+    f.amig(lambda k: k.lepes.kulcs != "4.1")
+    f.mond("volt egy oktatás")
+    f.mond("igen, a prezentáció megvan")
+    assert [(d.megnevezes, d.allapot) for d in f.ugy.dokumentumok] == [("írásos anyag: volt egy oktatás", "atadando")]

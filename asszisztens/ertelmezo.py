@@ -20,7 +20,8 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .adatmodell import Ugy
-from .vezerlo import (CIMKEK, IRAT_VALASZOK, TENY_KULCSOK, TERULETEK, Lepes, Valasz, Vezerlo, cimke, idezetek)
+from .vezerlo import (CIMKEK, IRAT_VALASZOK, TENY_KULCSOK, TERULETEK, Lepes, Valasz, Vezerlo, cimke, idezetek,
+                      irat_neve)
 
 MODELL = "claude-sonnet-5-5"
 UTASITAS_FAJL = Path(__file__).resolve().parent.parent / "forras" / "promptok" / "b_ertelmezo.md"
@@ -360,7 +361,9 @@ class Ertelmezo:
             return [f"  iratok: {'; '.join(nevek)}", "  irat-kódok: megvan → atadando; nincs → nincs; "
                     "nem tudom → nem_tudja"]
         if t == "intezkedes_iratok":
-            return ["  adatok: intezkedesek [{megnevezes, allapot (atadando / nincs / nem_tudja)}], kesz"]
+            return ["  adatok: intezkedesek [{megnevezes, allapot (atadando / nincs / nem_tudja)}], kesz",
+                    f"  a 4.1-ben említett intézkedés: {lepes.extra.get('intezkedes') or 'nem ismert'}; ha az "
+                    "ügyfél nem nevez meg külön iratot, ennek az írásos anyagáról van szó"]
         if t == "jogi_kerdesek":
             return ["  adatok: kesz (ha nincs több kérdése); a kérdéseket a jogi_kerdesek listába"]
         if t == "osszefoglalo":
@@ -662,7 +665,10 @@ class Ertelmezo:
                 # az utasítás korábbi táblázata „iras” néven adta meg (ELO-5: az irat elveszett) – mindkettő jó
                 allapot = x.get("allapot") or x.get("iras")
                 if not x.get("megnevezes"):
-                    continue
+                    if not allapot:
+                        continue
+                    # megnevezés nélkül: a 4.1-ben említett intézkedés irata (ELO-6)
+                    x = {**x, "megnevezes": irat_neve(lepes.extra.get("intezkedes"))}
                 if allapot not in {k for _, k in IRAT_VALASZOK}:
                     raise ValueError(f"érvénytelen irat-állapot: {x.get('megnevezes')}={allapot}")
                 ki_lista.append(Valasz(muvelet="hozzaad", szoveg=szoveg,
