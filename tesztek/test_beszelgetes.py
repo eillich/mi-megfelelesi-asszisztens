@@ -233,44 +233,44 @@ def test_program_cel_nelkul_ismetles(tmp_path):
 def test_elore_elmondott_valasz_megerositese(tmp_path):
     idezet = "a válaszleveleket persze megkapják a vásárlók"
     f = Futtato(tmp_path, {
-        "E1/3.2": {"szandek": "valasz", "megjegyzes": "x", "elore": [
-            {"mezo": "kimenet_felhasznalasa", "ertek": ["ugyfelnek"], "idezet": idezet}]},
-        "E1/3.3": {"szandek": "valasz", "ertek": ["ugyfelnek"], "megjegyzes": "megerősítette"},
+        "E1/3.1": {"szandek": "valasz", "megjegyzes": "x", "elore": [
+            {"mezo": "erintett_szemelyek", "ertek": ["ugyfelek"], "idezet": idezet}]},
+        "E1/3.7": {"szandek": "valasz", "ertek": ["ugyfelek"], "megjegyzes": "megerősítette"},
     })
-    f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
     f.mond(f"Hárman használjuk, és {idezet}.")
     k = f.kerdes()
-    assert k.lepes.kulcs == "E1/3.3" and k.uzenetek[-1].endswith(f"\n\nÚgy jegyeztem fel, hogy „{idezet}”. Jól értem?")
-    assert k.uzenetek[-1].startswith(f.v.bank.kerdes("3.3").kerdes)
+    assert k.lepes.kulcs == "E1/3.7" and k.uzenetek[-1].endswith(f"\n\nÚgy jegyeztem fel, hogy „{idezet}”. Jól értem?")
+    assert k.uzenetek[-1].startswith(f.v.bank.kerdes("3.7").kerdes)
     assert k.gombok == ["Igen", "Nem egészen"]
     f.mond("Igen")
-    m = f.ugy.eset("E1").mezok["kimenet_felhasznalasa"]
-    assert m.ertek == ["ugyfelnek"] and m.ugyfel_valasza.startswith(f"{idezet} [megerősítés] Igen")
-    assert "E1/kimenet_felhasznalasa" not in f.ugy.beszelgetes["elore"]
+    m = f.ugy.eset("E1").mezok["erintett_szemelyek"]
+    assert m.ertek == ["ugyfelek"] and m.ugyfel_valasza.startswith(f"{idezet} [megerősítés] Igen")
+    assert "E1/erintett_szemelyek" not in f.ugy.beszelgetes["elore"]
 
 
 def test_elore_idezet_csak_a_valasz_szovegebol(tmp_path):
-    f = Futtato(tmp_path, {"E1/3.2": {"szandek": "valasz", "megjegyzes": "x", "elore": [
-        {"mezo": "kimenet_felhasznalasa", "ertek": ["ugyfelnek"], "idezet": "kitalált mondat"}]}})
-    f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    f = Futtato(tmp_path, {"E1/3.1": {"szandek": "valasz", "megjegyzes": "x", "elore": [
+        {"mezo": "erintett_szemelyek", "ertek": ["ugyfelek"], "idezet": "kitalált mondat"}]}})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
     f.mond("Hárman használjuk.")
     assert f.ugy.beszelgetes.get("elore", {}) == {}
-    assert f.kerdes().uzenetek[-1] == f.v.bank.kerdes("3.3").kerdes
+    assert f.kerdes().uzenetek[-1] == f.v.bank.kerdes("3.7").kerdes
 
 
 def test_ellentmondas_rogzitett_mondattal(tmp_path):
-    f = Futtato(tmp_path, {"E1/3.3": [
-        {"szandek": "valasz", "ertek": ["belso"], "megjegyzes": "x",
+    f = Futtato(tmp_path, {"E1/3.7": [
+        {"szandek": "valasz", "ertek": ["munkavallalok"], "megjegyzes": "x",
          "ellentmondas": {"korabbi": "a vásárlók is használják", "mostani_idezet": "csak mi látjuk"}},
-        {"szandek": "valasz", "ertek": ["ugyfelnek"], "megjegyzes": "tisztázva"}]})
-    f.amig(lambda f: f.lepes.kulcs != "E1/3.3")
+        {"szandek": "valasz", "ertek": ["ugyfelek"], "megjegyzes": "tisztázva"}]})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.7")
     f.mond("csak mi látjuk")
     k = f.kerdes()
     assert k.uzenetek[0].startswith("**") and k.uzenetek[1:] == ["Korábban azt mondta: „a vásárlók is használják”. Most úgy értem: „csak mi látjuk”. "
                           "Melyik a pontos?"]
     f.mond("A vásárlók is megkapják a leveleket.")
-    m = f.ugy.eset("E1").mezok["kimenet_felhasznalasa"]
-    assert m.ertek == ["ugyfelnek"] and "[tisztázás]" in m.ugyfel_valasza
+    m = f.ugy.eset("E1").mezok["erintett_szemelyek"]
+    assert m.ertek == ["ugyfelek"] and "[tisztázás]" in m.ugyfel_valasza
 
 
 def test_uj_program_menet_kozben(tmp_path):
@@ -507,7 +507,7 @@ def test_programcimke_a_2E_es_a_melyites_kerdesei_folott(tmp_path):
     f = _elo3(tmp_path, {"szandek": "valasz", "megjegyzes": "x", "adatok": {"kesz": True}})
     k = f.amig(lambda f: f.lepes.kulcs != "E1/2.E.1")
     assert k.uzenetek[0] == "**Copilot – levelek**"
-    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.7")
     assert k.uzenetek[0] == f"**Copilot – {f.ugy.eset('E1').mezok['felhasznalasi_cel'].ertek}**"
 
 
@@ -543,7 +543,7 @@ def test_rovid_cel_a_cimkeben_a_szo_szerinti_valasz_megmarad(tmp_path):
     f.mond(valasz)
     cel = f.ugy.eset("E1").mezok["felhasznalasi_cel"]
     assert cel.ertek == "e-mailek szövegének megírása" and valasz in cel.ugyfel_valasza
-    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    k = f.amig(lambda f: f.lepes.kulcs != "E1/3.7")
     assert k.uzenetek[0] == "**Copilot – e-mailek szövegének megírása**"
 
 
@@ -575,9 +575,9 @@ def _copilot_310(tmp_path, **tobbi):
 
 def test_megerosites_gombjai_ujrarajzolaskor_is_megmaradnak(tmp_path):
     idezet = "a válaszleveleket persze megkapják a vásárlók"
-    f = Futtato(tmp_path, {"E1/3.2": {"szandek": "valasz", "megjegyzes": "x", "elore": [
-        {"mezo": "kimenet_felhasznalasa", "ertek": ["ugyfelnek"], "idezet": idezet}]}})
-    f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    f = Futtato(tmp_path, {"E1/3.1": {"szandek": "valasz", "megjegyzes": "x", "elore": [
+        {"mezo": "erintett_szemelyek", "ertek": ["ugyfelek"], "idezet": idezet}]}})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
     f.mond(f"Hárman használjuk, és {idezet}.")
     assert f.kerdes().gombok == ["Igen", "Nem egészen"]
     assert f.kerdes().gombok == ["Igen", "Nem egészen"]   # a Streamlit újrarajzol
@@ -585,17 +585,17 @@ def test_megerosites_gombjai_ujrarajzolaskor_is_megmaradnak(tmp_path):
 
 def test_nem_egeszen_utan_a_rogzitett_kerdes_jon_nem_nem_tudom(tmp_path):
     idezet = "a válaszleveleket persze megkapják a vásárlók"
-    f = Futtato(tmp_path, {"E1/3.2": {"szandek": "valasz", "megjegyzes": "x", "elore": [
-        {"mezo": "kimenet_felhasznalasa", "ertek": ["ugyfelnek"], "idezet": idezet}]}})
-    f.amig(lambda f: f.lepes.kulcs != "E1/3.2")
+    f = Futtato(tmp_path, {"E1/3.1": {"szandek": "valasz", "megjegyzes": "x", "elore": [
+        {"mezo": "erintett_szemelyek", "ertek": ["ugyfelek"], "idezet": idezet}]}})
+    f.amig(lambda f: f.lepes.kulcs != "E1/3.1")
     f.mond(f"Hárman használjuk, és {idezet}.")
     f.kerdes()
     hivas = len(f.kliens.hivasok)
     f.mond("Nem egészen")
     assert len(f.kliens.hivasok) == hivas                     # modellhívás nélkül
     k = f.kerdes()
-    assert k.lepes.kulcs == "E1/3.3" and k.uzenetek[-1] == f.v.bank.kerdes("3.3").kerdes
-    assert f.ugy.eset("E1").mezok["kimenet_felhasznalasa"].allapot != "nem_tudja"
+    assert k.lepes.kulcs == "E1/3.7" and k.uzenetek[-1] == f.v.bank.kerdes("3.7").kerdes
+    assert f.ugy.eset("E1").mezok["erintett_szemelyek"].allapot != "nem_tudja"
 
 
 def test_kovetokerdesnel_nincs_megerosites(tmp_path):
@@ -629,29 +629,6 @@ def _melyites_3_5_ig(tmp_path, tenyek, terulet="2.2"):
     return f, k
 
 
-def test_tartalomkeszito_celnal_az_5_lepes_levezetve(tmp_path):
-    f, k = _melyites_3_5_ig(tmp_path, {"jel_4": False, "cel_tartalomkeszites": True})
-    assert k.lepes.kulcs == "E1/3.7"
-    assert "E1/3.4.0" not in f.ugy.lepesek and "E1/3.5" in f.ugy.lepesek
-    m = f.ugy.eset("E1").mezok["szemelyekrol_szolo_dontes"]
-    assert m.ertek == "nem" and m.ugyfel_valasza.startswith("[levezetve")
-    assert "Döntés emberekről: nem (a korábbi válaszai alapján)." in f.v.osszefoglalo(f.ugy)
-
-
-def test_bizonytalan_celnal_az_5_lepes_elhangzik(tmp_path):
-    f, k = _melyites_3_5_ig(tmp_path, {"jel_4": False})
-    assert k.lepes.kulcs == "E1/3.5"
-
-
-def test_hr_teruletrol_az_5_lepes_mindig_elhangzik(tmp_path):
-    f, k = _melyites_3_5_ig(tmp_path, {"jel_4": False, "cel_tartalomkeszites": True}, terulet="2.6")
-    assert k.lepes.kulcs == "E1/3.4.0"          # a 2.6-ról: a 4.0 elhangzik
-    f.mond("Nem")
-    assert f.kerdes().lepes.kulcs == "E1/3.5"   # és az 5. lépés is
-
-
-# --- ELO-4, 3. rész: zárás és pótlás ------------------------------------------------------------
-
 def _lezarva(tmp_path, kulonleges):
     f = Futtato(tmp_path, kulonleges)
     f.amig(lambda k: k.lepes.tipus != "lezaras")
@@ -681,13 +658,10 @@ def test_potlasban_igen_a_teruletre_programfelvetel_es_teljes_melyites(tmp_path)
     kulcsok, vege = _potlas(f, {"P1/2.4": "Igen, a Tidio válaszol a honlapon"})
     uj = next(e for e in f.ugy.esetek if e.mezok["eszkoz_neve"].ertek == "Tidio")
     assert uj.feltarasi_terulet == "2.4"
-    for k in ("P1/2.4/programok", f"{uj.eset_id}/2.E.1", f"{uj.eset_id}/3.1", f"{uj.eset_id}/3.9.0",
-              f"{uj.eset_id}/3.11"):
+    for k in ("P1/2.4/programok", f"{uj.eset_id}/2.E.1", f"{uj.eset_id}/3.1", f"{uj.eset_id}/3.9.0"):
         assert k in kulcsok
-    assert uj.mezok["felhasznalok"].allapot == "megvalaszolt"
     assert vege.lepes.tipus == "potlas_vege"
-    # az új eset iratai is elhangzanak (Éva döntése, 2026-11-07)
-    assert f"P1/{uj.eset_id}/4.3" in kulcsok and uj.dokumentumok
+    # az iratkérdés a feltételek szerint (a webes chatnél a 3.8 kivezetése óta nincs; Éva döntése, 2026-11-19)
 
 
 def test_potlasban_a_programnev_rogzul_a_szallito_kerdes_elmarad(tmp_path):
@@ -783,17 +757,6 @@ def test_reszletes_igen_utan_nincs_kulon_kerdes(tmp_path):
     assert f.kerdes().lepes.kulcs == "4.1/iratok"
 
 
-def test_puszta_igen_utan_a_3_9_1_nel_a_bemutatkozas(tmp_path):
-    f = Futtato(tmp_path, {
-        "2.4": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
-                "adatok": {"programok": [{"program": "Tidio", "cel": "válaszol a honlapon"}]}},
-        "E1/3.9.0": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
-    f.amig(lambda k: k.lepes.kulcs != "E1/3.9.1")
-    f.mond("Igen")
-    k = f.kerdes()
-    assert k.lepes.kulcs == "E1/3.9.1/pont" and k.uzenetek[-1] == "Emlékszik, mit mond vagy ír pontosan az elején?"
-
-
 def test_puszta_igen():
     from asszisztens.vezerlo import puszta_igen
     assert puszta_igen("Igen") and puszta_igen(" igen. ") and not puszta_igen("Igen, szabályzatunk van")
@@ -812,18 +775,6 @@ def test_masodszor_sem_erti_nem_tudja_es_tovabblep(tmp_path):
     assert f.kerdes().lepes.kulcs == "1.3"
     assert f.ugy.modell_naplo[-1]["nem_ertette"] is True
     assert any(t.mezo == "vallalkozas_formaja" for t in f.v.tennivalok(f.ugy))
-
-
-def test_magyarazat_nelkuli_kerdesnel_nem_ismetel(tmp_path):
-    """A 3.4.0-nak nincs magyarázata: a beírt „nem értem” után nem ismétlődik ugyanaz a kérdés."""
-    f = Futtato(tmp_path, {
-        "2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x",
-                "adatok": {"programok": [{"program": "Copilot", "cel": "értekezletek leirata"}]}},
-        "E1/3.4.0": {"szandek": "nem_erti", "megjegyzes": "nem érti"}})
-    f.amig(lambda k: k.lepes.kulcs != "E1/3.4.0")
-    f.mond("ezt nem értem")
-    assert f.ugy.lepesek["E1/3.4.0"]["allapot"] == "nem_tudja"
-    assert f.kerdes().lepes.kulcs != "E1/3.4.0"
 
 
 def test_egy_iratnal_megvan_nincs_nem_tudom_gomb(tmp_path):
@@ -846,24 +797,6 @@ def _chatgpt(tmp_path, **tobbi):
     return Futtato(tmp_path, k)
 
 
-def test_elofizetes_kezdete_pontos_datum(tmp_path):
-    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": True}}})
-    k = f.amig(lambda k: k.lepes.kulcs != "E1/2.E.4")
-    assert k.uzenetek[-1] == "Pontosan mióta használják ezt a programot ezzel az előfizetéssel?"
-    f.mond("2024. március 4. óta")
-    m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
-    assert m.allapot == "megvalaszolt" and m.ertek == "2024. március 4. óta"
-
-
-def test_elofizetes_kezdete_nem_pontos_a_listara_kerul(tmp_path):
-    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": False}}})
-    f.amig(lambda k: k.lepes.kulcs != "E1/2.E.4")
-    f.mond("tavaly óta")
-    m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
-    assert m.allapot == "nem_tudja" and m.ugyfel_valasza == "tavaly óta"   # a közelítő válasz megmarad
-    assert any(t.mezo == "elofizetes_kezdete" for t in f.v.tennivalok(f.ugy))
-
-
 def test_sajat_fejlesztesnel_nincs_kezdet_kerdes(tmp_path):
     f = _chatgpt(tmp_path, **{"E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x", "adatok": {
         "program": "ChatGPT", "csomag": "API", "hozzaferes": "sajat_fejlesztes_api"}}})
@@ -873,12 +806,12 @@ def test_sajat_fejlesztesnel_nincs_kezdet_kerdes(tmp_path):
 
 def test_ismert_szolgaltatonal_nincs_termekleiras_keres_feljegyzes_van(tmp_path):
     """Éva döntése (2026-11-08, „a)”): ismert szolgáltató, szabványos előfizetés → nincs 4.3.6."""
-    f = _chatgpt(tmp_path, **{"E1/2.E.4": {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": True}},
-                              "E1/3.5": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
+    f = _chatgpt(tmp_path)
+    f.kezelo.ertelmezes_beallitasa(f.ugy, "E1/jel_4", True)   # nehéz eset: a 4.3 feltétele teljesülne
     f.amig(lambda k: k.lepes.tipus != "lezaras")
     assert "E1/4.3" not in f.ugy.lepesek
     fj = f.ugy.lepesek["E1/4.3/ismert"]["megjegyzes"]
-    assert "az ügyvéd keresi meg" in fj and "a válaszom" in fj
+    assert "az ügyvéd keresi meg" in fj
 
 
 def test_tennivalolista_reszei_email_es_indok(tmp_path):
@@ -909,10 +842,9 @@ def test_osszefoglaloban_bemutatkozas_valosaghuseg_pontositas(tmp_path):
                 "adatok": {"programok": [{"program": "Tidio", "cel": "válaszol a honlapon"}]}},
         "E1/3.9.0": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
         "E1/3.10.0": {"szandek": "valasz", "ertek": ["kep"], "megjegyzes": "x"},
-        "E1/3.3": {"szandek": "valasz", "ertek": ["nyilvanos"], "megjegyzes": "x"},
-        "E1/3.5": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"}})
+        "3.12": {"szandek": "valasz", "megjegyzes": "x"}})
     valaszok = {"E1/3.9.1": "Azt írja: a cég virtuális asszisztense vagyok", "E1/3.10.1": "rajzolt hatású",
-                "E1/3.5/pont": "kit hívnak be interjúra"}
+                "3.12": "igen, a HR-program alapján hívjuk be a jelentkezőket"}
     for _ in range(300):
         k = f.kerdes()
         if k.lepes.tipus == "osszefoglalo":
@@ -921,7 +853,7 @@ def test_osszefoglaloban_bemutatkozas_valosaghuseg_pontositas(tmp_path):
     o = f.v.osszefoglalo(f.ugy)
     assert "igen (bemutatkozás: „Azt írja: a cég virtuális asszisztense vagyok”)" in o
     assert "kép (valósághűség: „rajzolt hatású”)" in o
-    assert "Döntés emberekről: igen (kit hívnak be interjúra)" in o
+    assert "**Döntés emberekről programmal:** igen, a HR-program alapján hívjuk be a jelentkezőket." in o
 
 
 def test_pontosito_kerdesek_kinalata(tmp_path):
@@ -1040,20 +972,6 @@ def test_osszefoglalo_megerosites_igen_nelkul_es_jeloles_helye():
         == "a dolgozók – kb 50"
 
 
-def test_elofizetes_kezdete_erteke_a_vegso_valasz(tmp_path):
-    f = _chatgpt(tmp_path, **{"E1/2.E.4": [
-        {"szandek": "valasz", "megjegyzes": "x", "pontositas": 2, "tenyek": {"kezdete_pontos": False}},
-        {"szandek": "valasz", "megjegyzes": "x", "tenyek": {"kezdete_pontos": True}}]})
-    f.amig(lambda k: k.lepes.kulcs != "E1/2.E.4")
-    f.mond("idén júniusban")
-    f.mond("2026.06.01")
-    m = f.ugy.eset("E1").mezok["elofizetes_kezdete"]
-    assert m.ertek == "2026.06.01" and "idén júniusban" in m.ugyfel_valasza
-
-
-
-# --- gombok és visszalépés (Éva döntései, 2026-11-08) ----------------------------------------------
-
 def test_meg_program_igen_utan_a_koveto_kerdes(tmp_path):
     f = Futtato(tmp_path, {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
                            "2.2/programok": [
@@ -1149,3 +1067,71 @@ def test_intezkedes_irata_megnevezes_nelkul_a_4_1_bol(tmp_path):
     f.mond("volt egy oktatás")
     f.mond("igen, a prezentáció megvan")
     assert [(d.megnevezes, d.allapot) for d in f.ugy.dokumentumok] == [("írásos anyag: volt egy oktatás", "atadando")]
+
+
+# --- ELO-6 javításai, 2. kör (Éva döntése, 2026-11-19) ------------------------------------------
+
+def test_csomag_az_ugyfel_szavaival_ha_a_modell_nem_ad_nevet(tmp_path):
+    f = _chatgpt(tmp_path, **{"E1/2.E.1": {"szandek": "valasz", "megjegyzes": "x",
+                                           "adatok": {"program": "Copilot", "csomag": None,
+                                                      "hozzaferes": "mas_szoftverbe_epitett"}}})
+    f.amig(lambda k: k.lepes.kulcs != "E1/2.E.1")
+    f.mond("Ami a MS előfizetéshez jár ingyenesen")
+    m = f.ugy.eset("E1").mezok["elofizetesi_konstrukcio"]
+    assert m.allapot == "megvalaszolt" and m.ertek == "Ami a MS előfizetéshez jár ingyenesen"
+
+
+def test_teruleti_programfelvetel_cel_nelkul_a_terulet_celjaval(tmp_path):
+    f = Futtato(tmp_path, {"2.4": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x"},
+                           "2.4/programok": {"szandek": "valasz", "megjegyzes": "x",
+                                             "adatok": {"programok": [{"program": "webshop chat"}]}}})
+    f.amig(lambda k: k.lepes.kulcs != "2.4")
+    f.mond("Igen")
+    f.mond("Nem tudom a nevét, a webshop szolgáltatón keresztül fizetjük, webshop chat")
+    e = f.ugy.esetek[-1]
+    assert e.mezok["eszkoz_neve"].ertek == "webshop chat" and e.mezok["felhasznalasi_cel"].ertek
+
+
+def test_iratkerdes_tobb_feltetelnel_egyszer(tmp_path):
+    from asszisztens.adatmodell import Mezo
+    f = Futtato(tmp_path)
+    eset = f.kezelo.uj_eset(f.ugy, "Szűrő", "jelentkezők", f.most, feltarasi_terulet="2.6")
+    eset.mezok["szemelyekrol_szolo_dontes"] = Mezo("igen", "igen", "megvalaszolt")
+    eset.mezok["sajat_nev_alatt"] = Mezo(None, "nem tudom", "nem_tudja")
+    lepes = f.v._eset_iratai(f.ugy, eset)
+    assert lepes.szoveg.count("?") == 1
+    assert "szerződés" in lepes.szoveg and "termékleírás" in lepes.szoveg
+
+
+def test_tervezett_eset_neve_nem_ismetlodik_ha_a_celban_van(tmp_path):
+    f = Futtato(tmp_path)
+    eset = f.v._tervezett_eset_felvetele(f.ugy, {"program": "hangalapú web asszisztens",
+                                                 "cel": "hangalapú web asszisztens a webshopban"}, f.most, "2.10")
+    szoveg = f.v._esetlista(f.ugy).szoveg
+    assert "a webshopban (hangalapú" not in szoveg and eset.eset_id
+
+
+def test_konkret_celnal_a_3_1_elmarad_a_celbol_nyilvanvalo_sem_kerdes(tmp_path):
+    """Éva döntései (2026-11-19): levélíró program – a 2. modul célja konkrét, a kimenet, az érintettek és a tartalom
+    a célból nyilvánvaló, ezért a mélyítésben nincs kérdés."""
+    f = Futtato(tmp_path, {"2.2": {"szandek": "valasz", "ertek": "igen", "megjegyzes": "x", "adatok": {"programok": [
+        {"program": "ChatGPT", "cel": "levélírás", "cel_konkret": True, "kimenet_a_celbol": ["ugyfelnek"],
+         "erintettek_a_celbol": ["ugyfelek"], "tartalom_fajtaja": ["szoveg"], "jel_4": False,
+         "magatol_kommunikal": False}]}}})
+    f.amig(lambda k: "3.12" not in f.ugy.lepesek and k.lepes.kulcs != "3.12")
+    mely = [k for k in f.ugy.lepesek if k.startswith("E1/3.")]
+    assert all(f.ugy.lepesek[k].get("allapot") == "levezetve" for k in mely)
+    assert mely and "E1/3.1" in mely
+    assert f.ugy.eset("E1").mezok["felhasznalasi_cel"].ertek == "levélírás"
+
+
+def test_kozvetlenul_kommunikalo_ismeretlen_szallitonal_szerzodes(tmp_path):
+    from asszisztens.adatmodell import Mezo
+    f = Futtato(tmp_path)
+    eset = f.kezelo.uj_eset(f.ugy, "AI chat", "webshop chat", f.most, feltarasi_terulet="2.4")
+    eset.mezok["kozvetlen_interakcio"] = Mezo("igen", "igen", "megvalaszolt")
+    lepes = f.v._eset_iratai(f.ugy, eset)
+    assert lepes and "szerződés" in lepes.szoveg
+    f.kezelo.ertelmezes_beallitasa(f.ugy, f"{eset.eset_id}/szallito_a_nevbol", True)   # ismert szolgáltató
+    f.v._most = f.most
+    assert f.v._eset_iratai(f.ugy, eset) is None

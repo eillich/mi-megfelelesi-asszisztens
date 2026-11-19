@@ -33,6 +33,9 @@ VALLALKOZAS_MEZOK: dict[str, tuple[str, ...] | None] = {
     "fo_tevekenyseg": None,
     "ugyfelkor": ("vallalkozasok", "maganszemelyek", "kozszfera"),
     "korabbi_intezkedes": None,
+    # Éva döntése (2026-11-19): két általános kérdés a mélyítés után (3.12, 3.13), szó szerint
+    "emberekrol_dontes": None,
+    "automatizalt_mukodes": None,
     "megkereses_oka": None,
     "tanacsadas_formaja": ("online", "szemelyes", "mindegy"),
 }

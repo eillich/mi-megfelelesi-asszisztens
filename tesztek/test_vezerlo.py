@@ -279,15 +279,12 @@ def test_levelirasra_hasznalt_belso_eszkoz_hat_kerdes_a_kerdesbank_peldaja(korny
         "E1/3.5": Valasz("nem", "nem"),
     }, tenyek={"E1/jel_4": False, "E1/kivulallo_hasznalja": False, "E1/magatol_kommunikal": False,
                "E1/tartalom_fajtaja": ["szoveg"]})
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.5", "3.7", "3.11"]
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.7"]   # Éva döntései, 2026-11-19
     m = ugy.eset("E1").mezok
-    assert m["sajat_nev_alatt"].ertek == "kivulallo_nem_talalkozik"
-    assert m["sajat_nev_alatt"].ugyfel_valasza == (
-        "[levezetve a(z) 2. és 3. lépés válaszából: kívülálló nem találkozik a programmal]")
+    assert m["sajat_nev_alatt"].allapot == "nem_kerdeztuk"      # a 3.8 kivezetve
     assert m["kozvetlen_interakcio"].ertek == "nem"
     assert m["generalt_tartalom"].ertek == ["szoveg"]
     assert m["emberi_ellenorzes"].allapot == "nem_kerdeztuk"
-    assert ugy.lepesek["E1/3.8"]["allapot"] == "levezetve"
 
 
 def test_beallitatlan_tenyeknel_a_vezerlo_kerdez_es_nem_hagy_ki(kornyezet):
@@ -297,45 +294,33 @@ def test_beallitatlan_tenyeknel_a_vezerlo_kerdez_es_nem_hagy_ki(kornyezet):
         "E1/3.5": Valasz("nem", "nem"),
         "E1/3.9.0": Valasz("nem", "nem"),
     })
-    # a 3.8 kivétel: bizonytalan esetben a rövid út érvényes (Éva döntése, 2026-11-01)
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.5", "3.7", "3.9.0", "3.10.0", "3.11"]
-    m = ugy.eset("E1").mezok["sajat_nev_alatt"]
-    assert m.allapot == "megvalaszolt" and m.ugyfel_valasza.startswith("[levezetve")
+    # Éva döntései (2026-11-19): a cél, és ami nem nyilvánvaló; a közvetlen kapcsolat levezetve „nem”
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.7", "3.10.0"]
+    assert ugy.eset("E1").mezok["kozvetlen_interakcio"].ertek == "nem"
 
 
-def test_a_3_8_elhangzik_ha_kivulallo_nem_csak_kesz_tartalommal_talalkozik(kornyezet):
-    kezelo, v, ugy = uj(kornyezet)
-    kezelo.ertelmezes_beallitasa(ugy, "E1/csak_kesz_tartalom", False)
-    f = Futtato(kezelo, v, ugy, {
-        "2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra")),
-        "E1/3.3": Valasz(["ugyfelnek"], "ügyfélhez"),
-    })
-    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
-    assert "3.8" in _mely_lepesek(f, "E1")
-
-
-def test_emberekrol_szolo_elemzes_teljes_aga(kornyezet):
-    """Toborzóprogram a 2.6 területről: a 4.0–4.3, a hangalapú elemzés pontosítása, az 5. lépés
-    (a 4.2 válaszából nem derül ki a döntés), a 6. lépés, és a 4.3 szállítói iratai."""
+def test_nehez_eset_elemzes_emberekrol_a_melyebb_kerdesek_elmaradnak(kornyezet):
+    """Éva döntése (2026-11-19): emberekről szóló elemzésnél a 3.4.1–3.4.3, a 3.5 és a 3.6 elmarad, az ügyvéd
+    külön tisztázza. A belső kimenetnél a 3.8 levezetett; a 4.3 irata megmarad."""
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {
         "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "jelentkezők rangsorolására")),
         "E1/3.4.0": igen(),
-        "E1/3.4.1": Valasz(["hang", "szoveg"], "a videóinterjú hangjából és az önéletrajzból"),
-        "E1/3.4.2": Valasz(None, "a HR-es látja"),
-        "E1/3.5": Valasz("igen", "igen, ez alapján hívjuk be"),
-        "E1/3.6": Valasz("vegyes", "néha így, néha úgy"),
         "E1/3.9.0": Valasz("nem", "nem"),
     })
     f.amig(lambda f: "5.1" not in f.ugy.lepesek)
-    assert _mely_lepesek(f, "E1") == ["3.1", "3.2", "3.3", "3.4.0", "3.4.1", "3.4.1/pont", "3.4.2", "3.4.3",
-                                     "3.5", "3.5/pont", "3.6", "3.6/pont", "3.7", "3.8", "3.9.0", "3.10.0", "3.11"]
-    m = ugy.eset("E1").mezok
-    assert m["szemelyekrol_szolo_dontes"].ertek == "igen"
-    assert m["szemelyekrol_szolo_dontes"].ugyfel_valasza.startswith("a HR-es látja | [3.5] igen")
-    # szabványos (cég által fizetett üzleti) előfizetés: szállítói szerződést nem kér (Éva döntése, 2026-11-01)
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.7", "3.10.0"]
+    assert "E1/nehez_eset" in ugy.lepesek
     lepes = ugy.lepesek["E1/4.3"]
     assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállító termékleírása vagy használati útmutatója"]
+
+
+def test_nehez_eset_kameras_megfigyeles_a_4_lepes_sem(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.7": igen(), "2.7/programok": lista(("kamerarendszer", "beléptetés"))})
+    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
+    lepesek = _mely_lepesek(f, "E1")
+    assert not {"3.4.0", "3.4.1", "3.5", "3.6"} & set(lepesek) and "E1/nehez_eset" in ugy.lepesek
 
 
 def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
@@ -351,23 +336,6 @@ def test_nem_szabvanyos_hozzaferesnel_a_szallitoi_szerzodest_is_keri(kornyezet):
     lepes = ugy.lepesek["E1/4.3"]
     assert [i["megnevezes"] for i in lepes["iratok"]] == ["a szállítóval kötött szerződés",
                                                          "a szállító termékleírása vagy használati útmutatója"]
-
-
-def test_a_4_2_valaszabol_kiderulo_dontes_elhagyja_az_5_lepest(kornyezet):
-    kezelo, v, ugy = uj(kornyezet)
-    kezelo.ertelmezes_beallitasa(ugy, "E1/dontes_4_2", "reszben")
-    kezelo.ertelmezes_beallitasa(ugy, "E1/rangsorol_pontoz", False)
-    f = Futtato(kezelo, v, ugy, {
-        "2.6": igen(), "2.6/programok": lista(("toborzóprogram", "szűrésre")),
-        "E1/3.4.0": igen(),
-        "E1/3.4.1": Valasz(["szoveg"], "az önéletrajzokból"),
-        "E1/3.4.2": Valasz(None, "a HR-es nézi meg, és néha ez alapján dönt"),
-    })
-    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
-    lepesek = _mely_lepesek(f, "E1")
-    assert "3.5" not in lepesek and "3.4.3" not in lepesek and "3.6" in lepesek
-    assert ugy.lepesek["E1/3.5"]["allapot"] == "ertelmezve"
-    assert ugy.eset("E1").mezok["szemelyekrol_szolo_dontes"].ertek == "reszben"
 
 
 def test_kozvetlen_kapcsolat_gepi_jelleg_es_valosaghuseg(kornyezet):
@@ -454,7 +422,7 @@ def test_programfelvetel_cel_nelkul_nem_rogzit(kornyezet):
 
 def test_ha_csak_irat_maradt_a_visszatero_ugyfel_a_listat_latja(kornyezet):
     kezelo, v, ugy = uj(kornyezet)
-    f = Futtato(kezelo, v, ugy, {"2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra"))})
+    f = Futtato(kezelo, v, ugy, {"2.6": igen(), "2.6/programok": lista(("toborzóprogram", "szűrésre"))})
     f.zarasig()
     assert {t.tipus for t in v.tennivalok(ugy)} == {"irat_kuldendo"}
     vege = v.kovetkezo(ugy, f.most)
@@ -490,31 +458,31 @@ def test_megszakitas_utan_pontosan_ott_folytatodik(kornyezet, tmp_path):
     kezelo, v, ugy = uj(kornyezet)
     fk = {"2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra"))}
     f = Futtato(kezelo, v, ugy, fk)
-    f.amig(lambda f: "E1/3.2" not in f.ugy.lepesek)
+    f.amig(lambda f: "E1/3.1" not in f.ugy.lepesek)
     kovetkezo = v.kovetkezo(ugy, f.most).kulcs
     # új munkamenet: betöltés a tárolóból, új vezérlő
     kezelo2 = Munkamenetkezelo(JsonTarolo(tmp_path), Munkanaptar())
     v2 = Vezerlo(kezelo2)
     betoltott = kezelo2.tarolo.betoltes("T-001")
-    assert v2.kovetkezo(betoltott, f.most).kulcs == kovetkezo == "E1/3.3"
+    assert v2.kovetkezo(betoltott, f.most).kulcs == kovetkezo == "E1/3.7"
     assert v2.folytatas_szovege(betoltott) == (
         "Üdvözlöm újra! A legutóbb a(z) csevegő program részletei résznél hagytuk abba, az eddigi válaszai "
         "megvannak. Onnan folytatjuk, ahol abbahagyta.")
     # ugyanaz a szó szerinti válasz megvan
-    assert betoltott.eset("E1").mezok["felhasznalok"].ugyfel_valasza == "teszt válasz"
+    assert betoltott.eset("E1").mezok["felhasznalasi_cel"].ugyfel_valasza == "teszt válasz"
 
 
 def test_lezaratlan_munkamenet_es_visszateres_a_vezerlon_at(kornyezet):
     """T07/T15: a mélyítés közben abbahagyja; 5 munkanap után lezáratlan, visszatérve folytatódik."""
     kezelo, v, ugy = uj(kornyezet)
     f = Futtato(kezelo, v, ugy, {"2.4": igen(), "2.4/programok": lista(("hangasszisztens", "időpontfoglalásra"))})
-    f.amig(lambda f: "E1/3.2" not in f.ugy.lepesek)
+    f.amig(lambda f: "E1/3.1" not in f.ugy.lepesek)
     utolso = datetime.fromisoformat(ugy.munkamenet.utolso_mentes).date()
     esemenyek = kezelo.idozites(ugy, utolso + timedelta(days=7))
     assert [e.tipus for e in esemenyek] == ["lezaratlan_munkaanyag_es_elso_emlekezteto"]
     assert ugy.munkamenet.munkamenet_allapota == "lezaratlan"
     f.most = datetime.combine(utolso + timedelta(days=8), datetime.min.time()).replace(hour=10)
-    assert f.lep().kulcs == "E1/3.3"
+    assert f.lep().kulcs == "E1/3.7"
     assert ugy.munkamenet.munkamenet_allapota == "folyamatban"
     assert ugy.munkamenet.emlekezteto_1_datuma is None
 
@@ -586,7 +554,7 @@ def test_lezaras_elotti_kiegeszites_uj_programmal(kornyezet):
     f.zarasig()
     kulcsok = f.kulcsok()
     # az új program a 2.E-n és a mélyítésen végigmegy, utána az 5.3 és az 5.4 újra
-    assert kulcsok.index("5.4") < kulcsok.index("E1/2.E.1") < kulcsok.index("E1/3.11")
+    assert kulcsok.index("5.4") < kulcsok.index("E1/2.E.1") < kulcsok.index("E1/3.7")
     assert kulcsok.count("5.3") == 2 and kulcsok.count("5.4") == 2
 
 
@@ -663,3 +631,61 @@ def test_csak_irat_maradt_nincs_potlasra_hivo_mondat(kornyezet):
     v.tennivalok = lambda u: [Tennivalo("x#irat", None, "4.2", "kérdőív", None, "irat_kuldendo", irat="kérdőív")]
     szoveg = v.tennivalolista_szovege(ugy)
     assert "A hiányzó válaszokat" not in szoveg and "Az iratokat e-mailben küldje el" in szoveg
+
+
+# --- Éva döntései, 2026-11-19: kevesebb, nyilvánvaló kérdés -------------------------------------
+
+def test_ami_a_celbol_nyilvanvalo_azt_nem_kerdezi(kornyezet):
+    """Levélírás: a kimenet az ügyfélhez jut, az érintettek az ügyfelek – a 3. és a 7. lépés elmarad."""
+    _, _, ugy, f = _egy_eset(kornyezet, {"E1/3.5": Valasz("nem", "nem")},
+                             tenyek={"E1/jel_4": False, "E1/kimenet_a_celbol": ["ugyfelnek"],
+                                     "E1/erintettek_a_celbol": ["ugyfelek"], "E1/tartalom_fajtaja": ["szoveg"]})
+    lepesek = _mely_lepesek(f, "E1")
+    assert "3.3" not in lepesek and "3.7" not in lepesek and "3.11" not in lepesek
+    m = ugy.eset("E1").mezok
+    assert m["kimenet_felhasznalasa"].ertek == ["ugyfelnek"] and m["erintett_szemelyek"].ertek == ["ugyfelek"]
+    assert m["kimenet_felhasznalasa"].ugyfel_valasza.startswith("[levezetve")
+
+
+def test_nyilvanos_feluleten_a_hasznalok_kimenet_erintettek_es_kozvetlen_kapcsolat_levezetve(kornyezet):
+    _, _, ugy, f = _egy_eset(kornyezet, {"E1/3.9.1": Valasz(None, "virtuális asszisztensként mutatkozik be")},
+                             tenyek={"E1/jel_4": False, "E1/nyilvanos_felulet": True, "E1/cel_tartalomkeszites": True,
+                                     "E1/tartalom_fajtaja": ["szoveg"]})
+    lepesek = _mely_lepesek(f, "E1")
+    assert not {"3.2", "3.3", "3.7", "3.9.0"} & set(lepesek) and "3.9.1" in lepesek   # a bemutatkozás kérdés
+    m = ugy.eset("E1").mezok
+    assert m["kozvetlen_interakcio"].ertek == "igen" and m["kimenet_felhasznalasa"].ertek == ["nyilvanos"]
+
+
+def test_ismert_szolgaltatonal_nincs_iratkerdes_mas_programba_epitettnel_sem(kornyezet):
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {
+        "2.6": igen(), "2.6/programok": lista(("Copilot", "teljesítményértékelés")),
+        "E1/2.E.1": Valasz(adatok={"csomag": "Microsoft 365-höz jár", "hozzaferes": "mas_szoftverbe_epitett"}),
+        "E1/3.4.0": igen(),
+    })
+    kezelo.ertelmezes_beallitasa(ugy, "E1/szallito_a_nevbol", True)
+    f.amig(lambda f: "5.1" not in f.ugy.lepesek)
+    assert "E1/4.3" not in ugy.lepesek and "E1/4.3/ismert" in ugy.lepesek
+    assert "E1/2.E.4" not in ugy.lepesek      # az előfizetés kezdete kivezetve (Éva döntése, 2026-11-19)
+
+
+def test_ket_altalanos_kerdes_a_melyites_utan(kornyezet):
+    """Éva döntése (2026-11-19): döntés emberekről és automatizálás – egyszer, a teljes cégre; igen után pontosítás."""
+    from asszisztens.munkaanyag import altalanos_jelzesek
+    kezelo, v, ugy = uj(kornyezet)
+    f = Futtato(kezelo, v, ugy, {"2.1": igen(), "2.1/programok": lista(("csevegő", "levélírásra")),
+                                 "3.12": Valasz(None, "Igen"), "3.12/mit": Valasz(None, "a toborzóprogram, behívás"),
+                                 "3.13": Valasz(None, "Nem")})
+    f.amig(lambda f: "4.1" not in f.ugy.lepesek)
+    kulcsok = f.kulcsok()
+    assert kulcsok.index("E1/3.1") < kulcsok.index("3.12") < kulcsok.index("3.12/mit") < kulcsok.index("3.13")
+    assert "3.13/mit" not in kulcsok
+    assert [j.azon for j in altalanos_jelzesek(ugy)] == ["V2"]
+
+
+def test_nehez_eset_a_celbol_kerdes_nelkul_es_valosaghu_kep_kimenet_nelkul(kornyezet):
+    _, _, ugy, f = _egy_eset(kornyezet, {"E1/3.10.1": Valasz(None, "valódi fotónak tűnik")},
+                             tenyek={"E1/jel_4": True, "E1/tartalom_fajtaja": ["kep"]})
+    assert "E1/nehez_eset" in ugy.lepesek
+    assert _mely_lepesek(f, "E1") == ["3.1", "3.7", "3.10.1"]

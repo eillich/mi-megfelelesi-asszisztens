@@ -70,6 +70,7 @@ SZOVEG_AZONOSITOK = [
     "esetnyito_tovabbi",
     "esetnyito_tervezett",
     "tervezett_esetek_bevezetes",
+    "altalanos_kerdesek_bevezetes",
     "atvezetes_4_modul",
     "atvezetes_5_modul",
     "osszefoglalo_keret",

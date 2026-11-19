@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v18, 2026. november 8.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v21, 2026. november 19.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -384,7 +384,7 @@ kerdesek:
   - sajat_nev_alatt
   mezokulcs_leiras: '`sajat_nev_alatt`'
   kerdes: Amikor ügyfelek vagy más kívülállók a programmal találkoznak, az Önök cégének nevét, logóját látják vagy hallják, vagy a program gyártójáét?
-  valaszlehetosegek: a cég nevén / a gyártó nevén / mindkettő / nem tudom (a szó szerinti válasz is rögzül).
+  valaszlehetosegek: a cég nevén / a gyártó nevén / mindkettő / kívülálló nem találkozik vele / nem tudom (a szó szerinti válasz is rögzül).
   ha_nem_erti: Például a honlapon a csevegőablak fölött az Önök logója áll, vagy a gyártóé; a telefonban a gépi hang az Önök cégének nevével köszön.
   pontositas: 'ha a cég nevén: „A programot Önök vagy egy megbízott fejlesztő készítette, vagy készen vásárolták, és a saját nevükre állították be?” Ez csak akkor hangzik el, ha a 2.E válaszából nem derül ki.'
   feltetel: '- Csak akkor hangzik el, ha legalább egy teljesül:
@@ -459,7 +459,7 @@ kerdesek:
   kerdes: Kerül-e a programba olyan adat, amelyből valaki azonosítható, például név, e-mail-cím, telefonszám, fénykép vagy hangfelvétel? Ha igen, milyen adatok?
   ha_nem_erti: Például a levélben szerepel az ügyfél neve, a csevegőablakba a vásárló beírja a telefonszámát, vagy a telefonáló elmondja a panaszát, benne a betegségét.
   pontositas: 'ha igen, de nem derül ki, milyen adatok: „Milyen adatokról van szó?”'
-  feltetel: 'mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.'
+  feltetel: 'kivezetve (Éva döntése, 2026-11-19): a kérdés nem hangzik el; bármely programba kerülhet személyes adat és üzleti titok, ezt a belső szabályzat és az ügyvéd kezeli, a munkaanyag jelzi. Korábban: mindig. Rövid út nincs: a 4. lépésben rögzített hang vagy arckép nem zárja ki, hogy más adat is bekerül. Indok (MI-rendeleti kapcsolódás): a 26. cikk (9) az alkalmazó adatvédelmi hatásvizsgálatára utal, az 50. cikk (3) pedig a biometrikus és érzelemfelismerő rendszerek érintettjeinek tájékoztatására; mindkettőhöz tudni kell, milyen adat kerül a programba.'
   tipp: A programot használó kollégától vagy a rendszergazdától tudhatja meg.
 - id: 3.T.1
   modul: 3
@@ -511,6 +511,32 @@ kerdesek:
   feltetel: csak ha a 2.10-ben nem hangzott el
   ha_nem_erti_pontositas: a jelenlegi esetek megfelelő lépéseinek (3.1, 3.2, 3.7) példái, feltételes módban.
   tipp: Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg.
+- id: '3.12'
+  modul: 3
+  szakasz: '3.12'
+  cim: 3.12 Döntés emberekről (általános)
+  mezokulcs:
+  - emberekrol_dontes
+  mezokulcs_leiras: '`emberekrol_dontes` (szó szerint)'
+  kerdes: Előfordul-e, hogy valamelyik program alapján döntenek emberekről, vagy értékelik őket? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap.
+  valaszlehetosegek: igen / nem / nem tudom (a szó szerinti válasz is rögzül).
+  ha_nem_erti: Arra gondolok, hogy amikor egy jelentkezőről, munkatársról vagy ügyfélről döntenek, számít-e, amit egy program mutat vagy javasol.
+  pontositas: 'ha igen, részletek nélkül: „Melyik programról és milyen döntésről van szó?”'
+  feltetel: ha van jelenlegi eset.
+  tipp: Az ügyvezetőtől vagy attól a kollégától tudhatja meg, aki a program eredményét felhasználja.
+- id: '3.13'
+  modul: 3
+  szakasz: '3.13'
+  cim: 3.13 Automatizálás (általános)
+  mezokulcs:
+  - automatizalt_mukodes
+  mezokulcs_leiras: '`automatizalt_mukodes` (szó szerint)'
+  kerdes: Van-e olyan program, amelynek az eredménye úgy érvényesül, hogy egy munkatárs nem nézi át? Például magától elutasít egy jelentkezőt, módosít egy árat, vagy választ küld egy ügyfélnek.
+  valaszlehetosegek: igen / nem / nem tudom (a szó szerinti válasz is rögzül).
+  ha_nem_erti: Arra gondolok, hogy a program maga hajt-e végre valamit, és senki nem ellenőrzi előtte.
+  pontositas: 'ha igen, részletek nélkül: „Melyik programról van szó, és mit végez el magától?”'
+  feltetel: ha van jelenlegi eset.
+  tipp: A programokat kezelő kollégától vagy a rendszergazdától tudhatja meg.
 - id: '4.1'
   modul: 4
   szakasz: '4.1'
@@ -764,6 +790,13 @@ szovegek:
   szakasz: 3.tervezett_esetek_rövidített_mélyítés
   cimke: 'Tervezett esetek: rövidített mélyítés'
   szoveg: 'Végül a tervezett bevezetésekről kérdezek röviden. Ha valamit még nem tudnak, az természetes, nyugodtan mondja, hogy „nem tudom”.
+
+    '
+- id: altalanos_kerdesek_bevezetes
+  modul: 3
+  szakasz: 3.általános_kérdések_a_mélyítés_után_éva_d
+  cimke: Általános kérdések a mélyítés után (Éva döntése, 2026-11-19)
+  szoveg: 'Végül két általános kérdés, az összes programra együtt.
 
     '
 - id: atvezetes_4_modul
@@ -1123,6 +1156,12 @@ szabalyok:
   - 'Átvezetés az első tervezett eset előtt:'
   ha_nem_erti_pontositas: a jelenlegi esetek megfelelő lépéseinek (3.1, 3.2, 3.7) példái, feltételes módban.
   tipp: Az ügyvezetőtől vagy attól, aki a bevezetést intézi, tudhatja meg.
+- id: 3.általános_kérdések_a_mélyítés_után_éva_d
+  modul: 3
+  szakasz: 3.általános_kérdések_a_mélyítés_után_éva_d
+  cim: Általános kérdések a mélyítés után (Éva döntése, 2026-11-19)
+  leiras:
+  - 'A programonkénti döntés- és ellenőrzés-kérdések helyett (3.4, 3.5, 3.6) két kérdés a teljes cégre, a jelenlegi esetek mélyítése után. Igen válasznál a részleteket az ügyvéd tisztázza. Átvezetés:'
 - id: '4'
   modul: 4
   szakasz: '4'

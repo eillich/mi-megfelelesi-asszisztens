@@ -108,7 +108,7 @@ def vegigvisz(at, igen=frozenset({"2.1"}), nem_tudom=frozenset(), meddig=None):
 
 def test_teljes_beszelgetes_a_feluleten(at):
     ugy, lepesek = vegigvisz(at)
-    assert {"0", "1.1", "2.1/programok", "E1/2.E.1", "2.11", "E1/3.1", "E1/3.11", "4.1", "5.3", "5.4"} <= set(lepesek)
+    assert {"0", "1.1", "2.1/programok", "E1/2.E.1", "2.11", "E1/3.1", "4.1", "5.3", "5.4"} <= set(lepesek)
     assert ugy.eset("E1").mezok["elofizetesi_konstrukcio"].ertek == "üzleti csomag"
     assert ugy.munkamenet.osszefoglalo_megerositve is True
     assert any("a felmérést lezártam" in c.markdown[0].value for c in at.chat_message if c.markdown)
@@ -151,9 +151,10 @@ def test_ertelmezett_teny_a_panelen_es_potlas(at):
     assert not at.exception
     ugy, _ = aktualis(at)
     assert ugy.mezok["arbevetel_sav"].ertek == "2_millio_euro_alatt"
-    # az elküldendő irat (kérdőív) még hátravan, ezért a zárás ezt felsorolja
+    # a mélyítés egyszerűsítése óta (Éva döntései, 2026-11-19) itt nem marad irat; a csak iratos zárást a
+    # vezérlő tesztje ellenőrzi
     vege = [c.markdown[0].value for c in at.chat_message if c.markdown][-1]
-    assert "Nincs további teendője." not in vege and "Elküldendő irat" in vege
+    assert "Nincs további teendője." in vege
 
 
 def test_programfelvetel_cel_nelkul_figyelmeztet(at):
@@ -263,6 +264,13 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     assert any("a felmérést lezártam" in m.value for c in korabbi[0].chat_message for m in c.markdown)
     fo = [m.value for c in bat.main.chat_message for m in c.markdown]
     assert sum("a felmérést lezártam" in u for u in fo) == 1        # csak a lenyitható részben
+    # 5. mérföldkő (Éva döntése, 2026-11-19): lezárás után a tennivalólista lenyitható és letölthető,
+    # az ügyvédi munkaanyag külön nézetben
+    assert any(x.label == "Tennivalólista" for x in bat.expander)
+    bat.sidebar.radio[-1].set_value("Ügyvédi munkaanyag").run()
+    assert not bat.exception
+    assert bat.title[0].value == "Ügyvédi munkaanyag"
+    assert any("## 2. MI-nyilvántartás" in m.value for m in bat.main.markdown)
 
 
 def test_a_panel_nem_irja_felul_a_modell_tenyeit(bat):

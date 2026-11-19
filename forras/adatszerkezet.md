@@ -1,4 +1,4 @@
-# Közös adatszerkezet (v13, 2026. november 8.)
+# Közös adatszerkezet (v14, 2026. november 19.)
 
 Ezt az adatszerkezetet használja az asszisztens (4. projekt) és a dokumentumgenerátor (3. projekt). Az ügyfél tennivalólistája és az ügyvédi munkaanyag is ebből készül.
 
@@ -62,6 +62,8 @@ Az asszisztens nem kérdezi az ügyféltől a vállalkozás azonosító adatait.
 | C. Tevékenység | `fo_tevekenyseg` | az ügyfél szavaival |
 | | `ugyfelkor` | vallalkozasok / maganszemelyek / kozszfera |
 | D. Korábbi intézkedések | `korabbi_intezkedes` | volt-e már bármilyen MI-megfeleléshez kapcsolódó intézkedés; az ügyfél szavaival |
+| D2. Általános kérdések (Éva döntése, 2026-11-19) | `emberekrol_dontes` | döntenek-e program alapján emberekről, vagy értékelik-e őket; az ügyfél szavaival (3.12) |
+| | `automatizalt_mukodes` | érvényesül-e program eredménye munkatársi átnézés nélkül; az ügyfél szavaival (3.13) |
 | | `dokumentumok` | MI-megfeleléshez kapcsolódó dokumentumok listája: megnevezés + állapot (atadando / nincs / nem_tudja / atadva) |
 | E. Tanácsadás előkészítése | `megkereses_oka` | mi indította el a megkeresést (pl. partneri elvárás, pályázat, ellenőrzés, saját kezdeményezés), határidővel, ha van |
 | | `tanacsadas_formaja` | online / szemelyes / mindegy – melyik formát részesíti előnyben az ügyfél a tanácsadáshoz (az 5. modulban kérdezve); megjelenik a munkaanyag fejlécében; „nem tudom” válasza nem kerül a tennivalólistára |
