@@ -76,6 +76,13 @@ TOBBES = {"ugyfelkor", "kimenet_felhasznalasa", "elemzes_alapja", "erintett_szem
 # az iratkérdések válaszai (4. modul: „iratonként: megvan / nincs / nem tudom”)
 IRAT_VALASZOK = [("megvan", "atadando"), ("nincs", "nincs"), ("nem tudom", "nem_tudja")]
 
+
+
+def irat_neve(intezkedes: str | None) -> str:
+    """Egy korábbi intézkedés (4.1) írásos anyagának megnevezése."""
+    return f"írásos anyag: {intezkedes}" if intezkedes else "az intézkedés írásos anyaga"
+
+
 # a 4.2 kérdésébe tárgyesetben kerül az irat, a dokumentumlistára alanyesetben
 IRAT_NEVEK = {"kérdőívet": "kérdőív", "szerződést": "szerződés", "kódexet": "kódex", "tájékoztatót": "tájékoztató"}
 
@@ -381,8 +388,10 @@ class Vezerlo:
             if puszta_igen(ugy.mezok["korabbi_intezkedes"].ugyfel_valasza):
                 # csak „igen”: mit tettek (Éva döntése, 2026-11-07)
                 yield self._pontosito("4.1/mit", "4.1", 1, mezo="korabbi_intezkedes")
+            # az intézkedés a 4.1 válaszából: ehhez kötődik a gombválasz (ELO-6: az irat elveszett)
             yield Lepes("4.1/iratok", "intezkedes_iratok", kerdes_id="4.1",
-                        szoveg=idezetek(b.kerdes("4.1").pontositas)[0], nem_tudom=False)
+                        szoveg=idezetek(b.kerdes("4.1").pontositas)[0], nem_tudom=False,
+                        extra={"intezkedes": str(ugy.mezok["korabbi_intezkedes"].ertek or "").strip()})
         irat = ugy.ertelmezes.get("megkereses_irat")
         if irat:
             k = b.kerdes("4.2")
@@ -438,6 +447,9 @@ class Vezerlo:
 
     def _ugyanaz_a_program(self, ugy: Ugy, eset: Eset) -> Eset | None:
         nev = (eset.mezok["eszkoz_neve"].ertek or "").strip().casefold()
+        if nev == "ismeretlen program":
+            # két név nélküli program nem azonos (ELO-6: a HR-program a webshop-chat 2.E-jét kapta)
+            return None
         for masik in ugy.esetek:
             if masik is eset:
                 return None
@@ -1337,6 +1349,8 @@ class Vezerlo:
             if t.tipus == "kerdes" and t.eset_id and (t.lepes_tipus in ("esetfelvetel", "fejleszto")
                                                       or t.mezo == "elofizetes_kezdete"):
                 k = (t.kerdes_id, self._program(ugy, t.eset_id).strip().casefold(), tuple(t.hianyzo))
+                if k[1] == "ismeretlen program":
+                    k = k + (t.eset_id,)   # név nélküli programok nem vonhatók össze (ELO-6)
                 if k in elso:
                     elso[k].tarsak.append(t.eset_id)
                     continue

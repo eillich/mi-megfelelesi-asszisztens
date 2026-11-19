@@ -18,13 +18,17 @@ from datetime import datetime
 
 from .adatmodell import Mezo, Ugy, iso
 from .ertelmezo import Ertelmezes, Ertelmezo
-from .vezerlo import CIMKEK, Lepes, Valasz, Vezerlo, cimke
+from .vezerlo import CIMKEK, Lepes, Valasz, Vezerlo, cimke, irat_neve
 
 MEGEROSITES_GOMBOK = ["Igen", "Nem egészen"]
 # követő kérdések: az alapkérdés mezőjét kérdezik tovább, az előre elmondott válasz nem rájuk felel
 KOVETO_KERDESEK = {"3.4.2", "3.9.1", "3.10.1"}
 # igen/nem kezdetű szabad kérdések: Igen/Nem gyorsválasz (ELO-4)
 IGEN_NEM_SZABAD = {"3.11", "4.1", "3.9.1"}
+# „Van erről írásos anyag? Ha igen, megvan Önöknél?” – a gombok jelentése egyértelmű
+INTEZKEDES_GOMBOK = {"Igen, megvan": "atadando", "Nincs": "nincs", "Nem tudom": "nem_tudja"}
+
+
 MODELL_NELKULI = ("nyitas", "potlas_belepes", "potlas_vege", "vege", "nincs_hozzaferes")
 
 
@@ -258,6 +262,14 @@ class Beszelgetes:
         nélkül kezelhető (olcsóbb, és nem függ a modelltől). Minden más a modellhez megy."""
         if szoveg == "Nem értem a kérdést":
             return Ertelmezes(True, szandek="nem_erti", megjegyzes="gomb, modellhívás nélkül")
+        if lepes.tipus == "intezkedes_iratok" and szoveg in INTEZKEDES_GOMBOK and not fuggo:
+            # „Van erről írásos anyag?” gombbal: a 4.1-ben említett intézkedés irata (ELO-6: a modell
+            # nem tudta, mihez kösse, és az irat elveszett)
+            nev = irat_neve(lepes.extra.get("intezkedes"))
+            return Ertelmezes(True, megjegyzes="gomb, modellhívás nélkül", valaszok=[
+                Valasz(muvelet="hozzaad", szoveg=szoveg,
+                       adatok={"megnevezes": nev, "allapot": INTEZKEDES_GOMBOK[szoveg]}),
+                Valasz(muvelet="kesz", szoveg=szoveg)])
         if (szoveg == "Nem tudom" and lepes.nem_tudom and (fuggo or {}).get("tipus") in (None, "nem_erti", "ismetles")
                 and lepes.tipus in ("zart", "tobbes", "szabad", "igen_nem")):
             return Ertelmezes(True, szandek="nem_tudom", megjegyzes="gomb, modellhívás nélkül",
