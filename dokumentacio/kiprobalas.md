@@ -1,6 +1,6 @@
-# A felület kipróbálása (3–4. mérföldkő)
+# A felület kipróbálása
 
-A felület a „B” változat vezérlését mutatja be modell nélkül: a rögzített kérdésbankból, a jóváhagyott sorrendben, a feltételekkel és a rövid úttal kérdez, és minden választ azonnal ment. Válaszadás gombokkal és szövegmezővel történik. Ahol a „B” változatban a modell értelmezné a szabad választ, ott a tesztelői panelen lehet beállítani az értelmezett tényt.
+Egy alkalmazás, két változattal. A „B” változat a rögzített kérdésbankból, a jóváhagyott sorrendben, a feltételekkel és a rövid úttal kérdez; a szabad válaszokat a modell (Claude API), kulcs nélkül a bemutató értelmező vagy az űrlapok és a tesztelői panel értelmezett tényei alakítják adattá. Az „A” változatban a modell vezeti a beszélgetést (lásd lent). Minden válasz azonnal mentődik.
 
 **Csak kitalált tesztadatot használjon.**
 
@@ -9,11 +9,11 @@ A felület a „B” változat vezérlését mutatja be modell nélkül: a rögz
 Egyszeri beállítás, böngészőből, kb. 5 perc. (A Streamlit felületének feliratai időnként változnak; ha egy gomb neve eltér, a hasonló nevűt kell választani.)
 
 1. Nyissa meg a **share.streamlit.io** oldalt, és jelentkezzen be a GitHub-fiókjával (**Continue with GitHub**, `eillich`).
-2. Ha a Streamlit engedélyt kér a GitHub-fiókhoz, engedélyezze, **a privát kódtárakhoz való hozzáféréssel együtt** (enélkül a privát kódtár nem látszik).
+2. Ha a Streamlit engedélyt kér a GitHub-fiókhoz, engedélyezze. (Privát kódtárnál a privát kódtárakhoz való hozzáféréssel együtt; nyilvános kódtárnál ez nem kell.)
 3. Válassza a **Create app** gombot, majd azt a lehetőséget, hogy a kód már GitHubon van (**Deploy from GitHub / Yup, I have an app**).
 4. Töltse ki:
    - Repository: `eillich/mi-megfelelesi-asszisztens`
-   - Branch: `3-felulet` (a pull request jóváhagyása után: `main`)
+   - Branch: `main`
    - Main file path: `app.py`
    - App URL: tetszőleges, például `mi-asszisztens-teszt`
    - Advanced settings → Python version: 3.12
@@ -21,29 +21,29 @@ Egyszeri beállítás, böngészőből, kb. 5 perc. (A Streamlit felületének f
 
 Tudnivalók:
 
-- Privát kódtárból egyszerre **egy privát alkalmazás** futhat. Alapértelmezés szerint csak Ön látja; másokat nézőként lehet meghívni (Share gomb).
-- A felhős futtatás **fájlrendszere nem tartós**: ha az alkalmazás újraindul vagy elalszik (néhány nap tétlenség után), a tesztügyek elveszhetnek. A 3. mérföldkőben ez elfogadható; a tartós adatbázis a közzétételnél (8. mérföldkő) jön.
-- API-kulcs ehhez a mérföldkőhöz **nem kell**.
+- Privát kódtárból egyszerre **egy privát alkalmazás** futhat; ki láthatja, a Share gombbal állítható.
+- A felhős futtatás **fájlrendszere nem tartós**: ha az alkalmazás újraindul vagy elalszik (néhány nap tétlenség után), a tesztügyek elvesznek. A szükséges ügyeket előtte JSON-ban le kell tölteni. A tartós adatbázis fejlesztési irány.
+- A modell nélküli kipróbáláshoz API-kulcs **nem kell**; az élő modellhez lásd lent.
 - Ha új commit kerül az ágra, az alkalmazás magától frissül.
 
 Tartalék, szintén telepítés nélkül: a kódtár oldalán **Code → Codespaces → Create codespace**, majd a terminálban `pip install -r requirements.txt` és `streamlit run app.py`; a böngésző a megnyíló porton mutatja az alkalmazást.
 
 Helyi futtatás (ha mégis telepítene Pythont): `pip install -r requirements.txt`, majd `streamlit run app.py`.
 
-## Mit érdemes kipróbálni
+## Mit érdemes kipróbálni (modell nélkül, „B” változat)
 
 1. **Új tesztügy** a bal oldali tesztelői panelen (Ügy → ügyszám és kitalált cégnév). Mobilon a panel a bal felső nyíllal nyílik.
 2. **Egy teljes beszélgetés** egy-két programmal. Figyelje: minden kérdés a jóváhagyott szöveg; a „Nem értem a kérdést” a rögzített példát mutatja; a „Nem tudom” után továbblép.
-3. **Az esetek sorrendje:** vegyen fel egy programot a 2.2-nél (pl. csevegőprogram levélírásra) és egyet a 2.6-nál (pl. toborzóprogram). A mélyítés a toborzóprogrammal kezdődik. A sorrend a panel „Mentett adatok” részében is látszik.
+3. **Az esetek sorrendje:** vegyen fel egy programot a 2.2-nél (pl. csevegőprogram levélírásra) és egyet a 2.6-nál (pl. toborzóprogram). A sorrendben a toborzóprogram áll elöl; nehéz esetként kérdés nélkül az ügyvédhez kerül, így a mélyítés a levélíró programmal folytatódik. A sorrend a panel „Mentett adatok” részében is látszik.
    Az esetlistánál (2.11) egy felírt program neve vagy célja javítható, a kétszer felírt program törölhető („Javítanék vagy törölnék egy felírt programot”).
-4. **A rövid út:** egy levélíró programnál, még mielőtt a mélyítés az esethez ér, a panel „Értelmezett tények” részében állítsa be: a 4.0 jele „nem”, kívülálló nem használja, magától nem kommunikál, a tartalom fajtája „szöveg”. Ha a kimenet csak a cégen belül marad, és a program nem dönt emberekről, hat kérdés hangzik el; a 8–10. lépés levezetett értéket kap, és az összefoglalóban „(a korábbi válaszai alapján)” jelöléssel látszik. Beállítás nélkül az asszisztens a 9. és a 10. lépést is megkérdezi; a 8. lépés bizonytalan esetben is rövid úttal elmarad (Éva döntése).
+4. **A rövid út:** konkrét célú programnál (például „ChatGPT – ügyfélleveleket ír”) a mélyítés elmarad, a célból nyilvánvaló értékek levezetve, „(a korábbi válaszai alapján)” jelöléssel kerülnek az összefoglalóba. A Claude API-val ezt a modell ismeri fel; modell nélkül a panel „Értelmezett tények” részében lehet beállítani. A HR-, kamera- és pénzügyi területről felvett program nehéz eset: kérdés nélkül az ügyvédhez kerül.
 5. **Megszakítás és folytatás:** a beszélgetés közben nyomja meg az „Új belépés ügyfélként” gombot. Az asszisztens jelzi, hol tartottak, és onnan folytatja.
 6. **Lezáratlan munkamenet:** a panel „Idő” részében tolja el az időt 7–8 nappal. Megjelenik a lezáratlan munkaanyag és az első emlékeztető eseménye; további eltolással a második emlékeztető és a hozzáférés megszűnése. Ha közben válaszol, a munkamenet ismét folyamatban lesz.
 7. **Zárás és pótlás:** adjon néhány „nem tudom” választ, zárja le a felmérést, nézze meg a tennivalólistát, majd „Új belépés ügyfélként”: a pótlás csak ezeket a kérdéseket teszi fel.
 8. **Jogi kérdés bármikor:** a „Jogi kérdésem van” rész szó szerint feljegyzi a kérdést.
 9. **Mentett adatok:** a panelen táblázatban látszik minden mező értéke, állapota és a szó szerinti válasz; az ügy JSON-ban letölthető.
 
-## 4. mérföldkő: beszélgetés a modellel („B” változat)
+## Beszélgetés a modellel („B” változat)
 
 A tesztelői panel **Felület és értelmező** részében választható:
 
@@ -81,7 +81,7 @@ Az „A” változatban a modell maga vezeti a beszélgetést (`forras/promptok/
 | Szabálykövetés | adott-e jogi értékelést; kérdezett-e kivezetett dolgot (pl. felhasználók száma); kitalált-e adatot |
 | Hibák | a panel „Elvetve” sorai (érvénytelen kód vagy mező, amit a program nem rögzített) |
 
-## Ami még nincs
+## Ami még nincs (fejlesztési irány)
 
-- Az „A” változatban: pótlás, visszalépés, megerősítés, gyorsválasz-gombok, kulcs nélküli bemutató (fejlesztési irány).
-- Szimulált ügyfél és a 20 tesztesetes értékelés (fejlesztési irány), tartós tárolás és belépés (8.).
+- Az „A” változatban: pótlás, visszalépés, megerősítés, gyorsválasz-gombok, kulcs nélküli bemutató.
+- Szimulált ügyfél és a 20 tesztesetes értékelés; tartós tárolás, belépés, e-mailes emlékeztetők.
