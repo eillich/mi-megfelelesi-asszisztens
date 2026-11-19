@@ -30,7 +30,7 @@ Automatikus ellenőrzés: 189 teszt (API-kulcs nélkül, rögzített modellkimen
 
 | | „B” (ELO-7) | „A” (ELO-8) |
 |---|---|---|
-| Modellhívás | 66 | 39 |
+| Modellhívás | 56 | 39 |
 | Idő | kb. 14 perc | kb. 12 perc |
 | Költség | kb. 0,25 USD | kb. 0,18 USD |
 | Kötelező területek | mind elhangzott (a program kényszeríti) | három kimaradt (köztük a HR) |
