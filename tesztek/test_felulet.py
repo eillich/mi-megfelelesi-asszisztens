@@ -13,6 +13,7 @@ st_testing = pytest.importorskip("streamlit.testing.v1")
 from asszisztens.munkamenet import Munkamenetkezelo  # noqa: E402
 from asszisztens.tarolo import JsonTarolo  # noqa: E402
 from asszisztens.vezerlo import Vezerlo  # noqa: E402
+from conftest import zaras_utan_felul  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
@@ -253,6 +254,7 @@ def test_beszelgetes_vegig_a_lezarasig(bat):
     # 3a (Éva döntése, 2026-11-07): a lezárás után a beszélgetés megáll, a pótlás csak új belépéssel indul
     assert any("véget ért" in x.value for x in bat.success)
     assert not bat.chat_input
+    zaras_utan_felul(bat)
     assert not any("A tennivalólistáján" in u for u in [m.value for c in bat.chat_message for m in c.markdown])
     gomb(bat, "Új belépés ügyfélként").click().run()
     assert not bat.exception

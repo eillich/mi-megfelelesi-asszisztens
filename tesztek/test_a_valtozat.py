@@ -24,6 +24,7 @@ from asszisztens.munkaanyag import munkaanyag
 from asszisztens.munkamenet import Munkamenetkezelo
 from asszisztens.munkanaptar import Munkanaptar
 from asszisztens.tarolo import JsonTarolo
+from conftest import zaras_utan_felul
 from asszisztens.vezerlo import Vezerlo
 
 MOST = datetime(2026, 11, 19, 15, 0)
@@ -305,6 +306,7 @@ def test_felulet_a_valtozat_vegigvitele_a_lezarasig(tmp_path, monkeypatch):
     assert ugy.munkamenet.munkamenet_allapota == "lezarva" and len(ugy.esetek) == 4
     assert any("A beszélgetés véget ért" in s.value for s in app.success)
     assert "Tennivalólista" in [e.label for e in app.expander]
+    zaras_utan_felul(app)
     nezet = next(r for r in app.sidebar.radio if r.label == "Nézet")
     nezet.set_value("Ügyvédi munkaanyag").run()
     assert not app.exception
