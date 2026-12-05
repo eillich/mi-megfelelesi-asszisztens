@@ -220,9 +220,11 @@ class RogzitettBeszelgeto:
 # Az eszközhívás átalakítása az adatszerkezetbe
 # ---------------------------------------------------------------------------
 
-def rogzites(vezerlo: Vezerlo, ugy: Ugy, adat: dict, most: datetime) -> list[str]:
+def rogzites(vezerlo: Vezerlo, ugy: Ugy, adat: dict, most: datetime, lezar: bool = True) -> list[str]:
     """A modell eredménye az ügybe, a meglévő munkamenet-függvényekkel (kódellenőrzéssel). Az érvénytelen mezőt
-    vagy kódot elveti, és visszaadja a hibák listáját (a modellnaplóba kerül). Utána lezárja a munkamenetet."""
+    vagy kódot elveti, és visszaadja a hibák listáját (a modellnaplóba kerül). Utána lezárja a munkamenetet.
+    `lezar=False`: lezárás és megerősítés nélkül (az „A2” megerősítő lépése és előnézete használja; az „A”
+    viselkedése változatlan)."""
     k = vezerlo.kezelo
     hibak: list[str] = []
 
@@ -321,8 +323,9 @@ def rogzites(vezerlo: Vezerlo, ugy: Ugy, adat: dict, most: datetime) -> list[str
         if kerdes:
             k.jogi_kerdes(ugy, kerdes, most, nevek.get(str(jk.get("program") or "").strip().casefold()))
 
-    k.osszefoglalo_megerositese(ugy, False, most)   # nincs megerősítő lépés (Éva döntése)
-    k.lezaras(ugy, most)
+    if lezar:
+        k.osszefoglalo_megerositese(ugy, False, most)   # nincs megerősítő lépés (Éva döntése)
+        k.lezaras(ugy, most)
     return hibak
 
 

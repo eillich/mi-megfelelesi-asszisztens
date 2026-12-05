@@ -28,6 +28,8 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from asszisztens.a2_valtozat import A2Beszelgetes, AnthropicA2Beszelgeto
+from asszisztens.a2_valtozat import statisztika as a2_statisztika
 from asszisztens.a_valtozat import ABeszelgetes, AnthropicBeszelgeto, statisztika, tennivalolista
 from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
 from asszisztens.bemutato_ertelmezo import bemutato_kliens
@@ -114,6 +116,12 @@ def a_rendszer() -> ABeszelgetes:
     return ABeszelgetes(vezerlo, AnthropicBeszelgeto(api_kulcs()))
 
 
+@st.cache_resource
+def a2_rendszer() -> A2Beszelgetes:
+    """Az „A2” változat (az „A” a lezárásnál kódbeli ellenőrzéssel; Éva döntései, 2026-12-05): csak Claude API-val."""
+    return A2Beszelgetes(vezerlo, AnthropicA2Beszelgeto(api_kulcs()))
+
+
 def ugy_valtozata(ugy) -> str:
     """A megkezdett ügy változata nem változik: a mentett érték, vagy „B”, ha a „B” beszélgetés már elindult."""
     if ugy.beszelgetes.get("valtozat"):
@@ -195,10 +203,11 @@ def tesztelo_panel():
             ss.ertelmezo = lehetosegek[0]
         ss.ertelmezo = st.radio("Értelmező", lehetosegek, index=lehetosegek.index(ss.ertelmezo))
         ss.valtozat = st.radio(
-            "Változat (új ügyhöz)", ["B", "A"], index=["B", "A"].index(ss.valtozat), horizontal=True,
+            "Változat (új ügyhöz)", ["B", "A", "A2"], index=["B", "A", "A2"].index(ss.valtozat), horizontal=True,
             help="B: a kód vezérli a kérdezést, a modell értelmez (modulonkénti lépések). "
                  "A: egy nagy prompt, a modell maga vezeti a beszélgetést (csak Claude API-val, csak Beszélgetés "
-                 "felületen). A megkezdett ügy változata nem változik.")
+                 "felületen). A2: mint az A, de gombokkal, és a lezárást a kód ellenőrzi (kötelező területek, "
+                 "forrásjelölés, megerősítés). A megkezdett ügy változata nem változik.")
         if not api_kulcs():
             st.caption("Nincs API-kulcs a titkos beállításokban, ezért csak a bemutató értelmező érhető el. "
                        "Ez rövid, egyértelmű válaszokat ért (gombok, „igen”, „nem tudom”, „ChatGPT – levélírásra”).")
@@ -239,10 +248,13 @@ def tesztelo_panel():
 
     if ugy_valtozata(ugy) == "A":
         sb.info(f"Ez az ügy az „A” változat (egy nagy prompt).")
+    elif ugy_valtozata(ugy) == "A2":
+        sb.info("Ez az ügy az „A2” változat (egy nagy prompt, ellenőrzött lezárással).")
     with sb.expander("A modell értelmezése"):
-        if ugy_valtozata(ugy) == "A":
-            s = statisztika(ugy)
-            st.markdown(f"- „A” változat: az asszisztens kérdései **{s['kerdesek']}**, időtartam **{s['perc']} perc**")
+        if ugy_valtozata(ugy) in ("A", "A2"):
+            s = statisztika(ugy) if ugy_valtozata(ugy) == "A" else a2_statisztika(ugy)
+            st.markdown(f"- „{ugy_valtozata(ugy)}” változat: az asszisztens kérdései **{s['kerdesek']}**, "
+                        f"időtartam **{s['perc']} perc**")
         hasznalat = [n.get("hasznalat") or {} for n in ugy.modell_naplo]
         st.markdown(f"- Hívások: **{len(ugy.modell_naplo)}**, ebből érvénytelen: "
                     f"{sum(not n['ervenyes'] for n in ugy.modell_naplo)}\n"
@@ -369,7 +381,7 @@ def ugyfelnezet():
     # tennivalólista nem tűnt fel; az ELO-7-ben a „B” kimenetei elkészültek, de nem voltak szem előtt
     if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
         lezarva = ugy.munkamenet.munkamenet_allapota == "lezarva"
-        lista = (tennivalolista(vezerlo, ugy) if ugy_valtozata(ugy) == "A"   # az „A”-ban nincs pótlás
+        lista = (tennivalolista(vezerlo, ugy) if ugy_valtozata(ugy) in ("A", "A2")   # az „A”-ban nincs pótlás
                  else vezerlo.tennivalolista_szovege(ugy))
         if lezarva:
             st.success("A felmérés lezárult. Alább olvashatja, mire kell még válaszolnia, és hová küldje az iratokat.")
@@ -394,11 +406,12 @@ def ugyfelnezet():
         st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
         return
 
-    if ugy_valtozata(ugy) == "A":
+    if ugy_valtozata(ugy) in ("A", "A2"):
         if not api_kulcs():
-            st.warning("Az „A” változat csak a Claude API-val fut; nincs API-kulcs a titkos beállításokban.")
+            st.warning(f"Az „{ugy_valtozata(ugy)}” változat csak a Claude API-val fut; nincs API-kulcs a titkos "
+                       "beállításokban.")
             return
-        beszelgetes_nezet(ugy, a_rendszer())
+        beszelgetes_nezet(ugy, a_rendszer() if ugy_valtozata(ugy) == "A" else a2_rendszer())
         return
     if ss.felulet == "Beszélgetés":
         beszelgetes_nezet(ugy)
