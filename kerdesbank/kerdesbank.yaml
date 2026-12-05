@@ -1,6 +1,6 @@
 meta:
   forras: forras/kerdesek.md
-  forras_verzio: Az asszisztens kérdései (v21, 2026. november 19.) – 0–5. modul
+  forras_verzio: Az asszisztens kérdései (v22, 2026. december 5.) – 0–5. modul
   megjegyzes: 'Generált fájl: eszkozok/kerdesbank_atalakito.py. Kézzel ne szerkeszd; a forrást módosítsd, és futtasd újra.'
 kerdesek:
 - id: '1.1'
@@ -702,6 +702,9 @@ szovegek:
 
 
     - Ha valamit nem tud, nyugodtan válaszolja, hogy „nem tudom”. A végén összeírom, minek kell még utánanéznie, és kitől tudhatja meg.
+
+
+    - A beszélgetés végén összefoglalót és tennivalólistát kap: ebből látja, mire kell még válaszolnia, és hová küldje az iratokat. Kérem, olvassa el, mielőtt bezárja az oldalt.
 
 
     - Jogi tanácsot nem adok. Ha jogi kérdése van, bármikor felteheti: szó szerint feljegyzem, és az ügyvéd a tanácsadáson válaszol rá.

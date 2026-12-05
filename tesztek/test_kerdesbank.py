@@ -140,3 +140,13 @@ def test_a_betolto_azonosito_szerint_ad_vissza():
     assert kb.szoveg("nyitas").szoveg.startswith("Üdvözlöm!")
     with pytest.raises(KeyError):
         kb.kerdes("9.9")
+
+
+def test_a_nyitoszoveg_a_vegen_az_osszefoglalora_hiv():
+    """Éva döntése (2026-12-05, kérdésbank v22): a nyitás jelzi, hogy a végén összefoglalót és tennivalólistát kap."""
+    from asszisztens.kerdesbank import betolt
+
+    szoveg = betolt().szoveg("nyitas").szoveg
+    assert ("A beszélgetés végén összefoglalót és tennivalólistát kap: ebből látja, mire kell még válaszolnia, "
+            "és hová küldje az iratokat. Kérem, olvassa el, mielőtt bezárja az oldalt.") in szoveg
+    assert "20–40 percig" in szoveg   # Éva döntése (2026-12-05): az időtartam marad

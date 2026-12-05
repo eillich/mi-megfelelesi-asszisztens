@@ -364,6 +364,23 @@ def ugyfelnezet():
         if folytatas:
             naplo().append(("assistant", folytatas))
 
+    # lezárás után a tennivalólista a lap tetején, lezárt ügynél kinyitva, a beszélgetés előtt (Éva döntése,
+    # 2026-12-05): az ELO-8-ban a zárás után a képernyő a bevezetőhöz ugrott, és a beszélgetés alatti, csukott
+    # tennivalólista nem tűnt fel; az ELO-7-ben a „B” kimenetei elkészültek, de nem voltak szem előtt
+    if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
+        lezarva = ugy.munkamenet.munkamenet_allapota == "lezarva"
+        lista = (tennivalolista(vezerlo, ugy) if ugy_valtozata(ugy) == "A"   # az „A”-ban nincs pótlás
+                 else vezerlo.tennivalolista_szovege(ugy))
+        if lezarva:
+            st.success("A felmérés lezárult. Alább olvashatja, mire kell még válaszolnia, és hová küldje az iratokat.")
+        with st.expander("Tennivalólista", expanded=lezarva):
+            st.markdown(lista)
+        st.download_button("A tennivalólista letöltése", lista, file_name=f"tennivalok_{ugy.ugy_azonosito}.md",
+                           mime="text/markdown", key=kulcs("tennivalo_le"))
+        if lezarva:
+            st.caption("Tesztelőnek: az ügyvédi munkaanyag elkészült; a tesztelői panelen a „Nézet: Ügyvédi "
+                       "munkaanyag” választással nyitható meg.")
+
     for i, regi in enumerate(ss.korabbi.get(ss.ugy_id, []), start=1):
         with st.expander(f"Korábbi beszélgetés ({i}.)", expanded=False):
             for szerep, szoveg in regi:
@@ -372,15 +389,6 @@ def ugyfelnezet():
     for szerep, szoveg in naplo():
         with st.chat_message(szerep):
             st.markdown(szoveg)
-
-    # lezárás után a tennivalólista lenyitható és letölthető (Éva döntése, 2026-11-08 és 11-19)
-    if ugy.munkamenet.munkamenet_allapota in ("lezarva", "potlas"):
-        lista = (tennivalolista(vezerlo, ugy) if ugy_valtozata(ugy) == "A"   # az „A”-ban nincs pótlás
-                 else vezerlo.tennivalolista_szovege(ugy))
-        with st.expander("Tennivalólista", expanded=False):
-            st.markdown(lista)
-        st.download_button("A tennivalólista letöltése", lista, file_name=f"tennivalok_{ugy.ugy_azonosito}.md",
-                           mime="text/markdown", key=kulcs("tennivalo_le"))
 
     if ss.befejezve:
         st.success("A beszélgetés véget ért. Visszatéréshez: „Új belépés ügyfélként” a tesztelői panelen.")
