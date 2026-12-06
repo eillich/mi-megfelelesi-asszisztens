@@ -27,3 +27,13 @@ kóddal (`e303cd6`). Kitalált tesztadat (Minta Épületgépészet Kft.).
   előállítottól csak a záró mondatban tér el (az alkalmazás az iroda e-mail-címét a beállításokból veszi).
 - `ugyfelnezet/munkaanyag_T19-A2-alkalmazasbol.md` – a munkaanyag az alkalmazás letöltés gombjából (Éva, 2026-12-06).
   Szövege azonos a `v1/munkaanyag-T19-A2.md`-vel (az eszköz fejlécsorát nem számítva).
+
+## T10-A2v1 és T05-A2v1 – az „A2” v1 megismételt próbái (2026. december 6., este)
+
+A T10-A2 és a T05-A2 megismétlése az „A2” v1-en (az élő kód a #29 óta változatlan), azonos ügyfélválaszokkal ahol a
+kérdés azonos tartalmú; az eltérések a projekt `claude/futasok-2026-12-06.md` dokumentumában. Az ügyfelet Claude
+játszotta a Claude in Chrome bővítménnyel.
+
+- `ugyek/T10-A2v1.json`, `ugyek/T05-A2v1.json` – a mentett ügyek (az alkalmazás letöltéséből, Éva gépéről).
+- `v1/munkaanyag-T10-A2v1.md`, `v1/tennivalok-T10-A2v1.md`, `v1/munkaanyag-T05-A2v1.md`, `v1/tennivalok-T05-A2v1.md`
+  – a mentett ügyből, a fenti eszközzel.
