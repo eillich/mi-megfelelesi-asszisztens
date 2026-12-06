@@ -231,7 +231,7 @@ def munkaanyag(vezerlo: Vezerlo, ugy: Ugy) -> str:
     for n, e in enumerate(esetek, 1):
         szerep, indok = szerepjavaslat(e, jelzesek[e.eset_id])
         ki += ["", f"### {n}. {vezerlo._program(ugy, e.eset_id)} – {sz('felhasznalasi_cel', e.mezok['felhasznalasi_cel'])} "
-                   f"({e.eset_id}, {'tervezett' if e.hasznalat_allapota == 'tervezett' else 'terület: ' + e.feltarasi_terulet})", "",
+                   f"({e.eset_id}, {'tervezett' if e.hasznalat_allapota == 'tervezett' else 'terület: ' + (e.feltarasi_terulet or 'menet közben')})", "",
                f"**Szerepjavaslat:** {szerep} – {indok}", "", "**Jelzések:**", ""]
         ki += [f"- [{j.azon}] {j.szoveg} ({j.hely}). *Indok:* {j.indok}" for j in jelzesek[e.eset_id]] or ["- nincs"]
         ki += ["", "| Mező | Érték | Az ügyfél szavai | Állapot |", "|---|---|---|---|"]

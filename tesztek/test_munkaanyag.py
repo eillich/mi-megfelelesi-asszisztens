@@ -64,3 +64,13 @@ def test_munkaanyag_teljes_beszelgetes_utan(tmp_path):
                  "## 7. Ügyvédi minősítés (kitöltésre)", "4. cikk"):
         assert resz in szoveg, resz
     assert "[levezetve" not in szoveg.split("## 3. Esetlapok")[0]   # az összképben nincs technikai jelölés
+
+
+def test_menet_kozben_felvett_eset_terulet_nelkul(tmp_path):
+    """T10-B élő próba, 2026-12-06: a záró kérdésnél (3.12) felvett esetnek nincs feltárási területe,
+    és a munkaanyag TypeError-ral leállt."""
+    k, v, ugy = _alap(tmp_path)
+    k.uj_eset(ugy, "ChatGPT", "levélírás", MOST, feltarasi_terulet="2.2")
+    k.uj_eset(ugy, "TalentRank", "[menet közben, 3.12] TalentRank", MOST, kerdes_id="3.12")
+    szoveg = munkaanyag(v, ugy)
+    assert "terület: menet közben" in szoveg
