@@ -25,3 +25,5 @@ kóddal (`e303cd6`). Kitalált tesztadat (Minta Épületgépészet Kft.).
 - `ugyfelnezet/T19-A2-ugyfelnezet.docx` – az ügyfélnézet teljes oldala Éva mentésében (tennivalólista és beszélgetés).
 - `ugyfelnezet/tennivalok_T19-A2-alkalmazasbol.md` – a tennivalólista az alkalmazás letöltés gombjából. Az eszközzel
   előállítottól csak a záró mondatban tér el (az alkalmazás az iroda e-mail-címét a beállításokból veszi).
+- `ugyfelnezet/munkaanyag_T19-A2-alkalmazasbol.md` – a munkaanyag az alkalmazás letöltés gombjából (Éva, 2026-12-06).
+  Szövege azonos a `v1/munkaanyag-T19-A2.md`-vel (az eszköz fejlécsorát nem számítva).
