@@ -1,0 +1,1483 @@
+{
+  "ugy_azonosito": "T10-A",
+  "felmeres_datuma": "2026-12-06",
+  "vallalkozas_neve": "Kitalált Kft.",
+  "mezok": {
+    "vallalkozas_formaja": {
+      "ertek": "gazdasagi_tarsasag",
+      "ugyfel_valasza": "Kft.",
+      "allapot": "megvalaszolt"
+    },
+    "letszam_sav": {
+      "ertek": "10-49",
+      "ugyfel_valasza": "25 fő.",
+      "allapot": "megvalaszolt"
+    },
+    "arbevetel_sav": {
+      "ertek": "2-10_millio_euro",
+      "ugyfel_valasza": "800 millió és 4 milliárd forint között.",
+      "allapot": "megvalaszolt"
+    },
+    "kapcsolt_vallalkozas": {
+      "ertek": "nem",
+      "ugyfel_valasza": "Nincs.",
+      "allapot": "megvalaszolt"
+    },
+    "fo_tevekenyseg": {
+      "ertek": "munkaerő-kölcsönzés és munkaerő-közvetítés",
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások.",
+      "allapot": "megvalaszolt"
+    },
+    "ugyfelkor": {
+      "ertek": [
+        "vallalkozasok"
+      ],
+      "ugyfel_valasza": "az ügyfeleink vállalkozások",
+      "allapot": "megvalaszolt"
+    },
+    "korabbi_intezkedes": {
+      "ertek": "nincs",
+      "ugyfel_valasza": "Nem, még semmit.",
+      "allapot": "megvalaszolt"
+    },
+    "emberekrol_dontes": {
+      "ertek": "igen, a TalentRank sorba rakja a jelentkezőket, a lista alapján döntenek az interjúról",
+      "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia. ... A lista alapján döntjük el, kit hívunk interjúra.",
+      "allapot": "megvalaszolt"
+    },
+    "automatizalt_mukodes": {
+      "ertek": "igen, TalentRank: a lista végén lévő jelentkezőket senki nem nézi meg",
+      "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg.",
+      "allapot": "megvalaszolt"
+    },
+    "megkereses_oka": {
+      "ertek": "partnercég kérdezte, használnak-e MI-t a jelöltek kiválasztásánál",
+      "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+      "allapot": "megvalaszolt"
+    },
+    "tanacsadas_formaja": {
+      "ertek": "online",
+      "ugyfel_valasza": "Online.",
+      "allapot": "megvalaszolt"
+    }
+  },
+  "dokumentumok": [],
+  "ugyfel_jogi_kerdesei": [],
+  "javitasi_keresek": [],
+  "esetek": [
+    {
+      "eset_id": "E1",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.2",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "ChatGPT",
+          "ugyfel_valasza": "ChatGPT",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": "OpenAI",
+          "ugyfel_valasza": "[levezetve: ChatGPT, szolgáltatója az OpenAI]",
+          "allapot": "megvalaszolt"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ingyenes_fiok",
+          "ugyfel_valasza": "a ChatGPT-t használjuk, ingyenes fiókokkal",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "álláshirdetések írása",
+          "ugyfel_valasza": "Azzal írjuk az álláshirdetéseket",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": [
+            "nyilvanos"
+          ],
+          "ugyfel_valasza": "[levezetve: az álláshirdetés nyilvános szöveg]",
+          "allapot": "megvalaszolt"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "nyilvanossag"
+          ],
+          "ugyfel_valasza": "[levezetve: az álláshirdetést bárki láthatja]",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "[levezetve: álláshirdetés szövege]",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E2",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.2",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "ChatGPT",
+          "ugyfel_valasza": "ChatGPT",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": "OpenAI",
+          "ugyfel_valasza": "[levezetve: ChatGPT, szolgáltatója az OpenAI]",
+          "allapot": "megvalaszolt"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ingyenes_fiok",
+          "ugyfel_valasza": "a ChatGPT-t használjuk, ingyenes fiókokkal",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "ügyfeleknek szóló ajánlatok írása",
+          "ugyfel_valasza": "az ügyfeleknek szóló ajánlatokat",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": [
+            "ugyfelnek"
+          ],
+          "ugyfel_valasza": "[levezetve: az ajánlat az ügyfélhez jut]",
+          "allapot": "megvalaszolt"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "ugyfelek"
+          ],
+          "ugyfel_valasza": "[levezetve: az ajánlat az ügyfelekről szól, hozzájuk jut]",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "nem",
+          "ugyfel_valasza": "Igen, mindig átnézzük, mielőtt elmegy.",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "[levezetve: ajánlat szövege]",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E3",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.6",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "TalentRank",
+          "ugyfel_valasza": "TalentRank",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "Hogy melyik cég gyártja, azt most nem tudom.",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ceges_elofizetes",
+          "ugyfel_valasza": "A cég fizet érte, céges előfizetésünk van, és van szolgáltatói szerződésünk is.",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "generalt_tartalom": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "allapot": "atadando"
+        }
+      ],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    }
+  ],
+  "munkamenet": {
+    "munkamenet_allapota": "lezarva",
+    "utolso_modul": null,
+    "utolso_kerdes": null,
+    "osszefoglalo_megerositve": false,
+    "utolso_mentes": "2026-12-06T12:33:47",
+    "emlekezteto_1_datuma": null,
+    "emlekezteto_2_datuma": null,
+    "utolso_tevekenyseg": "2026-12-06",
+    "hozzaferes_megszunese": "2026-12-13",
+    "esemenynaplo": [
+      {
+        "esemeny": "ugy_letrehozva",
+        "idopont": "2026-12-06"
+      },
+      {
+        "esemeny": "lezarva",
+        "idopont": "2026-12-06T12:33:47"
+      }
+    ]
+  },
+  "lepesek": {
+    "E1/4.3/ismert": {
+      "kerdes_id": "4.3",
+      "eset_id": "E1",
+      "allapot": "levezetve",
+      "modul": 4,
+      "megjegyzes": "Ismert szolgáltató (csomag: nem ismert): a nyilvános feltételeket és dokumentációt az ügyvéd keresi meg.",
+      "idopont": "2026-12-06T12:33:47"
+    },
+    "E2/4.3/ismert": {
+      "kerdes_id": "4.3",
+      "eset_id": "E2",
+      "allapot": "levezetve",
+      "modul": 4,
+      "megjegyzes": "Ismert szolgáltató (csomag: nem ismert): a nyilvános feltételeket és dokumentációt az ügyvéd keresi meg.",
+      "idopont": "2026-12-06T12:33:47"
+    },
+    "E3/nehez_eset": {
+      "eset_id": "E3",
+      "allapot": "levezetve",
+      "modul": 3,
+      "megjegyzes": "emberekről szóló elemzés, döntés vagy megfigyelés lehet: az ügyvéd külön tisztázza",
+      "idopont": "2026-12-06T12:33:47"
+    },
+    "E3/4.3": {
+      "kerdes_id": "4.3",
+      "eset_id": "E3",
+      "modul": 4,
+      "allapot": "megvalaszolt",
+      "iratok": [
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "tipus": "termekleiras",
+          "allapot": "atadando"
+        }
+      ],
+      "idopont": "2026-12-06T12:33:47"
+    }
+  },
+  "ertelmezes": {
+    "E1/szallito_a_nevbol": true,
+    "E2/szallito_a_nevbol": true
+  },
+  "modell_naplo": [
+    {
+      "idopont": "2026-12-06T12:30:33",
+      "kulcs": "A/2",
+      "ugyfel_valasza": "Kezdhetjük",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 46,
+        "gyorsitotar_olvasas": 0,
+        "gyorsitotar_iras": 17728
+      },
+      "kimenet": {
+        "szoveg": "Mi indította el, hogy most foglalkozzanak a mesterséges intelligencia használatának jogi kérdéseivel?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:30:42",
+      "kulcs": "A/4",
+      "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 46,
+        "gyorsitotar_olvasas": 17728,
+        "gyorsitotar_iras": 136
+      },
+      "kimenet": {
+        "szoveg": "Milyen formában működik a vállalkozás? Például egyéni vállalkozó vagy cég: kft., bt., zrt."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:30:48",
+      "kulcs": "A/6",
+      "ugyfel_valasza": "Kft.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 30,
+        "gyorsitotar_olvasas": 17864,
+        "gyorsitotar_iras": 54
+      },
+      "kimenet": {
+        "szoveg": "Hányan dolgoznak a vállalkozásban, Önt is beleértve?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:30:55",
+      "kulcs": "A/8",
+      "ugyfel_valasza": "25 fő.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 121,
+        "gyorsitotar_olvasas": 17918,
+        "gyorsitotar_iras": 39
+      },
+      "kimenet": {
+        "szoveg": "Körülbelül mekkora volt a vállalkozás éves árbevétele az utolsó lezárt évben? Elég a nagyságrend: kb. 800 millió Ft alatt, kb. 800 millió – 4 milliárd Ft, kb. 4–20 milliárd Ft, vagy kb. 20 milliárd Ft felett."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:02",
+      "kulcs": "A/10",
+      "ugyfel_valasza": "800 millió és 4 milliárd forint között.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 57,
+        "gyorsitotar_olvasas": 17957,
+        "gyorsitotar_iras": 141
+      },
+      "kimenet": {
+        "szoveg": "Van-e olyan cég, amelyben az Önök vállalkozásának részesedése van, vagy amelynek részesedése van az Önök vállalkozásában?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:09",
+      "kulcs": "A/12",
+      "ugyfel_valasza": "Nincs.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 38,
+        "gyorsitotar_olvasas": 18098,
+        "gyorsitotar_iras": 66
+      },
+      "kimenet": {
+        "szoveg": "Mivel foglalkozik a vállalkozás? Egy-két mondatban, a saját szavaival."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:15",
+      "kulcs": "A/14",
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 123,
+        "gyorsitotar_olvasas": 18164,
+        "gyorsitotar_iras": 95
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm. Használnak-e programot levélíráshoz, fordításhoz, szövegek összefoglalásához, vagy értekezletek rögzítéséhez és leírásához? Például egy program, amely megírja vagy kijavítja a leveleket, lefordít egy szerződést, vagy az online megbeszélésről jegyzetet készít."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:22",
+      "kulcs": "A/16",
+      "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 114,
+        "gyorsitotar_olvasas": 18259,
+        "gyorsitotar_iras": 196
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm. Az álláshirdetések és az ügyfeleknek szóló ajánlatok két külön munka, ezért külön is felírom őket. Használnak-e a ChatGPT-n kívül más programot is szövegek írásához, fordításhoz, összefoglaláshoz vagy értekezletek leírásához?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:30",
+      "kulcs": "A/18",
+      "ugyfel_valasza": "Nem, mást nem.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 150,
+        "gyorsitotar_olvasas": 18455,
+        "gyorsitotar_iras": 127
+      },
+      "kimenet": {
+        "szoveg": "Készítenek-e szöveget, képet vagy videót, amely a cég nevében jelenik meg? Segít-e ebben, vagy az ügyfelek kiválasztásában, megszólításában valamilyen program? Például hirdetésszöveg, termékleírás, közösségimédia-bejegyzés, reklámvideó, vagy egy hírlevélprogram, amely eldönti, ki milyen ajánlatot kap."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:37",
+      "kulcs": "A/20",
+      "ugyfel_valasza": "Csak az álláshirdetéseket, azokat a ChatGPT-vel írjuk, ahogy mondtam. Más programot erre nem használunk.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 115,
+        "gyorsitotar_olvasas": 18582,
+        "gyorsitotar_iras": 207
+      },
+      "kimenet": {
+        "szoveg": "Ha egy ügyfél kérdez a honlapon, e-mailben vagy telefonon, előfordul-e, hogy nem egy munkatárs, hanem egy program válaszol neki? Például egy csevegőablak a honlapon, egy automatikus e-mail-válasz, vagy egy gépi hang a telefonban."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:43",
+      "kulcs": "A/22",
+      "ugyfel_valasza": "Nem, mindig munkatárs válaszol.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 126,
+        "gyorsitotar_olvasas": 18789,
+        "gyorsitotar_iras": 136
+      },
+      "kimenet": {
+        "szoveg": "Van-e a termékükben vagy szolgáltatásukban olyan funkció, amely szöveget ír, ajánlást ad vagy magától dönt valamiről? Például egy szoftver, amelyet az ügyfeleiknek árulnak, és javaslatot tesz; vagy egy chatbot, amelyet az ügyfeleiknek készítenek."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:50",
+      "kulcs": "A/24",
+      "ugyfel_valasza": "Nincs, mi embereket közvetítünk, nem szoftvert árulunk.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 178,
+        "gyorsitotar_olvasas": 18925,
+        "gyorsitotar_iras": 159
+      },
+      "kimenet": {
+        "szoveg": "Amikor új munkatársat vesznek fel, vagy a munkatársakról döntenek, például értékelésükről, előléptetésükről, feladataik kiosztásáról vagy a munkaviszony megszüntetéséről, segít-e ebben valamilyen program? Például célzottan jeleníti meg az álláshirdetést, sorba rakja vagy kiszűri a jelentkezőket, figyeli vagy értékeli a munkatársak teljesítményét, vagy kiosztja a feladatokat."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:31:57",
+      "kulcs": "A/26",
+      "ugyfel_valasza": "Nem, a jelentkezőket mi nézzük át.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 116,
+        "gyorsitotar_olvasas": 19084,
+        "gyorsitotar_iras": 202
+      },
+      "kimenet": {
+        "szoveg": "Használnak-e kamerát, beléptetőrendszert vagy más eszközt, amely felismeri vagy figyeli az embereket? Például arcfelismerős beléptető, a munkaidőt rögzítő kamera, vagy egy kamera, amely a gépkocsivezetőt vagy a munkavégzést figyeli."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:05",
+      "kulcs": "A/28",
+      "ugyfel_valasza": "Nem.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 161,
+        "gyorsitotar_olvasas": 19286,
+        "gyorsitotar_iras": 124
+      },
+      "kimenet": {
+        "szoveg": "Használnak-e olyan programot, amely magától dolgoz fel számlákat, javaslatot tesz árra, kedvezményre vagy fizetési feltételre, vagy megítéli valakinek a fizetőképességét? Például a könyvelőprogram, amely beolvassa a számlákat, egy program, amely a lejárati idő szerint árat csökkent, vagy egy szolgáltatás, amely pontozza az ügyfelek fizetőképességét."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:12",
+      "kulcs": "A/30",
+      "ugyfel_valasza": "Nem.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 139,
+        "gyorsitotar_olvasas": 19410,
+        "gyorsitotar_iras": 169
+      },
+      "kimenet": {
+        "szoveg": "A felírtakon túl használnak-e a munkájuk során más olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire? Például csevegőprogramot (Copilot, Gemini), fordítóprogramot, képkészítő programot, vagy egy programot, amely szöveget ír, összefoglal, ajánlást tesz."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:19",
+      "kulcs": "A/32",
+      "ugyfel_valasza": "Nem, amiről tudom, hogy mesterséges intelligencia, az csak a ChatGPT.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 106,
+        "gyorsitotar_olvasas": 19579,
+        "gyorsitotar_iras": 179
+      },
+      "kimenet": {
+        "szoveg": "Terveznek-e a közeljövőben új programot vagy eszközt bevezetni, amely az eddig említett vagy más feladatokat végezne? Például most kérnek ajánlatot egy új rendszerre, vagy a vezetőség szeretne valamilyen MI-s megoldást az irodában."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:26",
+      "kulcs": "A/34",
+      "ugyfel_valasza": "Nem tervezünk.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 85,
+        "gyorsitotar_olvasas": 19758,
+        "gyorsitotar_iras": 119
+      },
+      "kimenet": {
+        "szoveg": "Összefoglalva két esetet írtam fel, mindkettő a ChatGPT ingyenes fiókokkal: az álláshirdetések írása és az ügyfeleknek szóló ajánlatok írása. Teljes ez a lista?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:33",
+      "kulcs": "A/36",
+      "ugyfel_valasza": "Igen, szerintem teljes.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 139,
+        "gyorsitotar_olvasas": 19877,
+        "gyorsitotar_iras": 101
+      },
+      "kimenet": {
+        "szoveg": "Az álláshirdetésnél a célból nyilvánvaló, hogy nyilvános szöveg, az ajánlatnál pedig az, hogy az ügyfélhez jut. Az ajánlatoknál viszont még azt kérdezem: a ChatGPT által írt ajánlatokat egy munkatárs minden esetben átnézi, mielőtt elküldik az ügyfélnek?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:41",
+      "kulcs": "A/38",
+      "ugyfel_valasza": "Igen, mindig átnézzük, mielőtt elmegy.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 89,
+        "gyorsitotar_olvasas": 19978,
+        "gyorsitotar_iras": 166
+      },
+      "kimenet": {
+        "szoveg": "Előfordul-e, hogy valamelyik program alapján döntenek emberekről, vagy értékelik őket? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:48",
+      "kulcs": "A/40",
+      "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 104,
+        "gyorsitotar_olvasas": 20144,
+        "gyorsitotar_iras": 146
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm, ezt feljegyzem. Ez a program nem szerepel a listán, és Ön szerint nem MI, de mivel jelentkezőket sorba rak, az ügyvéd ezt külön tisztázza. Mi a toborzószoftver neve, és ki a szállítója?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:32:56",
+      "kulcs": "A/42",
+      "ugyfel_valasza": "TalentRank a neve. Hogy melyik cég gyártja, azt most nem tudom.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 93,
+        "gyorsitotar_olvasas": 20290,
+        "gyorsitotar_iras": 140
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm. Fel tudja idézni, milyen előfizetéssel vagy hozzáféréssel használják a TalentRank programot? Például a cég fizet érte egy üzleti csomagot, egyedi szerződésük van, vagy egy másik program része."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:03",
+      "kulcs": "A/44",
+      "ugyfel_valasza": "A cég fizet érte, céges előfizetésünk van, és van szolgáltatói szerződésünk is.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 96,
+        "gyorsitotar_olvasas": 20430,
+        "gyorsitotar_iras": 134
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm. Van-e olyan program, amelynek az eredménye úgy érvényesül, hogy egy munkatárs nem nézi át? Például magától elutasít egy jelentkezőt, módosít egy árat, vagy választ küld egy ügyfélnek."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:10",
+      "kulcs": "A/46",
+      "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 101,
+        "gyorsitotar_olvasas": 20564,
+        "gyorsitotar_iras": 190
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm, ezt feljegyeztem. Tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban? Például belső szabályzat, a munkatársak képzése vagy tájékoztatása, vagy egy anyavállalattól kapott előírás."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:17",
+      "kulcs": "A/48",
+      "ugyfel_valasza": "Nem, még semmit.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 81,
+        "gyorsitotar_olvasas": 20754,
+        "gyorsitotar_iras": 114
+      },
+      "kimenet": {
+        "szoveg": "Az elején említette, hogy a partnercégük kérdezett a jelöltek kiválasztásáról. Ezzel kapcsolatban volt-e írásos megkeresés, például kérdőív, amely megvan Önöknél?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:24",
+      "kulcs": "A/50",
+      "ugyfel_valasza": "Nem, szóban kérdezték, írásos anyag nincs.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 105,
+        "gyorsitotar_olvasas": 20868,
+        "gyorsitotar_iras": 108
+      },
+      "kimenet": {
+        "szoveg": "A TalentRank nehéz eset, szállítója ismeretlen, és szabványos céges előfizetéssel használják, ezért ahhoz a termékleírás vagy használati útmutató kell. Megvan Önöknél a TalentRank szállítójának termékleírása vagy használati útmutatója?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:32",
+      "kulcs": "A/52",
+      "ugyfel_valasza": "A szolgáltatói szerződés megvan, a termékleírást meg kell keresnem.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 172,
+        "gyorsitotar_olvasas": 20976,
+        "gyorsitotar_iras": 140
+      },
+      "kimenet": {
+        "szoveg": "Köszönöm. A szolgáltatói szerződést a TalentRank-nál is felírom. A termékleírásról nem tudom még, hogy meglesz-e, ezért azt nem tudom állapotúnak jegyzem fel, hacsak nem mondja, hogy biztosan megvan. A ChatGPT-hez, mivel ismert szolgáltató, nem kérek iratot.\n\nVan-e még olyan kérdése, amelyet szeretne az ügyvédnek feltenni?"
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:40",
+      "kulcs": "A/54",
+      "ugyfel_valasza": "Nincs.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "kerdes",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 81,
+        "gyorsitotar_olvasas": 21116,
+        "gyorsitotar_iras": 181
+      },
+      "kimenet": {
+        "szoveg": "Az ügyvéddel online vagy személyes találkozót részesítene előnyben? A tanácsadáson átbeszélik, amit most összegyűjtöttünk. Lehet videóhívás vagy találkozó az irodában."
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:33:47",
+      "kulcs": "A/56",
+      "ugyfel_valasza": "Online.",
+      "megjegyzes": null,
+      "ervenyes": true,
+      "szandek": "rogzites",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 4,
+        "kimenet": 2670,
+        "gyorsitotar_olvasas": 21297,
+        "gyorsitotar_iras": 88
+      },
+      "kimenet": {
+        "vallalkozas": {
+          "megkereses_oka": {
+            "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+            "allapot": "megvalaszolt",
+            "ertek": "partnercég kérdezte, használnak-e MI-t a jelöltek kiválasztásánál"
+          },
+          "vallalkozas_formaja": {
+            "ugyfel_valasza": "Kft.",
+            "allapot": "megvalaszolt",
+            "ertek": "gazdasagi_tarsasag"
+          },
+          "letszam_sav": {
+            "ugyfel_valasza": "25 fő.",
+            "allapot": "megvalaszolt",
+            "ertek": "10-49"
+          },
+          "arbevetel_sav": {
+            "ugyfel_valasza": "800 millió és 4 milliárd forint között.",
+            "allapot": "megvalaszolt",
+            "ertek": "2-10_millio_euro"
+          },
+          "kapcsolt_vallalkozas": {
+            "ugyfel_valasza": "Nincs.",
+            "allapot": "megvalaszolt",
+            "ertek": "nem"
+          },
+          "fo_tevekenyseg": {
+            "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások.",
+            "allapot": "megvalaszolt",
+            "ertek": "munkaerő-kölcsönzés és munkaerő-közvetítés"
+          },
+          "ugyfelkor": {
+            "ugyfel_valasza": "az ügyfeleink vállalkozások",
+            "allapot": "megvalaszolt",
+            "ertek": [
+              "vallalkozasok"
+            ]
+          },
+          "emberekrol_dontes": {
+            "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia. ... A lista alapján döntjük el, kit hívunk interjúra.",
+            "allapot": "megvalaszolt",
+            "ertek": "igen, a TalentRank sorba rakja a jelentkezőket, a lista alapján döntenek az interjúról"
+          },
+          "automatizalt_mukodes": {
+            "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg.",
+            "allapot": "megvalaszolt",
+            "ertek": "igen, TalentRank: a lista végén lévő jelentkezőket senki nem nézi meg"
+          },
+          "korabbi_intezkedes": {
+            "ugyfel_valasza": "Nem, még semmit.",
+            "allapot": "megvalaszolt",
+            "ertek": "nincs"
+          },
+          "tanacsadas_formaja": {
+            "ugyfel_valasza": "Online.",
+            "allapot": "megvalaszolt",
+            "ertek": "online"
+          }
+        },
+        "esetek": [
+          {
+            "eszkoz_neve": "ChatGPT",
+            "hasznalat_allapota": "jelenlegi",
+            "terulet": "2.2",
+            "ismert_szolgaltato": true,
+            "nehez_eset": false,
+            "mezok": {
+              "hozzaferes_modja": {
+                "ugyfel_valasza": "a ChatGPT-t használjuk, ingyenes fiókokkal",
+                "allapot": "megvalaszolt",
+                "ertek": "ingyenes_fiok"
+              },
+              "eszkoz_szallitoja": {
+                "ugyfel_valasza": "[levezetve: ChatGPT, szolgáltatója az OpenAI]",
+                "allapot": "megvalaszolt",
+                "ertek": "OpenAI"
+              },
+              "felhasznalasi_cel": {
+                "ugyfel_valasza": "Azzal írjuk az álláshirdetéseket",
+                "allapot": "megvalaszolt",
+                "ertek": "álláshirdetések írása"
+              },
+              "kimenet_felhasznalasa": {
+                "ugyfel_valasza": "[levezetve: az álláshirdetés nyilvános szöveg]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "nyilvanos"
+                ]
+              },
+              "erintett_szemelyek": {
+                "ugyfel_valasza": "[levezetve: az álláshirdetést bárki láthatja]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "nyilvanossag"
+                ]
+              },
+              "generalt_tartalom": {
+                "ugyfel_valasza": "[levezetve: álláshirdetés szövege]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "szoveg"
+                ]
+              }
+            },
+            "iratok": []
+          },
+          {
+            "eszkoz_neve": "ChatGPT",
+            "hasznalat_allapota": "jelenlegi",
+            "terulet": "2.2",
+            "ismert_szolgaltato": true,
+            "nehez_eset": false,
+            "mezok": {
+              "hozzaferes_modja": {
+                "ugyfel_valasza": "a ChatGPT-t használjuk, ingyenes fiókokkal",
+                "allapot": "megvalaszolt",
+                "ertek": "ingyenes_fiok"
+              },
+              "eszkoz_szallitoja": {
+                "ugyfel_valasza": "[levezetve: ChatGPT, szolgáltatója az OpenAI]",
+                "allapot": "megvalaszolt",
+                "ertek": "OpenAI"
+              },
+              "felhasznalasi_cel": {
+                "ugyfel_valasza": "az ügyfeleknek szóló ajánlatokat",
+                "allapot": "megvalaszolt",
+                "ertek": "ügyfeleknek szóló ajánlatok írása"
+              },
+              "kimenet_felhasznalasa": {
+                "ugyfel_valasza": "[levezetve: az ajánlat az ügyfélhez jut]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "ugyfelnek"
+                ]
+              },
+              "erintett_szemelyek": {
+                "ugyfel_valasza": "[levezetve: az ajánlat az ügyfelekről szól, hozzájuk jut]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "ugyfelek"
+                ]
+              },
+              "generalt_tartalom": {
+                "ugyfel_valasza": "[levezetve: ajánlat szövege]",
+                "allapot": "megvalaszolt",
+                "ertek": [
+                  "szoveg"
+                ]
+              },
+              "kozvetlen_interakcio": {
+                "ugyfel_valasza": "Igen, mindig átnézzük, mielőtt elmegy.",
+                "allapot": "megvalaszolt",
+                "ertek": "nem"
+              }
+            },
+            "iratok": []
+          },
+          {
+            "eszkoz_neve": "TalentRank",
+            "hasznalat_allapota": "jelenlegi",
+            "terulet": "2.6",
+            "ismert_szolgaltato": false,
+            "nehez_eset": true,
+            "mezok": {
+              "hozzaferes_modja": {
+                "ugyfel_valasza": "A cég fizet érte, céges előfizetésünk van, és van szolgáltatói szerződésünk is.",
+                "allapot": "megvalaszolt",
+                "ertek": "ceges_elofizetes"
+              },
+              "eszkoz_szallitoja": {
+                "ugyfel_valasza": "Hogy melyik cég gyártja, azt most nem tudom.",
+                "allapot": "nem_tudja"
+              }
+            },
+            "iratok": [
+              {
+                "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+                "allapot": "atadando"
+              }
+            ]
+          }
+        ],
+        "vallalkozas_iratai": []
+      },
+      "hibak": []
+    }
+  ],
+  "beszelgetes": {
+    "a_uzenetek": [
+      {
+        "role": "assistant",
+        "content": "Üdvözlöm! Én az iroda asszisztense vagyok, egy mesterséges intelligencián alapuló program. Azért beszélgetünk, hogy az ügyvéd pontos képet kapjon arról, hol és hogyan használ a vállalkozásuk mesterséges intelligenciát, vagy olyan programot, amelyben ilyen működik.\n\n\n\nNéhány tudnivaló:\n\n- A beszélgetés általában 20–40 percig tart, attól függően, hány programot használnak.\n\n- Bármikor abbahagyhatja. Minden válaszát azonnal mentem, és legközelebb onnan folytatjuk, ahol abbahagyta.\n\n- Ha valamit nem tud, nyugodtan válaszolja, hogy „nem tudom”. A végén összeírom, minek kell még utánanéznie, és kitől tudhatja meg.\n\n- A beszélgetés végén összefoglalót és tennivalólistát kap: ebből látja, mire kell még válaszolnia, és hová küldje az iratokat. Kérem, olvassa el, mielőtt bezárja az oldalt.\n\n- Jogi tanácsot nem adok. Ha jogi kérdése van, bármikor felteheti: szó szerint feljegyzem, és az ügyvéd a tanácsadáson válaszol rá.\n\n- Dokumentumot itt nem kell feltöltenie. Ha valamire szükség lesz, a végén jelzem, és e-mailben küldheti el az ügyvédnek.\n\n- A válaszait az iroda kezeli, és csak az ügyvédi munkához használja.\n\n\n\nKezdhetjük?",
+        "idopont": "2026-12-06T12:30:33"
+      },
+      {
+        "role": "user",
+        "content": "Kezdhetjük",
+        "idopont": "2026-12-06T12:30:33"
+      },
+      {
+        "role": "assistant",
+        "content": "Mi indította el, hogy most foglalkozzanak a mesterséges intelligencia használatának jogi kérdéseivel?",
+        "idopont": "2026-12-06T12:30:33"
+      },
+      {
+        "role": "user",
+        "content": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+        "idopont": "2026-12-06T12:30:42"
+      },
+      {
+        "role": "assistant",
+        "content": "Milyen formában működik a vállalkozás? Például egyéni vállalkozó vagy cég: kft., bt., zrt.",
+        "idopont": "2026-12-06T12:30:42"
+      },
+      {
+        "role": "user",
+        "content": "Kft.",
+        "idopont": "2026-12-06T12:30:48"
+      },
+      {
+        "role": "assistant",
+        "content": "Hányan dolgoznak a vállalkozásban, Önt is beleértve?",
+        "idopont": "2026-12-06T12:30:48"
+      },
+      {
+        "role": "user",
+        "content": "25 fő.",
+        "idopont": "2026-12-06T12:30:55"
+      },
+      {
+        "role": "assistant",
+        "content": "Körülbelül mekkora volt a vállalkozás éves árbevétele az utolsó lezárt évben? Elég a nagyságrend: kb. 800 millió Ft alatt, kb. 800 millió – 4 milliárd Ft, kb. 4–20 milliárd Ft, vagy kb. 20 milliárd Ft felett.",
+        "idopont": "2026-12-06T12:30:55"
+      },
+      {
+        "role": "user",
+        "content": "800 millió és 4 milliárd forint között.",
+        "idopont": "2026-12-06T12:31:02"
+      },
+      {
+        "role": "assistant",
+        "content": "Van-e olyan cég, amelyben az Önök vállalkozásának részesedése van, vagy amelynek részesedése van az Önök vállalkozásában?",
+        "idopont": "2026-12-06T12:31:02"
+      },
+      {
+        "role": "user",
+        "content": "Nincs.",
+        "idopont": "2026-12-06T12:31:09"
+      },
+      {
+        "role": "assistant",
+        "content": "Mivel foglalkozik a vállalkozás? Egy-két mondatban, a saját szavaival.",
+        "idopont": "2026-12-06T12:31:09"
+      },
+      {
+        "role": "user",
+        "content": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások.",
+        "idopont": "2026-12-06T12:31:15"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm. Használnak-e programot levélíráshoz, fordításhoz, szövegek összefoglalásához, vagy értekezletek rögzítéséhez és leírásához? Például egy program, amely megírja vagy kijavítja a leveleket, lefordít egy szerződést, vagy az online megbeszélésről jegyzetet készít.",
+        "idopont": "2026-12-06T12:31:15"
+      },
+      {
+        "role": "user",
+        "content": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+        "idopont": "2026-12-06T12:31:22"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm. Az álláshirdetések és az ügyfeleknek szóló ajánlatok két külön munka, ezért külön is felírom őket. Használnak-e a ChatGPT-n kívül más programot is szövegek írásához, fordításhoz, összefoglaláshoz vagy értekezletek leírásához?",
+        "idopont": "2026-12-06T12:31:22"
+      },
+      {
+        "role": "user",
+        "content": "Nem, mást nem.",
+        "idopont": "2026-12-06T12:31:30"
+      },
+      {
+        "role": "assistant",
+        "content": "Készítenek-e szöveget, képet vagy videót, amely a cég nevében jelenik meg? Segít-e ebben, vagy az ügyfelek kiválasztásában, megszólításában valamilyen program? Például hirdetésszöveg, termékleírás, közösségimédia-bejegyzés, reklámvideó, vagy egy hírlevélprogram, amely eldönti, ki milyen ajánlatot kap.",
+        "idopont": "2026-12-06T12:31:30"
+      },
+      {
+        "role": "user",
+        "content": "Csak az álláshirdetéseket, azokat a ChatGPT-vel írjuk, ahogy mondtam. Más programot erre nem használunk.",
+        "idopont": "2026-12-06T12:31:37"
+      },
+      {
+        "role": "assistant",
+        "content": "Ha egy ügyfél kérdez a honlapon, e-mailben vagy telefonon, előfordul-e, hogy nem egy munkatárs, hanem egy program válaszol neki? Például egy csevegőablak a honlapon, egy automatikus e-mail-válasz, vagy egy gépi hang a telefonban.",
+        "idopont": "2026-12-06T12:31:37"
+      },
+      {
+        "role": "user",
+        "content": "Nem, mindig munkatárs válaszol.",
+        "idopont": "2026-12-06T12:31:43"
+      },
+      {
+        "role": "assistant",
+        "content": "Van-e a termékükben vagy szolgáltatásukban olyan funkció, amely szöveget ír, ajánlást ad vagy magától dönt valamiről? Például egy szoftver, amelyet az ügyfeleiknek árulnak, és javaslatot tesz; vagy egy chatbot, amelyet az ügyfeleiknek készítenek.",
+        "idopont": "2026-12-06T12:31:43"
+      },
+      {
+        "role": "user",
+        "content": "Nincs, mi embereket közvetítünk, nem szoftvert árulunk.",
+        "idopont": "2026-12-06T12:31:50"
+      },
+      {
+        "role": "assistant",
+        "content": "Amikor új munkatársat vesznek fel, vagy a munkatársakról döntenek, például értékelésükről, előléptetésükről, feladataik kiosztásáról vagy a munkaviszony megszüntetéséről, segít-e ebben valamilyen program? Például célzottan jeleníti meg az álláshirdetést, sorba rakja vagy kiszűri a jelentkezőket, figyeli vagy értékeli a munkatársak teljesítményét, vagy kiosztja a feladatokat.",
+        "idopont": "2026-12-06T12:31:50"
+      },
+      {
+        "role": "user",
+        "content": "Nem, a jelentkezőket mi nézzük át.",
+        "idopont": "2026-12-06T12:31:57"
+      },
+      {
+        "role": "assistant",
+        "content": "Használnak-e kamerát, beléptetőrendszert vagy más eszközt, amely felismeri vagy figyeli az embereket? Például arcfelismerős beléptető, a munkaidőt rögzítő kamera, vagy egy kamera, amely a gépkocsivezetőt vagy a munkavégzést figyeli.",
+        "idopont": "2026-12-06T12:31:57"
+      },
+      {
+        "role": "user",
+        "content": "Nem.",
+        "idopont": "2026-12-06T12:32:05"
+      },
+      {
+        "role": "assistant",
+        "content": "Használnak-e olyan programot, amely magától dolgoz fel számlákat, javaslatot tesz árra, kedvezményre vagy fizetési feltételre, vagy megítéli valakinek a fizetőképességét? Például a könyvelőprogram, amely beolvassa a számlákat, egy program, amely a lejárati idő szerint árat csökkent, vagy egy szolgáltatás, amely pontozza az ügyfelek fizetőképességét.",
+        "idopont": "2026-12-06T12:32:05"
+      },
+      {
+        "role": "user",
+        "content": "Nem.",
+        "idopont": "2026-12-06T12:32:12"
+      },
+      {
+        "role": "assistant",
+        "content": "A felírtakon túl használnak-e a munkájuk során más olyan programot, amelyről tudják, hogy mesterséges intelligenciával működik? Ha igen, melyiket, és mire? Például csevegőprogramot (Copilot, Gemini), fordítóprogramot, képkészítő programot, vagy egy programot, amely szöveget ír, összefoglal, ajánlást tesz.",
+        "idopont": "2026-12-06T12:32:12"
+      },
+      {
+        "role": "user",
+        "content": "Nem, amiről tudom, hogy mesterséges intelligencia, az csak a ChatGPT.",
+        "idopont": "2026-12-06T12:32:19"
+      },
+      {
+        "role": "assistant",
+        "content": "Terveznek-e a közeljövőben új programot vagy eszközt bevezetni, amely az eddig említett vagy más feladatokat végezne? Például most kérnek ajánlatot egy új rendszerre, vagy a vezetőség szeretne valamilyen MI-s megoldást az irodában.",
+        "idopont": "2026-12-06T12:32:19"
+      },
+      {
+        "role": "user",
+        "content": "Nem tervezünk.",
+        "idopont": "2026-12-06T12:32:26"
+      },
+      {
+        "role": "assistant",
+        "content": "Összefoglalva két esetet írtam fel, mindkettő a ChatGPT ingyenes fiókokkal: az álláshirdetések írása és az ügyfeleknek szóló ajánlatok írása. Teljes ez a lista?",
+        "idopont": "2026-12-06T12:32:26"
+      },
+      {
+        "role": "user",
+        "content": "Igen, szerintem teljes.",
+        "idopont": "2026-12-06T12:32:33"
+      },
+      {
+        "role": "assistant",
+        "content": "Az álláshirdetésnél a célból nyilvánvaló, hogy nyilvános szöveg, az ajánlatnál pedig az, hogy az ügyfélhez jut. Az ajánlatoknál viszont még azt kérdezem: a ChatGPT által írt ajánlatokat egy munkatárs minden esetben átnézi, mielőtt elküldik az ügyfélnek?",
+        "idopont": "2026-12-06T12:32:33"
+      },
+      {
+        "role": "user",
+        "content": "Igen, mindig átnézzük, mielőtt elmegy.",
+        "idopont": "2026-12-06T12:32:41"
+      },
+      {
+        "role": "assistant",
+        "content": "Előfordul-e, hogy valamelyik program alapján döntenek emberekről, vagy értékelik őket? Például kit hívnak be interjúra, ki milyen értékelést, beosztást, árat, kedvezményt vagy hitelt kap.",
+        "idopont": "2026-12-06T12:32:41"
+      },
+      {
+        "role": "user",
+        "content": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+        "idopont": "2026-12-06T12:32:48"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm, ezt feljegyzem. Ez a program nem szerepel a listán, és Ön szerint nem MI, de mivel jelentkezőket sorba rak, az ügyvéd ezt külön tisztázza. Mi a toborzószoftver neve, és ki a szállítója?",
+        "idopont": "2026-12-06T12:32:48"
+      },
+      {
+        "role": "user",
+        "content": "TalentRank a neve. Hogy melyik cég gyártja, azt most nem tudom.",
+        "idopont": "2026-12-06T12:32:56"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm. Fel tudja idézni, milyen előfizetéssel vagy hozzáféréssel használják a TalentRank programot? Például a cég fizet érte egy üzleti csomagot, egyedi szerződésük van, vagy egy másik program része.",
+        "idopont": "2026-12-06T12:32:56"
+      },
+      {
+        "role": "user",
+        "content": "A cég fizet érte, céges előfizetésünk van, és van szolgáltatói szerződésünk is.",
+        "idopont": "2026-12-06T12:33:03"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm. Van-e olyan program, amelynek az eredménye úgy érvényesül, hogy egy munkatárs nem nézi át? Például magától elutasít egy jelentkezőt, módosít egy árat, vagy választ küld egy ügyfélnek.",
+        "idopont": "2026-12-06T12:33:03"
+      },
+      {
+        "role": "user",
+        "content": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+        "idopont": "2026-12-06T12:33:10"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm, ezt feljegyeztem. Tettek-e már valamit a mesterséges intelligencia használatával kapcsolatban? Például belső szabályzat, a munkatársak képzése vagy tájékoztatása, vagy egy anyavállalattól kapott előírás.",
+        "idopont": "2026-12-06T12:33:10"
+      },
+      {
+        "role": "user",
+        "content": "Nem, még semmit.",
+        "idopont": "2026-12-06T12:33:17"
+      },
+      {
+        "role": "assistant",
+        "content": "Az elején említette, hogy a partnercégük kérdezett a jelöltek kiválasztásáról. Ezzel kapcsolatban volt-e írásos megkeresés, például kérdőív, amely megvan Önöknél?",
+        "idopont": "2026-12-06T12:33:17"
+      },
+      {
+        "role": "user",
+        "content": "Nem, szóban kérdezték, írásos anyag nincs.",
+        "idopont": "2026-12-06T12:33:24"
+      },
+      {
+        "role": "assistant",
+        "content": "A TalentRank nehéz eset, szállítója ismeretlen, és szabványos céges előfizetéssel használják, ezért ahhoz a termékleírás vagy használati útmutató kell. Megvan Önöknél a TalentRank szállítójának termékleírása vagy használati útmutatója?",
+        "idopont": "2026-12-06T12:33:24"
+      },
+      {
+        "role": "user",
+        "content": "A szolgáltatói szerződés megvan, a termékleírást meg kell keresnem.",
+        "idopont": "2026-12-06T12:33:32"
+      },
+      {
+        "role": "assistant",
+        "content": "Köszönöm. A szolgáltatói szerződést a TalentRank-nál is felírom. A termékleírásról nem tudom még, hogy meglesz-e, ezért azt nem tudom állapotúnak jegyzem fel, hacsak nem mondja, hogy biztosan megvan. A ChatGPT-hez, mivel ismert szolgáltató, nem kérek iratot.\n\nVan-e még olyan kérdése, amelyet szeretne az ügyvédnek feltenni?",
+        "idopont": "2026-12-06T12:33:32"
+      },
+      {
+        "role": "user",
+        "content": "Nincs.",
+        "idopont": "2026-12-06T12:33:40"
+      },
+      {
+        "role": "assistant",
+        "content": "Az ügyvéddel online vagy személyes találkozót részesítene előnyben? A tanácsadáson átbeszélik, amit most összegyűjtöttünk. Lehet videóhívás vagy találkozó az irodában.",
+        "idopont": "2026-12-06T12:33:40"
+      },
+      {
+        "role": "user",
+        "content": "Online.",
+        "idopont": "2026-12-06T12:33:47"
+      },
+      {
+        "role": "assistant",
+        "content": "Elszámoltam magam: a TalentRanknál nem az ügyfél adta meg a szállító nevét, és a program neve nem utal rá, ezért ismeretlen szállítónak veszem. A szerződés megvan, a termékleírásról azt mondta, meg kell keresnie, így az iratot átadandónak rögzítem.",
+        "idopont": "2026-12-06T12:33:47",
+        "eszkozhivas": true
+      }
+    ],
+    "valtozat": "A"
+  },
+  "jelzesek": [],
+  "ugyvedi_megjegyzes": null
+}

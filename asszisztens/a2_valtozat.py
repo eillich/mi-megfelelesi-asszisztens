@@ -3,7 +3,8 @@
 A terv: `claude/a2-terv.md` (v2). Az „A” kódja és promptja változatlan; az „A2” ezekre épül:
 
 - **kérdés eszközzel** (`kerdes`): a modell minden kérdését a kérdésbank-azonosítóval adja; a program a kérdésbank
-  válaszlehetőségeit gombként mutatja, „Nem tudom” és „Nem vonatkozik” lehetőséggel (D2);
+  válaszlehetőségeit gombként mutatja, „Nem tudom” lehetőséggel; „Nem vonatkozik” csak a 2.9-nél és az esetszintű
+  kérdéseknél (D2, a D6 módosításával, 2026-12-06);
 - **kötelező területek és esetek a lezárásnál** (`ellenorzes`): ha valami hiányzik, a program nem zár le, hanem a
   hiányzók listáját visszaküldi a modellnek; legfeljebb két kör, utána a hiányzó terület a tennivalólistára kerül;
 - **forrásjelölés** (`elofeldolgozas`): ha az ügyfél szavai nem találhatók a beszélgetésben, az érték nem vész el,
@@ -41,7 +42,7 @@ from .beszelgetes import Fordulo
 from .ertelmezo import MODELL
 from .munkamenet import Munkamenetkezelo
 from .tarolo import JsonTarolo
-from .vezerlo import CIMKEK, Lepes, Vezerlo
+from .vezerlo import CIMKEK, ISMERETLEN_PROGRAM_NEV, Lepes, Vezerlo
 
 PROMPT_FAJL = Path(__file__).resolve().parent.parent / "forras" / "promptok" / "a2_rendszerprompt.md"
 KERDES_ESZKOZ = "kerdes"
@@ -57,6 +58,13 @@ TERULET_VALASZOK = ["igen", "nem", "nem_tudja", "nem_vonatkozik"]
 ALTALANOS = {"emberekrol_dontes": "3.12", "automatizalt_mukodes": "3.13"}
 MINDIG_GOMBOK = ["Nem tudom", "Nem vonatkozik"]
 GOMB_MAX = 8
+
+# Belső jelölés az ügyfélnek szóló szövegben (az „A2” v1, Éva jóváhagyása 2026-12-06): kérdésazonosító (például
+# „2.6”, „4.3”) vagy a prompt belső fogalmai. Találatnál a program egyszer visszaküldi a kérdést a modellnek.
+BELSO_AZONOSITO = re.compile(r"(?<![\d.,])[1-5]\.(?:\d{1,2}|E)(?:\.\d{1,2})?(?![\d,])")
+BELSO_KIFEJEZESEK = ("nehéz eset", "mélyít", "nem kérdezem", "nem kérek iratot", "iratot nem kér",
+                     "nyilvánvaló", "kérdésbank", "terület")
+BELSO_ISMETLES = 1   # ennyiszer küldi vissza egy fordulóban; utána a kérdés kimegy, és a napló jelzi
 
 # Rögzített szövegek (új ügyfélszövegek, Éva jóváhagyására a pull requestben)
 RENDBEN, JAVITANEK = "Rendben", "Javítanék"
@@ -195,9 +203,24 @@ class RogzitettA2Beszelgeto:
 # Gombok a kérdésbank válaszlehetőségeiből
 # ---------------------------------------------------------------------------
 
+def nem_vonatkozhat(kerdes_id: str | None) -> bool:
+    """A „Nem vonatkozik” csak ott, ahol a záró ellenőrzés elfogadja: a 2.9-nél és az esetszintű kérdéseknél
+    (2.E, 3.x a két általános kérdés nélkül, 4.3). Éva döntése (D6, 2026-12-06), a D2 módosítása."""
+    k = kerdes_id or ""
+    return k == "2.9" or k.startswith(("2.E", "4.3")) or (k.startswith("3.") and k not in ALTALANOS.values())
+
+
+def belso_jeloles(szoveg: str) -> list[str]:
+    """Az ügyfélnek szóló szövegben talált belső jelölések (üres lista, ha nincs)."""
+    talalat = [m.group(0) for m in BELSO_AZONOSITO.finditer(szoveg)]
+    kis = szoveg.casefold()
+    return talalat + [k for k in BELSO_KIFEJEZESEK if k in kis]
+
+
 def gombok(bank, kerdes_id: str | None) -> list[str]:
     """A kérdésbank válaszlehetőségei gombként (a feliratok szó szerint, a kódok és a zárójeles megjegyzések
-    nélkül), és mindig „Nem tudom” és „Nem vonatkozik”. Túl sok vagy nem bontható lehetőségnél csak a kettő."""
+    nélkül), és mindig „Nem tudom”; „Nem vonatkozik” csak ott, ahol elfogadható (`nem_vonatkozhat`). Túl sok vagy
+    nem bontható lehetőségnél csak ezek."""
     lehetosegek: list[str] = []
     try:
         szoveg = bank.kerdes(kerdes_id).valaszlehetosegek if kerdes_id else None
@@ -222,6 +245,8 @@ def gombok(bank, kerdes_id: str | None) -> list[str]:
         if len(lehetosegek) > GOMB_MAX or any(len(x) > 60 for x in lehetosegek):
             lehetosegek = []
     for g in MINDIG_GOMBOK:
+        if g == "Nem vonatkozik" and not nem_vonatkozhat(kerdes_id):
+            continue
         if g.casefold() not in [x.casefold() for x in lehetosegek]:
             lehetosegek.append(g)
     return lehetosegek
@@ -316,6 +341,11 @@ def ellenorzes(adat: dict) -> list[str]:
             if kulcs in lattam:
                 hianyok.append(f"{i}. eset ({nev}): ugyanez a program ugyanerre a célra kétszer szerepel; vond össze")
             lattam.add(kulcs)
+        if e.get("hasznalat_allapota", "jelenlegi") == "jelenlegi" and e.get("terulet") not in TERULETEK_A2[:-1] + ["2.1"]:
+            # a jelzések (J1–J3) a területhez kötöttek; a záró kérdésnél előkerült programnak is kell (ELO-próbák,
+            # 2026-12-06: a „B”-ben a terület nélküli HR-programnál elmaradt a J1)
+            hianyok.append(f"{i}. eset ({nev or 'névtelen'}): hiányzik a terület (2.1–2.9): az, amelyikhez a program "
+                           "tartozik, akkor is, ha később került elő (például jelentkezők rangsorolása: 2.6)")
         if (e.get("ismert_szolgaltato") is True and e.get("hasznalat_allapota", "jelenlegi") == "jelenlegi"
                 and not isinstance((e.get("mezok") or {}).get("elofizetesi_konstrukcio"), dict)):
             hianyok.append(f"{i}. eset ({nev}): hiányzik az előfizetési csomag (ha az ügyfél nem tudja: nem_tudja)")
@@ -450,7 +480,8 @@ class A2Beszelgetes:
 
     def _modell_kor(self, ugy: Ugy, szoveg: str, most: datetime) -> list[str]:
         u = self.uzenetek(ugy)
-        for _ in range(MAX_KOR + 2):
+        visszakuldve = 0
+        for _ in range(MAX_KOR + 2 + BELSO_ISMETLES):
             try:
                 blokkok, hasznalat = self._hivas(ugy, u, szoveg, most)
             except RuntimeError:
@@ -468,15 +499,31 @@ class A2Beszelgetes:
             else:
                 uzenet["megjelenites"] = "\n\n".join(szovegek)
             u.append(uzenet)
+            jeloles = belso_jeloles(uzenet["megjelenites"]) if rogzit is None else []
+            if kerdes and jeloles and visszakuldve < BELSO_ISMETLES:
+                visszakuldve += 1
+                self._naplo(ugy, len(u) - 1, szoveg, most, ervenyes=False, szandek="kerdes", hasznalat=hasznalat,
+                            kimenet={"szoveg": uzenet["megjelenites"]}, hibak=[f"belső jelölés: {jeloles}"])
+                uzenet["megjelenites"] = ""   # az ügyfél nem látja
+                uzenet["visszakuldve"] = True
+                u.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": kerdes["id"],
+                          "is_error": True, "content": "A kérdés nem ment ki, mert belső jelölést tartalmaz: "
+                          + ", ".join(f"„{j}”" for j in jeloles) + ". Tedd fel újra a `kerdes` eszközzel: csak a "
+                          "kérdés, indoklás és a beszélgetés menetére utaló mondat nélkül."}],
+                          "idopont": iso(most), "rendszer": True})
+                continue
             if rogzit is None:
                 self._naplo(ugy, len(u) - 1, szoveg, most, ervenyes=True, szandek="kerdes", hasznalat=hasznalat,
-                            kimenet={"szoveg": uzenet["megjelenites"], "kerdes_id": uzenet.get("kerdes_id")})
+                            kimenet={"szoveg": uzenet["megjelenites"], "kerdes_id": uzenet.get("kerdes_id")},
+                            hibak=[f"belső jelölés maradt: {jeloles}"] if jeloles else [])
                 ugy.munkamenet.utolso_mentes = iso(most)
                 self.kezelo.tarolo.mentes(ugy)
                 return []
             # a záró eszközhívás: előfeldolgozás és ellenőrzés
             eredmeny, megjegyzesek = elofeldolgozas(rogzit["input"], self.ugyfel_szovegek(ugy))
             hianyok = ellenorzes(eredmeny)
+            if not hianyok:
+                hianyok = self.iratellenorzes(ugy, eredmeny, most)
             kor = ugy.beszelgetes.get(KOR, 0)
             self._naplo(ugy, len(u) - 1, szoveg, most, ervenyes=True, szandek="rogzites", hasznalat=hasznalat,
                         kimenet=rogzit["input"], hibak=megjegyzesek + [f"hiány: {h}" for h in hianyok])
@@ -493,6 +540,31 @@ class A2Beszelgetes:
             self.kezelo.tarolo.mentes(ugy)
             return []
         raise RuntimeError("a modell nem zárta le a kört")   # pragma: no cover – védőkorlát
+
+    def iratellenorzes(self, ugy: Ugy, eredmeny: dict, most: datetime) -> list[str]:
+        """A kötelező esetiratok a „B” szabályaival (`Vezerlo._eset_iratai`), ideiglenes másolaton: ha egy irat
+        állapota nincs rögzítve, hiány. Ismeretlen nevű programnál nincs iratkérés (előbb a programot kell
+        megtudni). Az „A2” v1 (Éva jóváhagyása, 2026-12-06): a T10-A2-ben a HR-programhoz nem kért iratot."""
+        hianyok: list[str] = []
+        with tempfile.TemporaryDirectory() as mappa:
+            kezelo = Munkamenetkezelo(JsonTarolo(Path(mappa)), self.kezelo.naptar)
+            v = Vezerlo(kezelo, self.bank, self.v.iroda_email)
+            masolat = copy.deepcopy(ugy)
+            kezelo.tarolo.mentes(masolat)
+            rogzites(v, masolat, eredmeny, most, lezar=False)
+            for n, eset in enumerate(masolat.esetek, start=1):
+                nev = (eset.mezok["eszkoz_neve"].ertek or "").strip()
+                if eset.hasznalat_allapota != "jelenlegi" or nev.casefold().startswith(ISMERETLEN_PROGRAM_NEV):
+                    continue
+                lepes = v._eset_iratai(masolat, eset)
+                if lepes is None:
+                    continue
+                rogzitett = {i.get("megnevezes") for i in masolat.lepesek.get(f"{eset.eset_id}/4.3", {}).get("iratok", [])}
+                hiany = [irat for irat, _ in lepes.extra["iratok"] if irat not in rogzitett]
+                if hiany:
+                    hianyok.append(f"{n}. eset ({nev}): kérdezd meg, megvan-e: " + "; ".join(hiany)
+                                   + " (megvan: atadando; nincs: nincs; nem tudja: nem_tudja)")
+        return hianyok
 
     def elonezet(self, ugy: Ugy, most: datetime) -> str:
         """Az összefoglaló a megerősítéshez: a megerősítésre váró eredmény egy ideiglenes másolaton, hogy az ügy

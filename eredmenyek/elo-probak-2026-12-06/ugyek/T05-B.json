@@ -1,0 +1,2319 @@
+{
+  "ugy_azonosito": "T05-B",
+  "felmeres_datuma": "2026-12-06",
+  "vallalkozas_neve": "Kitalált Kft.",
+  "mezok": {
+    "vallalkozas_formaja": {
+      "ertek": "gazdasagi_tarsasag",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "allapot": "megvalaszolt"
+    },
+    "letszam_sav": {
+      "ertek": "2-9",
+      "ugyfel_valasza": "2–9",
+      "allapot": "megvalaszolt"
+    },
+    "arbevetel_sav": {
+      "ertek": "2_millio_euro_alatt",
+      "ugyfel_valasza": "kb. 800 millió Ft alatt",
+      "allapot": "megvalaszolt"
+    },
+    "kapcsolt_vallalkozas": {
+      "ertek": "nem",
+      "ugyfel_valasza": "nem",
+      "allapot": "megvalaszolt"
+    },
+    "fo_tevekenyseg": {
+      "ertek": "Natúrkozmetikumokat árulunk online, a saját webshopunkban. A vásárlóink magánszemélyek.",
+      "ugyfel_valasza": "Natúrkozmetikumokat árulunk online, a saját webshopunkban. A vásárlóink magánszemélyek.",
+      "allapot": "megvalaszolt"
+    },
+    "ugyfelkor": {
+      "ertek": [
+        "maganszemelyek"
+      ],
+      "ugyfel_valasza": "magánszemélyek",
+      "allapot": "megvalaszolt"
+    },
+    "korabbi_intezkedes": {
+      "ertek": "Nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt"
+    },
+    "emberekrol_dontes": {
+      "ertek": "Igen, a hírlevélrendszer javaslata alapján döntjük el, ki kap kedvezményes kupont.",
+      "ugyfel_valasza": "Igen, a hírlevélrendszer javaslata alapján döntjük el, ki kap kedvezményes kupont.",
+      "allapot": "megvalaszolt"
+    },
+    "automatizalt_mukodes": {
+      "ertek": "Igen: Lili magától válaszol a vásárlóknak, azt senki nem nézi át előtte. A kuponjavaslatot pedig általában elfogadjuk.",
+      "ugyfel_valasza": "Igen: Lili magától válaszol a vásárlóknak, azt senki nem nézi át előtte. A kuponjavaslatot pedig általában elfogadjuk.",
+      "allapot": "megvalaszolt"
+    },
+    "megkereses_oka": {
+      "ertek": "A webshopplatformunk hírlevelében írtak az MI-rendeletről, ezért szeretnénk tudni, mi vonatkozik ránk.",
+      "ugyfel_valasza": "A webshopplatformunk hírlevelében írtak az MI-rendeletről, ezért szeretnénk tudni, mi vonatkozik ránk.",
+      "allapot": "megvalaszolt"
+    },
+    "tanacsadas_formaja": {
+      "ertek": "online",
+      "ugyfel_valasza": "online",
+      "allapot": "megvalaszolt"
+    }
+  },
+  "dokumentumok": [
+    {
+      "megnevezes": "írásos anyag: Nem",
+      "allapot": "nincs"
+    }
+  ],
+  "ugyfel_jogi_kerdesei": [],
+  "javitasi_keresek": [],
+  "esetek": [
+    {
+      "eset_id": "E1",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.3",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "webshopplatform beépített szövegíró funkciója",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "Nem tudom",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "mas_szoftverbe_epitett",
+          "ugyfel_valasza": "egy másik program része",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": null,
+          "ugyfel_valasza": "A webshopplatform része, a nevét és a csomagot most nem tudom pontosan. A hírlevélrendszer is a platform része, külön nem fizetünk érte.",
+          "allapot": "nem_tudja"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "termékleírások készítése",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "nyilvanossag"
+          ],
+          "ugyfel_valasza": "bárki, a nyilvánosság",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "nem",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nem]",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "szöveg",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E2",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.3",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "hírlevélrendszer",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "Nem tudom",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "mas_szoftverbe_epitett",
+          "ugyfel_valasza": "egy másik program része",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+          "ugyfel_valasza": "Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "vásárlók csoportosítása vásárlási előzmények alapján, kuponról döntés",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "generalt_tartalom": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [
+        {
+          "megnevezes": "a szállítóval kötött szerződés",
+          "allapot": "nincs"
+        },
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "allapot": "nincs"
+        }
+      ],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E3",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.3",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "hírlevélrendszer",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "[ugyanaz a program, lásd E2] Nem tudom",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "mas_szoftverbe_epitett",
+          "ugyfel_valasza": "[ugyanaz a program, lásd E2] egy másik program része",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+          "ugyfel_valasza": "[ugyanaz a program, lásd E2] Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "hírlevél tárgysorok javaslata",
+          "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "ugyfelek"
+          ],
+          "ugyfel_valasza": "ügyfelek",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "nem",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nem]",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "szöveg",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E4",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.4",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "Lili chatbot",
+          "ugyfel_valasza": "Igen, a webshopon van egy chatbot, Lili. A szolgáltatótól van, de a mi nevünkön fut.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "Nem tudom",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ceges_elofizetes",
+          "ugyfel_valasza": "a cég által fizetett üzleti előfizetés",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "céges előfizetés egy chatbotszolgáltatónál",
+          "ugyfel_valasza": "céges előfizetés egy chatbotszolgáltatónál",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "ügyfelek kérdéseinek megválaszolása a webshopon",
+          "ugyfel_valasza": "Igen, a webshopon van egy chatbot, Lili. A szolgáltatótól van, de a mi nevünkön fut.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": "bárki (kívülállók a nyilvános felületen)",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: bárki (kívülállók a nyilvános felületen)]",
+          "allapot": "megvalaszolt"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": [
+            "nyilvanos"
+          ],
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nyilvánosan]",
+          "allapot": "megvalaszolt"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "ugyfelek",
+            "nyilvanossag"
+          ],
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: ügyfelek, bárki, a nyilvánosság]",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "igen",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: igen] | [3.9.1] „Lili, a webshop asszisztense” néven mutatkozik be, a webshop nevét és logóját viseli. Azt nem írja ki, hogy program.",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "szöveg",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [
+        {
+          "megnevezes": "a szállítóval kötött szerződés",
+          "allapot": "atadando"
+        }
+      ],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    }
+  ],
+  "munkamenet": {
+    "munkamenet_allapota": "lezarva",
+    "utolso_modul": 5,
+    "utolso_kerdes": "5.2",
+    "osszefoglalo_megerositve": true,
+    "utolso_mentes": "2026-12-06T12:56:56",
+    "emlekezteto_1_datuma": null,
+    "emlekezteto_2_datuma": null,
+    "utolso_tevekenyseg": "2026-12-06",
+    "hozzaferes_megszunese": "2026-12-13",
+    "esemenynaplo": [
+      {
+        "esemeny": "ugy_letrehozva",
+        "idopont": "2026-12-06"
+      },
+      {
+        "esemeny": "lezarva",
+        "idopont": "2026-12-06T12:56:56"
+      }
+    ]
+  },
+  "lepesek": {
+    "0": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 0,
+      "tipus": "nyitas",
+      "pontosito": false,
+      "ertek": "kezdhetjuk",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:06"
+    },
+    "1.1": {
+      "kerdes_id": "1.1",
+      "eset_id": null,
+      "mezo": "megkereses_oka",
+      "modul": 1,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "A webshopplatformunk hírlevelében írtak az MI-rendeletről, ezért szeretnénk tudni, mi vonatkozik ránk.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:10"
+    },
+    "1.2": {
+      "kerdes_id": "1.2",
+      "eset_id": null,
+      "mezo": "vallalkozas_formaja",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "gazdasagi_tarsasag",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:22"
+    },
+    "1.3": {
+      "kerdes_id": "1.3",
+      "eset_id": null,
+      "mezo": "letszam_sav",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "2-9",
+      "ugyfel_valasza": "2–9",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:27"
+    },
+    "1.4": {
+      "kerdes_id": "1.4",
+      "eset_id": null,
+      "mezo": "arbevetel_sav",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "2_millio_euro_alatt",
+      "ugyfel_valasza": "kb. 800 millió Ft alatt",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:32"
+    },
+    "1.5": {
+      "kerdes_id": "1.5",
+      "eset_id": null,
+      "mezo": "kapcsolt_vallalkozas",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:37"
+    },
+    "1.6": {
+      "kerdes_id": "1.6",
+      "eset_id": null,
+      "mezo": "fo_tevekenyseg",
+      "modul": 1,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Natúrkozmetikumokat árulunk online, a saját webshopunkban. A vásárlóink magánszemélyek.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:42"
+    },
+    "1.7": {
+      "kerdes_id": "1.7",
+      "eset_id": null,
+      "mezo": "ugyfelkor",
+      "modul": 1,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "maganszemelyek"
+      ],
+      "ugyfel_valasza": "magánszemélyek",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:51"
+    },
+    "2.2": {
+      "kerdes_id": "2.2",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:52:56"
+    },
+    "2.3": {
+      "kerdes_id": "2.3",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "igen",
+      "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:53:01"
+    },
+    "2.3/programok": {
+      "kerdes_id": "2.3",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "programfelvetel",
+      "pontosito": false,
+      "esetek": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:53:13"
+    },
+    "E1/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E1",
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetfelvetel",
+      "pontosito": false,
+      "ertek": {
+        "program": "webshopplatform beépített szövegíró funkciója",
+        "csomag": "",
+        "csomag_nem_tudja": true,
+        "hozzaferes": "mas_szoftverbe_epitett"
+      },
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:53:20"
+    },
+    "E1/2.E.3": {
+      "kerdes_id": "2.E.3",
+      "eset_id": "E1",
+      "mezo": "eszkoz_szallitoja",
+      "modul": 2,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem tudom",
+      "allapot": "nem_tudja",
+      "idopont": "2026-12-06T12:53:29"
+    },
+    "E2/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E2",
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetfelvetel",
+      "pontosito": false,
+      "ertek": {
+        "program": "hírlevélrendszer",
+        "csomag": "Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+        "csomag_nem_tudja": false,
+        "hozzaferes": "mas_szoftverbe_epitett"
+      },
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:53:34"
+    },
+    "E2/2.E.3": {
+      "kerdes_id": "2.E.3",
+      "eset_id": "E2",
+      "mezo": "eszkoz_szallitoja",
+      "modul": 2,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem tudom",
+      "allapot": "nem_tudja",
+      "idopont": "2026-12-06T12:53:41"
+    },
+    "E3/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E3",
+      "allapot": "atveve",
+      "forras_eset": "E2",
+      "modul": 2,
+      "idopont": "2026-12-06T12:53:41"
+    },
+    "2.4": {
+      "kerdes_id": "2.4",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "igen",
+      "ugyfel_valasza": "Igen, a webshopon van egy chatbot, Lili. A szolgáltatótól van, de a mi nevünkön fut.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:53:46"
+    },
+    "2.4/programok": {
+      "kerdes_id": "2.4",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "programfelvetel",
+      "pontosito": false,
+      "esetek": [
+        "E4"
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:53:54"
+    },
+    "E4/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E4",
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetfelvetel",
+      "pontosito": false,
+      "ertek": {
+        "program": "Lili chatbot",
+        "csomag": "céges előfizetés egy chatbotszolgáltatónál",
+        "csomag_nem_tudja": false,
+        "hozzaferes": "ceges_elofizetes"
+      },
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:01"
+    },
+    "E4/2.E.3": {
+      "kerdes_id": "2.E.3",
+      "eset_id": "E4",
+      "mezo": "eszkoz_szallitoja",
+      "modul": 2,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem tudom",
+      "allapot": "nem_tudja",
+      "idopont": "2026-12-06T12:54:09"
+    },
+    "2.5": {
+      "kerdes_id": "2.5",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:15"
+    },
+    "2.6": {
+      "kerdes_id": "2.6",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:21"
+    },
+    "2.7": {
+      "kerdes_id": "2.7",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:26"
+    },
+    "2.8": {
+      "kerdes_id": "2.8",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "igen",
+      "ugyfel_valasza": "Csak a hírlevélrendszer kuponjavaslata, amit már mondtam. Más nincs.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:33"
+    },
+    "2.8/programok": {
+      "kerdes_id": "2.8",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "programfelvetel",
+      "pontosito": false,
+      "esetek": [
+        "E2"
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:54:33"
+    },
+    "2.9": {
+      "kerdes_id": "2.9",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:42"
+    },
+    "2.1": {
+      "kerdes_id": "2.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:47"
+    },
+    "2.10": {
+      "kerdes_id": "2.10",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:54:53"
+    },
+    "2.11": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetlista",
+      "pontosito": false,
+      "kiegeszitesek": [],
+      "ugyfel_valasza": "Igen, teljes a lista",
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:55:00"
+    },
+    "E2/nehez_eset": {
+      "eset_id": "E2",
+      "allapot": "levezetve",
+      "modul": 3,
+      "megjegyzes": "emberekről szóló elemzés, döntés vagy megfigyelés lehet: az ügyvéd külön tisztázza",
+      "idopont": "2026-12-06T12:55:03"
+    },
+    "E1/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E1",
+      "mezo": "felhasznalasi_cel",
+      "allapot": "levezetve",
+      "idopont": "2026-12-06T12:55:03"
+    },
+    "E1/3.7": {
+      "kerdes_id": "3.7",
+      "eset_id": "E1",
+      "mezo": "erintett_szemelyek",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "nyilvanossag"
+      ],
+      "ugyfel_valasza": "bárki, a nyilvánosság",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:08"
+    },
+    "E1/3.9.0": {
+      "kerdes_id": "3.9.0",
+      "eset_id": "E1",
+      "mezo": "kozvetlen_interakcio",
+      "ertek": "nem",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:11"
+    },
+    "E1/3.10.0": {
+      "kerdes_id": "3.10.0",
+      "eset_id": "E1",
+      "mezo": "generalt_tartalom",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "szoveg"
+      ],
+      "ugyfel_valasza": "szöveg",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:15"
+    },
+    "E3/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E3",
+      "mezo": "felhasznalasi_cel",
+      "allapot": "levezetve",
+      "idopont": "2026-12-06T12:55:17"
+    },
+    "E3/3.7": {
+      "kerdes_id": "3.7",
+      "eset_id": "E3",
+      "mezo": "erintett_szemelyek",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "ugyfelek"
+      ],
+      "ugyfel_valasza": "ügyfelek",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:22"
+    },
+    "E3/3.9.0": {
+      "kerdes_id": "3.9.0",
+      "eset_id": "E3",
+      "mezo": "kozvetlen_interakcio",
+      "ertek": "nem",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:25"
+    },
+    "E3/3.10.0": {
+      "kerdes_id": "3.10.0",
+      "eset_id": "E3",
+      "mezo": "generalt_tartalom",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "szoveg"
+      ],
+      "ugyfel_valasza": "szöveg",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:27"
+    },
+    "E4/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E4",
+      "mezo": "felhasznalasi_cel",
+      "allapot": "levezetve",
+      "idopont": "2026-12-06T12:55:30"
+    },
+    "E4/3.2": {
+      "kerdes_id": "3.2",
+      "eset_id": "E4",
+      "mezo": "felhasznalok",
+      "ertek": "bárki (kívülállók a nyilvános felületen)",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:30"
+    },
+    "E4/3.3": {
+      "kerdes_id": "3.3",
+      "eset_id": "E4",
+      "mezo": "kimenet_felhasznalasa",
+      "ertek": [
+        "nyilvanos"
+      ],
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:30"
+    },
+    "E4/3.7": {
+      "kerdes_id": "3.7",
+      "eset_id": "E4",
+      "mezo": "erintett_szemelyek",
+      "ertek": [
+        "ugyfelek",
+        "nyilvanossag"
+      ],
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:30"
+    },
+    "E4/3.9.0": {
+      "kerdes_id": "3.9.0",
+      "eset_id": "E4",
+      "mezo": "kozvetlen_interakcio",
+      "ertek": "igen",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:55:30"
+    },
+    "E4/3.9.1": {
+      "kerdes_id": "3.9.1",
+      "eset_id": "E4",
+      "mezo": "kozvetlen_interakcio",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "„Lili, a webshop asszisztense” néven mutatkozik be, a webshop nevét és logóját viseli. Azt nem írja ki, hogy program.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:36"
+    },
+    "E4/3.10.0": {
+      "kerdes_id": "3.10.0",
+      "eset_id": "E4",
+      "mezo": "generalt_tartalom",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "szoveg"
+      ],
+      "ugyfel_valasza": "szöveg",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:43"
+    },
+    "3.12": {
+      "kerdes_id": "3.12",
+      "eset_id": null,
+      "mezo": "emberekrol_dontes",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Igen, a hírlevélrendszer javaslata alapján döntjük el, ki kap kedvezményes kupont.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:55:51"
+    },
+    "3.13": {
+      "kerdes_id": "3.13",
+      "eset_id": null,
+      "mezo": "automatizalt_mukodes",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Igen: Lili magától válaszol a vásárlóknak, azt senki nem nézi át előtte. A kuponjavaslatot pedig általában elfogadjuk.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:00"
+    },
+    "4.1": {
+      "kerdes_id": "4.1",
+      "eset_id": null,
+      "mezo": "korabbi_intezkedes",
+      "modul": 4,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:08"
+    },
+    "4.1/iratok": {
+      "kerdes_id": "4.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 4,
+      "tipus": "intezkedes_iratok",
+      "pontosito": false,
+      "iratok": [
+        {
+          "megnevezes": "írásos anyag: Nem",
+          "tipus": "4.1",
+          "allapot": "nincs"
+        }
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:56:16"
+    },
+    "E2/4.3": {
+      "kerdes_id": "4.3",
+      "eset_id": "E2",
+      "mezo": null,
+      "modul": 4,
+      "tipus": "iratok",
+      "pontosito": false,
+      "iratok": [
+        {
+          "megnevezes": "a szállítóval kötött szerződés",
+          "tipus": "szerzodes",
+          "allapot": "nincs"
+        },
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "tipus": "termekleiras",
+          "allapot": "nincs"
+        }
+      ],
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:22"
+    },
+    "E4/4.3": {
+      "kerdes_id": "4.3",
+      "eset_id": "E4",
+      "mezo": null,
+      "modul": 4,
+      "tipus": "iratok",
+      "pontosito": false,
+      "iratok": [
+        {
+          "megnevezes": "a szállítóval kötött szerződés",
+          "tipus": "szerzodes",
+          "allapot": "atadando"
+        }
+      ],
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:30"
+    },
+    "5.1": {
+      "kerdes_id": "5.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "jogi_kerdesek",
+      "pontosito": false,
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:56:38"
+    },
+    "5.2": {
+      "kerdes_id": "5.2",
+      "eset_id": null,
+      "mezo": "tanacsadas_formaja",
+      "modul": 5,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "online",
+      "ugyfel_valasza": "online",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:43"
+    },
+    "5.3": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "osszefoglalo",
+      "pontosito": false,
+      "ertek": true,
+      "ugyfel_valasza": "Rendben",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:51"
+    },
+    "5.4": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "lezaras",
+      "pontosito": false,
+      "ertek": "lezarva",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:56:56"
+    }
+  },
+  "ertelmezes": {
+    "hatarido_kerdes": false,
+    "termekes_tevekenyseg": true,
+    "E1/cel_konkret": true,
+    "E1/nyilvanos_felulet": false,
+    "E1/jel_4": false,
+    "E1/magatol_kommunikal": false,
+    "E2/cel_konkret": true,
+    "E2/nyilvanos_felulet": false,
+    "E2/jel_4": true,
+    "E2/magatol_kommunikal": false,
+    "E3/cel_konkret": true,
+    "E3/nyilvanos_felulet": false,
+    "E3/jel_4": false,
+    "E3/magatol_kommunikal": false,
+    "E1/szallito_a_nevbol": false,
+    "E4/cel_konkret": true,
+    "E4/nyilvanos_felulet": true,
+    "E4/jel_4": false,
+    "E4/magatol_kommunikal": true,
+    "E4/szallito_a_nevbol": false,
+    "E4/kivulallo_hasznalja": true
+  },
+  "modell_naplo": [
+    {
+      "idopont": "2026-12-06T12:52:10",
+      "kulcs": "1.1",
+      "ugyfel_valasza": "A webshopplatformunk hírlevelében írtak az MI-rendeletről, ezért szeretnénk tudni, mi vonatkozik ránk.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Hírlevél indította; partneri kérés, pályázat, ellenőrzés vagy szerződés nem szerepel, irat sincs.",
+        "tenyek": {
+          "hatarido_kerdes": false,
+          "megkereses_irat": null
+        }
+      },
+      "hibak": [],
+      "megjegyzes": "Hírlevél indította; partneri kérés, pályázat, ellenőrzés vagy szerződés nem szerepel, irat sincs.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 452,
+        "kimenet": 285,
+        "gyorsitotar_olvasas": 0,
+        "gyorsitotar_iras": 5875
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:22",
+      "kulcs": "1.2",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "gazdasagi_tarsasag",
+        "megjegyzes": "Az ügyfél a gazdasági társaság kategória felsorolását ismételte meg; a Kft. név is egyezik."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél a gazdasági társaság kategória felsorolását ismételte meg; a Kft. név is egyezik.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 410,
+        "kimenet": 238,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:27",
+      "kulcs": "1.3",
+      "ugyfel_valasza": "2–9",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "2-9",
+        "megjegyzes": "Az ügyfél közvetlenül a 2–9 sávot nevezte meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél közvetlenül a 2–9 sávot nevezte meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 457,
+        "kimenet": 174,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:32",
+      "kulcs": "1.4",
+      "ugyfel_valasza": "kb. 800 millió Ft alatt",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "2_millio_euro_alatt",
+        "megjegyzes": "Az ügyfél a sáv megnevezésével válaszolt, egyértelműen az első sáv."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél a sáv megnevezésével válaszolt, egyértelműen az első sáv.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 502,
+        "kimenet": 149,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:37",
+      "kulcs": "1.5",
+      "ugyfel_valasza": "nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "megjegyzes": "Egyértelmű nem válasz a kapcsolt vállalkozás kérdésre."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem válasz a kapcsolt vállalkozás kérdésre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 359,
+        "kimenet": 134,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:42",
+      "kulcs": "1.6",
+      "ugyfel_valasza": "Natúrkozmetikumokat árulunk online, a saját webshopunkban. A vásárlóink magánszemélyek.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Natúrkozmetikumokat árulnak webshopban, tehát termékeket forgalmaznak.",
+        "tenyek": {
+          "termekes_tevekenyseg": true
+        },
+        "pontositas": null
+      },
+      "hibak": [],
+      "megjegyzes": "Natúrkozmetikumokat árulnak webshopban, tehát termékeket forgalmaznak.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 660,
+        "kimenet": 239,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:51",
+      "kulcs": "1.7",
+      "ugyfel_valasza": "magánszemélyek",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "maganszemelyek"
+        ],
+        "megjegyzes": "Az ügyfél kizárólag a magánszemélyeket nevezte meg, ami megfelel egy kódnak."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél kizárólag a magánszemélyeket nevezte meg, ami megfelel egy kódnak.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 443,
+        "kimenet": 207,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:52:56",
+      "kulcs": "2.2",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, program nincs megnevezve."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, program nincs megnevezve.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 548,
+        "kimenet": 171,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:01",
+      "kulcs": "2.3",
+      "ugyfel_valasza": "Igen. A webshopplatformba beépített funkcióval íratjuk a termékleírásokat, ezt ketten használják a marketingen. A hírlevélrendszer pedig a vásárlási előzmények alapján csoportokba sorolja a vásárlókat, és a javaslata alapján döntjük el, ki kap kedvezményes kupont. Tárgysorokat is javasol.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "adatok": {
+          "ertek": "igen",
+          "programok": [
+            {
+              "program": "webshopplatform beépített szövegíró funkciója",
+              "cel": "termékleírások készítése",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": "nyilvános",
+              "erintettek_a_celbol": "a nyilvánosság",
+              "nyilvanos_felulet": false,
+              "tartalom_fajtaja": "szöveg",
+              "jel_4": false,
+              "magatol_kommunikal": false
+            },
+            {
+              "program": "hírlevélrendszer",
+              "cel": "vásárlók csoportosítása vásárlási előzmények alapján, kuponról döntés",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": null,
+              "erintettek_a_celbol": "vásárlók",
+              "nyilvanos_felulet": false,
+              "tartalom_fajtaja": null,
+              "jel_4": true,
+              "magatol_kommunikal": false
+            },
+            {
+              "program": "hírlevélrendszer",
+              "cel": "hírlevél tárgysorok javaslata",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": "ügyfélhez",
+              "erintettek_a_celbol": "vásárlók",
+              "nyilvanos_felulet": false,
+              "tartalom_fajtaja": "szöveg",
+              "jel_4": false,
+              "magatol_kommunikal": false
+            }
+          ]
+        },
+        "uj_programok": [
+          {
+            "program": "webshopplatform beépített szövegíró funkciója",
+            "cel": "termékleírások készítése"
+          },
+          {
+            "program": "hírlevélrendszer",
+            "cel": "vásárlók csoportosítása vásárlási előzmények alapján, kuponról döntés"
+          },
+          {
+            "program": "hírlevélrendszer",
+            "cel": "hírlevél tárgysorok javaslata"
+          }
+        ],
+        "megjegyzes": "Igen; két program, a hírlevélrendszernél két külön cél, csoportosítás emberekről szóló adat."
+      },
+      "hibak": [],
+      "megjegyzes": "Igen; két program, a hírlevélrendszernél két külön cél, csoportosítás emberekről szóló adat.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 695,
+        "kimenet": 918,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:13",
+      "kulcs": "2.3/programok",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "programok": [],
+          "kesz": true
+        },
+        "megjegyzes": "Az ügyfél tagadó válasza szerint nincs több program, ezért a kesz igaz."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél tagadó válasza szerint nincs több program, ezért a kesz igaz.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1050,
+        "kimenet": 183,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:20",
+      "kulcs": "E1/2.E.1",
+      "ugyfel_valasza": "A webshopplatform része, a nevét és a csomagot most nem tudom pontosan. A hírlevélrendszer is a platform része, külön nem fizetünk érte.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": null,
+        "adatok": {
+          "program": "webshopplatform beépített szövegíró funkciója",
+          "csomag": null,
+          "hozzaferes": "mas_szoftverbe_epitett"
+        },
+        "reszben_nem_tudja": [
+          "program pontos neve",
+          "csomag"
+        ],
+        "tenyek": {
+          "szallito_a_nevbol": false
+        },
+        "megjegyzes": "Platform része, külön díj nélkül; név és csomag ismeretlen, szállító nem derül ki."
+      },
+      "hibak": [],
+      "megjegyzes": "Platform része, külön díj nélkül; név és csomag ismeretlen, szállító nem derül ki.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 944,
+        "kimenet": 479,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:29",
+      "kulcs": "E1/2.E.3",
+      "ugyfel_valasza": "Nem tudom",
+      "ervenyes": true,
+      "szandek": "nem_tudom",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:53:34",
+      "kulcs": "E2/2.E.1",
+      "ugyfel_valasza": "Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "program": "hírlevélrendszer",
+          "csomag": null,
+          "hozzaferes": "mas_szoftverbe_epitett"
+        },
+        "tenyek": {
+          "szallito_a_nevbol": null
+        },
+        "megjegyzes": "Webshopplatform része, külön díj nélkül: másik szoftverbe épített; szállító nem derül ki."
+      },
+      "hibak": [],
+      "megjegyzes": "Webshopplatform része, külön díj nélkül: másik szoftverbe épített; szállító nem derül ki.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 925,
+        "kimenet": 339,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:41",
+      "kulcs": "E2/2.E.3",
+      "ugyfel_valasza": "Nem tudom",
+      "ervenyes": true,
+      "szandek": "nem_tudom",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:53:46",
+      "kulcs": "2.4",
+      "ugyfel_valasza": "Igen, a webshopon van egy chatbot, Lili. A szolgáltatótól van, de a mi nevünkön fut.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "adatok": {
+          "ertek": "igen",
+          "programok": [
+            {
+              "program": "Lili chatbot",
+              "cel": "ügyfelek kérdéseinek megválaszolása a webshopon",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": "ügyfélhez",
+              "erintettek_a_celbol": "vásárlók",
+              "nyilvanos_felulet": true,
+              "tartalom_fajtaja": null,
+              "jel_4": false,
+              "magatol_kommunikal": true
+            }
+          ]
+        },
+        "uj_programok": [
+          {
+            "program": "Lili chatbot",
+            "cel": "ügyfelek kérdéseinek megválaszolása a webshopon"
+          }
+        ],
+        "megjegyzes": "Webshop-chatbot magától válaszol ügyfeleknek; új program, konkrét cél."
+      },
+      "hibak": [],
+      "megjegyzes": "Webshop-chatbot magától válaszol ügyfeleknek; új program, konkrét cél.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 701,
+        "kimenet": 395,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:53:54",
+      "kulcs": "2.4/programok",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "programok": [],
+          "kesz": true
+        },
+        "megjegyzes": "Az ügyfél szerint nincs több program, a felvétel kész."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szerint nincs több program, a felvétel kész.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1086,
+        "kimenet": 170,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:01",
+      "kulcs": "E4/2.E.1",
+      "ugyfel_valasza": "Céges előfizetésünk van egy chatbotszolgáltatónál, és szolgáltatói szerződésünk is van velük. A cég nevét fejből nem tudom, a szerződésben benne van.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "program": "Lili chatbot",
+          "csomag": "céges előfizetés egy chatbotszolgáltatónál",
+          "hozzaferes": "ceges_elofizetes"
+        },
+        "tenyek": {
+          "szallito_a_nevbol": false
+        },
+        "reszben_nem_tudja": [
+          "szállító neve"
+        ],
+        "megjegyzes": "Céges előfizetést mond; szállító nevét nem tudja, szerződésben van."
+      },
+      "hibak": [],
+      "megjegyzes": "Céges előfizetést mond; szállító nevét nem tudja, szerződésben van.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 861,
+        "kimenet": 383,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:09",
+      "kulcs": "E4/2.E.3",
+      "ugyfel_valasza": "Nem tudom",
+      "ervenyes": true,
+      "szandek": "nem_tudom",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:54:15",
+      "kulcs": "2.5",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem, új program nem szerepel a válaszban."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem, új program nem szerepel a válaszban.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 687,
+        "kimenet": 199,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:21",
+      "kulcs": "2.6",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem, program nem szerepel a válaszban."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem, program nem szerepel a válaszban.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 806,
+        "kimenet": 191,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:26",
+      "kulcs": "2.7",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem, program nem került említésre."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem, program nem került említésre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 677,
+        "kimenet": 156,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:33",
+      "kulcs": "2.8",
+      "ugyfel_valasza": "Csak a hírlevélrendszer kuponjavaslata, amit már mondtam. Más nincs.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "adatok": {
+          "ertek": "igen",
+          "programok": [
+            {
+              "program": "hírlevélrendszer",
+              "cel": "kuponjavaslat vásárlóknak",
+              "meglevo_eset": "E2"
+            }
+          ],
+          "kesz": true
+        },
+        "megjegyzes": "Kuponjavaslat a már felírt E2 eset; más program nincs."
+      },
+      "hibak": [],
+      "megjegyzes": "Kuponjavaslat a már felírt E2 eset; más program nincs.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 740,
+        "kimenet": 306,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:42",
+      "kulcs": "2.9",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem válasz, program nincs megnevezve."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem válasz, program nincs megnevezve.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 686,
+        "kimenet": 159,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:47",
+      "kulcs": "2.1",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem: nincs más MI-program."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem: nincs más MI-program.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 697,
+        "kimenet": 157,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:54:53",
+      "kulcs": "2.10",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, tervezett bevezetést nem nevezett meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, tervezett bevezetést nem nevezett meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 511,
+        "kimenet": 179,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:00",
+      "kulcs": "2.11",
+      "ugyfel_valasza": "Igen, teljes a lista",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "rendben"
+        },
+        "megjegyzes": "Az ügyfél kifejezetten megerősítette, hogy a lista teljes."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél kifejezetten megerősítette, hogy a lista teljes.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 872,
+        "kimenet": 169,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:08",
+      "kulcs": "E1/3.7",
+      "ugyfel_valasza": "bárki, a nyilvánosság",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "nyilvanossag"
+        ],
+        "megjegyzes": "Az ügyfél szó szerint a nyilvánosság lehetőséget választotta."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szó szerint a nyilvánosság lehetőséget választotta.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 885,
+        "kimenet": 184,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:15",
+      "kulcs": "E1/3.10.0",
+      "ugyfel_valasza": "szöveg",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "szoveg"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen szöveget jelölt meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen szöveget jelölt meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 727,
+        "kimenet": 134,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:22",
+      "kulcs": "E3/3.7",
+      "ugyfel_valasza": "ügyfelek",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "ugyfelek"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen az ügyfeleket nevezte meg érintettként."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen az ügyfeleket nevezte meg érintettként.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 960,
+        "kimenet": 198,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:27",
+      "kulcs": "E3/3.10.0",
+      "ugyfel_valasza": "szöveg",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "szoveg"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 802,
+        "kimenet": 155,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:36",
+      "kulcs": "E4/3.9.1",
+      "ugyfel_valasza": "„Lili, a webshop asszisztense” néven mutatkozik be, a webshop nevét és logóját viseli. Azt nem írja ki, hogy program.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Bemutatkozás megadva, kifejezetten nem jelzi, hogy program; pontosítás nem szükséges.",
+        "pontositas": null
+      },
+      "hibak": [],
+      "megjegyzes": "Bemutatkozás megadva, kifejezetten nem jelzi, hogy program; pontosítás nem szükséges.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 990,
+        "kimenet": 300,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:43",
+      "kulcs": "E4/3.10.0",
+      "ugyfel_valasza": "szöveg",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "szoveg"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 877,
+        "kimenet": 190,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:55:51",
+      "kulcs": "3.12",
+      "ugyfel_valasza": "Igen, a hírlevélrendszer javaslata alapján döntjük el, ki kap kedvezményes kupont.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "megjegyzes": "Igen: a hírlevélrendszer javaslata alapján döntenek a kedvezményes kupon odaítéléséről."
+      },
+      "hibak": [],
+      "megjegyzes": "Igen: a hírlevélrendszer javaslata alapján döntenek a kedvezményes kupon odaítéléséről.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 457,
+        "kimenet": 258,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:00",
+      "kulcs": "3.13",
+      "ugyfel_valasza": "Igen: Lili magától válaszol a vásárlóknak, azt senki nem nézi át előtte. A kuponjavaslatot pedig általában elfogadjuk.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "megjegyzes": "Lili átnézés nélkül válaszol vásárlóknak; kuponjavaslatot általában elfogadják."
+      },
+      "hibak": [],
+      "megjegyzes": "Lili átnézés nélkül válaszol vásárlóknak; kuponjavaslatot általában elfogadják.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 476,
+        "kimenet": 238,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:08",
+      "kulcs": "4.1",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "intezkedesek": []
+        },
+        "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, nincs korábbi intézkedés."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen nemmel válaszolt, nincs korábbi intézkedés.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 544,
+        "kimenet": 206,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:16",
+      "kulcs": "4.1/iratok",
+      "ugyfel_valasza": "Nincs",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:56:22",
+      "kulcs": "E2/4.3",
+      "ugyfel_valasza": "Külön szerződésünk nincs rá, a webshopplatform része. Termékleírásunk sincs.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "a szállítóval kötött szerződés": "nincs",
+          "a szállító termékleírása vagy használati útmutatója": "nincs"
+        },
+        "megjegyzes": "Külön szerződés és termékleírás sincs, mindkettőt kifejezetten tagadta."
+      },
+      "hibak": [],
+      "megjegyzes": "Külön szerződés és termékleírás sincs, mindkettőt kifejezetten tagadta.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 771,
+        "kimenet": 229,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:30",
+      "kulcs": "E4/4.3",
+      "ugyfel_valasza": "Megvan",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "a szállítóval kötött szerződés": "atadando"
+        },
+        "megjegyzes": "Az ügyfél szerint a szerződés megvan, ezért átadandó."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szerint a szerződés megvan, ezért átadandó.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 860,
+        "kimenet": 171,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:38",
+      "kulcs": "5.1",
+      "ugyfel_valasza": "Nincs több kérdésem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "kesz": true,
+          "jogi_kerdesek": []
+        },
+        "megjegyzes": "Az ügyfél jelzi, hogy nincs több kérdése."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél jelzi, hogy nincs több kérdése.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 417,
+        "kimenet": 148,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:43",
+      "kulcs": "5.2",
+      "ugyfel_valasza": "online",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "online",
+        "megjegyzes": "Az ügyfél egyértelműen az online találkozót választotta."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen az online találkozót választotta.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 392,
+        "kimenet": 127,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:51",
+      "kulcs": "5.3",
+      "ugyfel_valasza": "Rendben",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "rendben"
+        },
+        "megjegyzes": "Az ügyfél javítás nélkül jóváhagyta az összefoglalót."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél javítás nélkül jóváhagyta az összefoglalót.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 2058,
+        "kimenet": 145,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:56:56",
+      "kulcs": "5.4",
+      "ugyfel_valasza": "Igen, lezárhatja",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "lezar"
+        },
+        "megjegyzes": "Az ügyfél kifejezetten engedélyezte a lezárást."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél kifejezetten engedélyezte a lezárást.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 454,
+        "kimenet": 168,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    }
+  ],
+  "beszelgetes": {
+    "elore": {}
+  },
+  "jelzesek": [],
+  "ugyvedi_megjegyzes": null
+}

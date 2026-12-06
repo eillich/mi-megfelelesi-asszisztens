@@ -108,12 +108,17 @@ def test_a_hivas_parameterei_ket_eszkozzel(monkeypatch):
 
 def test_gombok_a_kerdesbank_valaszlehetosegeibol(tmp_path):
     bank = Futtato(tmp_path, []).v.bank
-    assert gombok(bank, "1.3") == ["1", "2–9", "10–49", "50–249", "250 vagy több", "Nem tudom", "Nem vonatkozik"]
+    # „Nem vonatkozik” csak a 2.9-nél és az esetszintű kérdéseknél (D6, 2026-12-06)
+    assert gombok(bank, "1.3") == ["1", "2–9", "10–49", "50–249", "250 vagy több", "Nem tudom"]
     assert gombok(bank, "1.2")[:3] == ["egyéni vállalkozó", "kft., bt., kkt., zrt., nyrt.", "egyéb"]   # mint a „B”
-    assert gombok(bank, "2.2") == ["Igen", "Nem", "Nem tudom", "Nem vonatkozik"]
-    assert gombok(bank, "1.6") == ["Nem tudom", "Nem vonatkozik"]          # szabad kérdés
-    assert gombok(bank, None) == ["Nem tudom", "Nem vonatkozik"]
-    assert gombok(bank, "nincs-ilyen") == ["Nem tudom", "Nem vonatkozik"]
+    assert gombok(bank, "2.2") == ["Igen", "Nem", "Nem tudom"]
+    assert gombok(bank, "2.9") == ["Igen", "Nem", "Nem tudom", "Nem vonatkozik"]
+    assert gombok(bank, "1.1") == ["Nem tudom"]                            # T10-A2: itt értelmetlen volt
+    assert gombok(bank, "1.6") == ["Nem tudom"]                            # szabad kérdés
+    assert gombok(bank, "3.7")[-2:] == ["Nem tudom", "Nem vonatkozik"]     # esetszintű kérdés
+    assert gombok(bank, "3.12") == ["Igen", "Nem", "Nem tudom"]           # általános kérdés
+    assert gombok(bank, None) == ["Nem tudom"]
+    assert gombok(bank, "nincs-ilyen") == ["Nem tudom"]
 
 
 def test_a_kerdes_eszkoz_gombokkal_jelenik_meg(tmp_path):
@@ -123,7 +128,7 @@ def test_a_kerdes_eszkoz_gombokkal_jelenik_meg(tmp_path):
     f.mond("Kezdhetjük")
     fordulo = f.kerdes()
     assert fordulo.uzenetek == ["Hányan dolgoznak a vállalkozásnál?"]
-    assert "50–249" in fordulo.gombok and fordulo.gombok[-2:] == ["Nem tudom", "Nem vonatkozik"]
+    assert "50–249" in fordulo.gombok and fordulo.gombok[-1] == "Nem tudom"
     f.mond("50–249")
     # a gomb szövegként, az eszközhívásra adott válaszként megy a modellhez
     utolso = f.kliens.hivasok[-1]["uzenetek"][-1]
@@ -309,7 +314,7 @@ def test_felulet_a2_vegigvitele_gombokkal_megerositessel(tmp_path, monkeypatch):
     app = _app(tmp_path, monkeypatch)
     assert any("„A2” változat" in i.value for i in app.sidebar.info)
     next(b for b in app.button if b.label == "Kezdhetjük").click().run()
-    assert "50–249" in [b.label for b in app.button] and "Nem vonatkozik" in [b.label for b in app.button]
+    assert "50–249" in [b.label for b in app.button] and "Nem vonatkozik" not in [b.label for b in app.button]
     next(b for b in app.button if b.label == "10–49").click().run()
     assert not app.exception
     assert "Rendben" in [b.label for b in app.button]
@@ -322,3 +327,69 @@ def test_felulet_a2_vegigvitele_gombokkal_megerositessel(tmp_path, monkeypatch):
     nezet.set_value("Ügyvédi munkaanyag").run()
     assert not app.exception
     assert any("Toborzó Pro" in x.value for x in app.markdown)
+
+
+# --- az „A2” v1 (Éva jóváhagyása, 2026-12-06; `claude/a2-v1-terv.md`) ---------------------------------
+
+from asszisztens.a2_valtozat import belso_jeloles  # noqa: E402
+
+
+def _talentrank(iratok=()):
+    return {"eszkoz_neve": "TalentRank", "hasznalat_allapota": "jelenlegi", "terulet": "2.6",
+            "ismert_szolgaltato": False, "nehez_eset": True,
+            "mezok": {"hozzaferes_modja": m("ceges_elofizetes", "céges előfizetésünk van"),
+                      "felhasznalasi_cel": m("jelentkezők rangsorolása", "sorba rakja a jelentkezőket")},
+            "iratok": list(iratok)}
+
+
+def test_jelenlegi_eset_terulet_nelkul_hiany():
+    e = teljes_eredmeny()
+    del e["esetek"][0]["terulet"]
+    assert any("hiányzik a terület" in x for x in ellenorzes(e))
+
+
+def test_kotelezo_irat_a_b_szabalyaival(tmp_path):
+    """T10-A2: nehéz eset, szabványos előfizetés, a szállító a névből nem derül ki → a termékleírás kötelező."""
+    f = Futtato(tmp_path, [])
+    e = teljes_eredmeny()
+    e["esetek"] = [_talentrank()]
+    h = f.b.iratellenorzes(f.ugy, e, MOST)
+    assert len(h) == 1 and "TalentRank" in h[0] and "termékleírása vagy használati útmutatója" in h[0]
+    e["esetek"] = [_talentrank([{"megnevezes": "a szállító termékleírása vagy használati útmutatója",
+                                 "allapot": "atadando"}])]
+    assert f.b.iratellenorzes(f.ugy, e, MOST) == []
+    # ismeretlen nevű program: előbb a programot kell megtudni, iratot nem kér
+    ismeretlen = _talentrank()
+    ismeretlen["eszkoz_neve"] = "ismeretlen program (a webshopplatform hírlevélrendszere)"
+    e["esetek"] = [ismeretlen]
+    assert f.b.iratellenorzes(f.ugy, e, MOST) == []
+    # az ügy nem változott (ideiglenes másolat)
+    assert f.ugy.esetek == []
+
+
+def test_belso_jeloles_felismerese():
+    assert belso_jeloles("Egy ember több van a cégben (2–9), ezért a 2.6 következik.") == ["2.6"]
+    assert "nehéz eset" in belso_jeloles("Ezt nehéz esetként kezelem, és nem mélyítek.")
+    assert belso_jeloles("Az 1.1-ben nem szerepelt irat, így a 4.2 elmarad.")[:2] == ["1.1", "4.2"]
+    for jo in ("Hányan dolgoznak a vállalkozásban? 2–9 fő?", "kb. 800 millió – 4 milliárd Ft",
+               "Kérem, írja le, mit javítana.", "Használnak-e programot a felvételhez?"):
+        assert belso_jeloles(jo) == [], jo
+
+
+def test_belso_jelolesu_kerdes_nem_megy_ki_hanem_visszamegy(tmp_path):
+    f = Futtato(tmp_path, [{"kerdes": "Egy ember több van a cégben, ezért a 2.6 következik. Használnak "
+                                      "programot a felvételhez?", "id": "2.6"},
+                           {"kerdes": "Használnak-e programot a felvételhez?", "id": "2.6"}])
+    f.mond("Kezdhetjük")
+    assert f.kerdes().uzenetek == ["Használnak-e programot a felvételhez?"]
+    visszakuldes = f.kliens.hivasok[-1]["uzenetek"][-1]["content"][0]
+    assert visszakuldes["type"] == "tool_result" and visszakuldes["is_error"] and "„2.6”" in visszakuldes["content"]
+    assert any("belső jelölés" in h for x in f.ugy.modell_naplo for h in x.get("hibak") or [])
+
+
+def test_masodszor_is_belso_jeloles_akkor_kimegy_es_naplozza(tmp_path):
+    f = Futtato(tmp_path, [{"kerdes": "Ezt nehéz esetként kezelem. Mi a program neve?"},
+                           {"kerdes": "Nehéz eset. Mi a program neve?"}])
+    f.mond("Kezdhetjük")
+    assert f.kerdes().uzenetek == ["Nehéz eset. Mi a program neve?"]
+    assert any("belső jelölés maradt" in h for x in f.ugy.modell_naplo for h in x.get("hibak") or [])

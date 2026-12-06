@@ -106,11 +106,20 @@ def eset_jelzesei(vezerlo: Vezerlo, ugy: Ugy, eset: Eset) -> list[Jelzes]:
             if felt(ugy, eset, teruletek)]
 
 
+NEMLEGES = re.compile(r"^\W*(nem|nincs|semmi\w*|még nem|még semmi\w*)\b", re.IGNORECASE)
+
+
+def nemleges(ertek) -> bool:
+    """Üres vagy nemleges szabad szöveges válasz („Nem, még semmit.”, „Nincs ilyen.”, „Nem történt intézkedés”).
+    Az „A2” és a „B” a 4.1-nél gyakran a teljes mondatot rögzíti, nem a „nem” kódot (élő próbák, 2026-12-06)."""
+    return not str(ertek or "").strip() or bool(NEMLEGES.match(str(ertek).strip()))
+
+
 def vallalkozas_jelzesei(ugy: Ugy) -> list[Jelzes]:
     if not any(e.hasznalat_allapota == "jelenlegi" for e in ugy.esetek):
         return []
     m = ugy.mezok["korabbi_intezkedes"]
-    if m.allapot == "megvalaszolt" and str(m.ertek or "").strip().lower() not in ("", "nem", "nincs"):
+    if m.allapot == "megvalaszolt" and not nemleges(m.ertek):
         return [Jelzes("V1", "MI-jártasság: a meglévő intézkedés elégségessége vizsgálandó", "4. cikk",
                        f"korábbi intézkedés: {olvashato(m.ugyfel_valasza or '')}")]
     return [Jelzes("V1", "MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert", "4. cikk",

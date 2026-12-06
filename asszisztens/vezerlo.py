@@ -1597,7 +1597,9 @@ class Vezerlo:
             csomag = ("csomag: még utánanéz" if em["elofizetesi_konstrukcio"].allapot == "nem_tudja"
                       else sz('elofizetesi_konstrukcio', em['elofizetesi_konstrukcio']))
             # csak a rögzített adatok (Éva döntései, 2026-11-19: a felhasználók és a kimenet nem kérdés)
-            sor = f"**{n}. {self._program(ugy, e.eset_id)} ({csomag}) – {sz('felhasznalasi_cel', em['felhasznalasi_cel'])}.**"
+            # a nem kérdezett csomag nem jelenik meg „(–)” jelként (az „A2” v1, 2026-12-06)
+            csomag = "" if em["elofizetesi_konstrukcio"].allapot == "nem_kerdeztuk" else f" ({csomag})"
+            sor = f"**{n}. {self._program(ugy, e.eset_id)}{csomag} – {sz('felhasznalasi_cel', em['felhasznalasi_cel'])}.**"
             if em["felhasznalok"].allapot != "nem_kerdeztuk":
                 sor += f" Használja: {sz('felhasznalok', em['felhasznalok'])}."
             if em["generalt_tartalom"].allapot != "nem_kerdeztuk":

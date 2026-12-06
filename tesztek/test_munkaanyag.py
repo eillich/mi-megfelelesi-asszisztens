@@ -74,3 +74,23 @@ def test_menet_kozben_felvett_eset_terulet_nelkul(tmp_path):
     k.uj_eset(ugy, "TalentRank", "[menet közben, 3.12] TalentRank", MOST, kerdes_id="3.12")
     szoveg = munkaanyag(v, ugy)
     assert "terület: menet közben" in szoveg
+
+
+def test_mi_jartassag_nemleges_mondatnal_nincs_intezkedes(tmp_path):
+    """Élő próbák, 2026-12-06: a „Nem, még semmit.” mondatot a kód meglévő intézkedésnek vette."""
+    k, v, ugy = _alap(tmp_path)
+    k.uj_eset(ugy, "ChatGPT", "levélírás", MOST, feltarasi_terulet="2.2")
+    for valasz in ("Nem, még semmit.", "Nem történt intézkedés", "Nincs ilyen.", "Még semmit"):
+        ugy.mezok["korabbi_intezkedes"] = Mezo(valasz, valasz, "megvalaszolt")
+        assert "korábbi intézkedés nincs" in vallalkozas_jelzesei(ugy)[0].szoveg, valasz
+    ugy.mezok["korabbi_intezkedes"] = Mezo("Nemrég tartottunk egy oktatást.", "Nemrég tartottunk egy oktatást.",
+                                           "megvalaszolt")
+    assert "elégségessége vizsgálandó" in vallalkozas_jelzesei(ugy)[0].szoveg
+
+
+def test_osszefoglalo_nem_kerdezett_csomag_jel_nelkul(tmp_path):
+    """T10-A2: az összefoglalóban „TalentRank (–)” állt; a nem kérdezett csomag nem jelenik meg."""
+    k, v, ugy = _alap(tmp_path)
+    k.uj_eset(ugy, "TalentRank", "jelentkezők rangsorolása", MOST, feltarasi_terulet="2.6")
+    szoveg = v.osszefoglalo(ugy)
+    assert "**1. TalentRank – " in szoveg and "(–)" not in szoveg
