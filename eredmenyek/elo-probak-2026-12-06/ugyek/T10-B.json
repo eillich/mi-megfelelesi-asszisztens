@@ -1,0 +1,1962 @@
+{
+  "ugy_azonosito": "T10-B",
+  "felmeres_datuma": "2026-12-06",
+  "vallalkozas_neve": "Kitalált Kft.",
+  "mezok": {
+    "vallalkozas_formaja": {
+      "ertek": "gazdasagi_tarsasag",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "allapot": "megvalaszolt"
+    },
+    "letszam_sav": {
+      "ertek": "10-49",
+      "ugyfel_valasza": "10–49",
+      "allapot": "megvalaszolt"
+    },
+    "arbevetel_sav": {
+      "ertek": "2-10_millio_euro",
+      "ugyfel_valasza": "kb. 800 millió – 4 milliárd Ft",
+      "allapot": "megvalaszolt"
+    },
+    "kapcsolt_vallalkozas": {
+      "ertek": "nem",
+      "ugyfel_valasza": "nem",
+      "allapot": "megvalaszolt"
+    },
+    "fo_tevekenyseg": {
+      "ertek": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások. [pontosítás: „Gyártanak, forgalmaznak, szállítanak vagy raktároznak termékeket, vagy más szolgáltatást nyújtanak?”] Szolgáltatást nyújtunk: munkaerőt kölcsönzünk és közvetítünk.",
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások. [pontosítás: „Gyártanak, forgalmaznak, szállítanak vagy raktároznak termékeket, vagy más szolgáltatást nyújtanak?”] Szolgáltatást nyújtunk: munkaerőt kölcsönzünk és közvetítünk.",
+      "allapot": "megvalaszolt"
+    },
+    "ugyfelkor": {
+      "ertek": [
+        "vallalkozasok"
+      ],
+      "ugyfel_valasza": "vállalkozások",
+      "allapot": "megvalaszolt"
+    },
+    "korabbi_intezkedes": {
+      "ertek": "Nem, még semmit.",
+      "ugyfel_valasza": "Nem, még semmit.",
+      "allapot": "megvalaszolt"
+    },
+    "emberekrol_dontes": {
+      "ertek": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+      "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+      "allapot": "megvalaszolt"
+    },
+    "automatizalt_mukodes": {
+      "ertek": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+      "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+      "allapot": "megvalaszolt"
+    },
+    "megkereses_oka": {
+      "ertek": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni. | [1.1] Nem tudom",
+      "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni. | [1.1] Nem tudom",
+      "allapot": "megvalaszolt"
+    },
+    "tanacsadas_formaja": {
+      "ertek": "online",
+      "ugyfel_valasza": "online",
+      "allapot": "megvalaszolt"
+    }
+  },
+  "dokumentumok": [
+    {
+      "megnevezes": "írásos anyag: Nem, még semmit",
+      "allapot": "nincs"
+    }
+  ],
+  "ugyfel_jogi_kerdesei": [],
+  "javitasi_keresek": [],
+  "esetek": [
+    {
+      "eset_id": "E1",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.2",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "ChatGPT",
+          "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ingyenes_fiok",
+          "ugyfel_valasza": "ingyenes fiók",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "ingyenes fiók",
+          "ugyfel_valasza": "ingyenes fiók",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "álláshirdetések írása",
+          "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": [
+            "nyilvanos"
+          ],
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nyilvánosan]",
+          "allapot": "megvalaszolt"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "nyilvanossag",
+            "allaspalyazok"
+          ],
+          "ugyfel_valasza": "Az álláshirdetést bárki láthatja, főleg az állásra jelentkezők.",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "nem",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nem]",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "szöveg",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E2",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": "2.2",
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "ChatGPT",
+          "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ingyenes_fiok",
+          "ugyfel_valasza": "[ugyanaz a program, lásd E1] ingyenes fiók",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "ingyenes fiók",
+          "ugyfel_valasza": "[ugyanaz a program, lásd E1] ingyenes fiók",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "ügyfeleknek szóló ajánlatok írása",
+          "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": [
+            "ugyfelek"
+          ],
+          "ugyfel_valasza": "ügyfelek",
+          "allapot": "megvalaszolt"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": "nem",
+          "ugyfel_valasza": "[levezetve a(z) 1. lépés válaszából: nem]",
+          "allapot": "megvalaszolt"
+        },
+        "generalt_tartalom": {
+          "ertek": [
+            "szoveg"
+          ],
+          "ugyfel_valasza": "szöveg",
+          "allapot": "megvalaszolt"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    },
+    {
+      "eset_id": "E3",
+      "hasznalat_allapota": "jelenlegi",
+      "feltarasi_terulet": null,
+      "mezok": {
+        "eszkoz_neve": {
+          "ertek": "TalentRank",
+          "ugyfel_valasza": "[menet közben, 3.12] toborzószoftver | [2.E.1] TalentRank",
+          "allapot": "megvalaszolt"
+        },
+        "eszkoz_szallitoja": {
+          "ertek": null,
+          "ugyfel_valasza": "Nem tudom",
+          "allapot": "nem_tudja"
+        },
+        "hozzaferes_modja": {
+          "ertek": "ceges_elofizetes",
+          "ugyfel_valasza": "a cég által fizetett üzleti előfizetés",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetesi_konstrukcio": {
+          "ertek": "céges előfizetés",
+          "ugyfel_valasza": "céges előfizetés",
+          "allapot": "megvalaszolt"
+        },
+        "elofizetes_kezdete": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "fejleszto": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "alapmodell_szolgaltato": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "felhasznalasi_cel": {
+          "ertek": "jelentkezők előszűrése, sorba rakása",
+          "ugyfel_valasza": "Előszűri a jelentkezőket: sorba rakja őket aszerint, mennyire illenek az álláshoz.",
+          "allapot": "megvalaszolt"
+        },
+        "felhasznalok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kimenet_felhasznalasa": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "emberi_ellenorzes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyekrol_szolo_dontes": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "elemzes_alapja": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "dontesi_szempontok": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "erintett_szemelyek": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "szemelyes_adat": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "sajat_nev_alatt": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "kozvetlen_interakcio": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "generalt_tartalom": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "bevezetes_allapota": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        },
+        "tervezett_idopont": {
+          "ertek": null,
+          "ugyfel_valasza": null,
+          "allapot": "nem_kerdeztuk"
+        }
+      },
+      "dokumentumok": [
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "allapot": "atadando"
+        }
+      ],
+      "jelzesek": [],
+      "szerep_javaslat": null,
+      "ugyvedi_minosites": null,
+      "ugyvedi_megjegyzes": null
+    }
+  ],
+  "munkamenet": {
+    "munkamenet_allapota": "lezarva",
+    "utolso_modul": 5,
+    "utolso_kerdes": "5.2",
+    "osszefoglalo_megerositve": true,
+    "utolso_mentes": "2026-12-06T12:41:08",
+    "emlekezteto_1_datuma": null,
+    "emlekezteto_2_datuma": null,
+    "utolso_tevekenyseg": "2026-12-06",
+    "hozzaferes_megszunese": "2026-12-13",
+    "esemenynaplo": [
+      {
+        "esemeny": "ugy_letrehozva",
+        "idopont": "2026-12-06"
+      },
+      {
+        "esemeny": "lezarva",
+        "idopont": "2026-12-06T12:41:08"
+      }
+    ]
+  },
+  "lepesek": {
+    "0": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 0,
+      "tipus": "nyitas",
+      "pontosito": false,
+      "ertek": "kezdhetjuk",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:35:00"
+    },
+    "1.1": {
+      "kerdes_id": "1.1",
+      "eset_id": null,
+      "mezo": "megkereses_oka",
+      "modul": 1,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:36:44"
+    },
+    "1.1/hatarido": {
+      "kerdes_id": "1.1",
+      "eset_id": null,
+      "mezo": "megkereses_oka",
+      "modul": 1,
+      "tipus": "szabad",
+      "pontosito": true,
+      "ertek": null,
+      "ugyfel_valasza": "Nem tudom",
+      "allapot": "nem_tudja",
+      "idopont": "2026-12-06T12:36:54"
+    },
+    "1.2": {
+      "kerdes_id": "1.2",
+      "eset_id": null,
+      "mezo": "vallalkozas_formaja",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "gazdasagi_tarsasag",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:36:58"
+    },
+    "1.3": {
+      "kerdes_id": "1.3",
+      "eset_id": null,
+      "mezo": "letszam_sav",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "10-49",
+      "ugyfel_valasza": "10–49",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:04"
+    },
+    "1.4": {
+      "kerdes_id": "1.4",
+      "eset_id": null,
+      "mezo": "arbevetel_sav",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "2-10_millio_euro",
+      "ugyfel_valasza": "kb. 800 millió – 4 milliárd Ft",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:10"
+    },
+    "1.5": {
+      "kerdes_id": "1.5",
+      "eset_id": null,
+      "mezo": "kapcsolt_vallalkozas",
+      "modul": 1,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:16"
+    },
+    "1.6": {
+      "kerdes_id": "1.6",
+      "eset_id": null,
+      "mezo": "fo_tevekenyseg",
+      "modul": 1,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások. [pontosítás: „Gyártanak, forgalmaznak, szállítanak vagy raktároznak termékeket, vagy más szolgáltatást nyújtanak?”] Szolgáltatást nyújtunk: munkaerőt kölcsönzünk és közvetítünk.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:32"
+    },
+    "1.7": {
+      "kerdes_id": "1.7",
+      "eset_id": null,
+      "mezo": "ugyfelkor",
+      "modul": 1,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "vallalkozasok"
+      ],
+      "ugyfel_valasza": "vállalkozások",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:39"
+    },
+    "2.2": {
+      "kerdes_id": "2.2",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "igen",
+      "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:37:45"
+    },
+    "2.2/programok": {
+      "kerdes_id": "2.2",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "programfelvetel",
+      "pontosito": false,
+      "esetek": [
+        "E1",
+        "E2"
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:37:55"
+    },
+    "E1/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E1",
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetfelvetel",
+      "pontosito": false,
+      "ertek": {
+        "program": "ChatGPT",
+        "csomag": "ingyenes fiók",
+        "csomag_nem_tudja": false,
+        "hozzaferes": "ingyenes_fiok"
+      },
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:03"
+    },
+    "E2/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E2",
+      "allapot": "atveve",
+      "forras_eset": "E1",
+      "modul": 2,
+      "idopont": "2026-12-06T12:38:06"
+    },
+    "2.3": {
+      "kerdes_id": "2.3",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "igen",
+      "ugyfel_valasza": "Csak az álláshirdetéseket, azokat a ChatGPT-vel írjuk, ahogy mondtam. Más programot erre nem használunk.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:10"
+    },
+    "2.3/programok": {
+      "kerdes_id": "2.3",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "programfelvetel",
+      "pontosito": false,
+      "esetek": [
+        "E1"
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:38:10"
+    },
+    "2.4": {
+      "kerdes_id": "2.4",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:20"
+    },
+    "2.5": {
+      "kerdes_id": "2.5",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:27"
+    },
+    "2.6": {
+      "kerdes_id": "2.6",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem, a jelentkezőket mi nézzük át.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:35"
+    },
+    "2.7": {
+      "kerdes_id": "2.7",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:42"
+    },
+    "2.8": {
+      "kerdes_id": "2.8",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:47"
+    },
+    "2.1": {
+      "kerdes_id": "2.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem, amiről tudom, hogy mesterséges intelligencia, az csak a ChatGPT.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:38:54"
+    },
+    "2.10": {
+      "kerdes_id": "2.10",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "igen_nem",
+      "pontosito": false,
+      "ertek": "nem",
+      "ugyfel_valasza": "Nem",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:01"
+    },
+    "2.11": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetlista",
+      "pontosito": false,
+      "kiegeszitesek": [],
+      "ugyfel_valasza": "Igen, teljes a lista",
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:39:08"
+    },
+    "E1/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E1",
+      "mezo": "felhasznalasi_cel",
+      "allapot": "levezetve",
+      "idopont": "2026-12-06T12:39:10"
+    },
+    "E1/3.3": {
+      "kerdes_id": "3.3",
+      "eset_id": "E1",
+      "mezo": "kimenet_felhasznalasa",
+      "ertek": [
+        "nyilvanos"
+      ],
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:39:10"
+    },
+    "E1/3.7": {
+      "kerdes_id": "3.7",
+      "eset_id": "E1",
+      "mezo": "erintett_szemelyek",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "nyilvanossag",
+        "allaspalyazok"
+      ],
+      "ugyfel_valasza": "Az álláshirdetést bárki láthatja, főleg az állásra jelentkezők.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:15"
+    },
+    "E1/3.9.0": {
+      "kerdes_id": "3.9.0",
+      "eset_id": "E1",
+      "mezo": "kozvetlen_interakcio",
+      "ertek": "nem",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:39:18"
+    },
+    "E1/3.10.0": {
+      "kerdes_id": "3.10.0",
+      "eset_id": "E1",
+      "mezo": "generalt_tartalom",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "szoveg"
+      ],
+      "ugyfel_valasza": "szöveg",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:22"
+    },
+    "E2/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E2",
+      "mezo": "felhasznalasi_cel",
+      "allapot": "levezetve",
+      "idopont": "2026-12-06T12:39:24"
+    },
+    "E2/3.7": {
+      "kerdes_id": "3.7",
+      "eset_id": "E2",
+      "mezo": "erintett_szemelyek",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "ugyfelek"
+      ],
+      "ugyfel_valasza": "ügyfelek",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:29"
+    },
+    "E2/3.9.0": {
+      "kerdes_id": "3.9.0",
+      "eset_id": "E2",
+      "mezo": "kozvetlen_interakcio",
+      "ertek": "nem",
+      "allapot": "levezetve",
+      "modul": 3,
+      "idopont": "2026-12-06T12:39:31"
+    },
+    "E2/3.10.0": {
+      "kerdes_id": "3.10.0",
+      "eset_id": "E2",
+      "mezo": "generalt_tartalom",
+      "modul": 3,
+      "tipus": "tobbes",
+      "pontosito": false,
+      "ertek": [
+        "szoveg"
+      ],
+      "ugyfel_valasza": "szöveg",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:36"
+    },
+    "3.12": {
+      "kerdes_id": "3.12",
+      "eset_id": null,
+      "mezo": "emberekrol_dontes",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:43"
+    },
+    "E3/2.E.1": {
+      "kerdes_id": "2.E.1",
+      "eset_id": "E3",
+      "mezo": null,
+      "modul": 2,
+      "tipus": "esetfelvetel",
+      "pontosito": false,
+      "ertek": {
+        "program": "TalentRank",
+        "csomag": "céges előfizetés",
+        "csomag_nem_tudja": false,
+        "hozzaferes": "ceges_elofizetes"
+      },
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:39:52"
+    },
+    "E3/2.E.3": {
+      "kerdes_id": "2.E.3",
+      "eset_id": "E3",
+      "mezo": "eszkoz_szallitoja",
+      "modul": 2,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem tudom",
+      "allapot": "nem_tudja",
+      "idopont": "2026-12-06T12:39:59"
+    },
+    "E3/3.1": {
+      "kerdes_id": "3.1",
+      "eset_id": "E3",
+      "mezo": "felhasznalasi_cel",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": "jelentkezők előszűrése, sorba rakása",
+      "ugyfel_valasza": "Előszűri a jelentkezőket: sorba rakja őket aszerint, mennyire illenek az álláshoz.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:40:03"
+    },
+    "E3/nehez_eset": {
+      "eset_id": "E3",
+      "allapot": "levezetve",
+      "modul": 3,
+      "megjegyzes": "emberekről szóló elemzés, döntés vagy megfigyelés lehet: az ügyvéd külön tisztázza",
+      "idopont": "2026-12-06T12:40:06"
+    },
+    "3.13": {
+      "kerdes_id": "3.13",
+      "eset_id": null,
+      "mezo": "automatizalt_mukodes",
+      "modul": 3,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:40:11"
+    },
+    "4.1": {
+      "kerdes_id": "4.1",
+      "eset_id": null,
+      "mezo": "korabbi_intezkedes",
+      "modul": 4,
+      "tipus": "szabad",
+      "pontosito": false,
+      "ertek": null,
+      "ugyfel_valasza": "Nem, még semmit.",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:40:21"
+    },
+    "4.1/iratok": {
+      "kerdes_id": "4.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 4,
+      "tipus": "intezkedes_iratok",
+      "pontosito": false,
+      "iratok": [
+        {
+          "megnevezes": "írásos anyag: Nem, még semmit",
+          "tipus": "4.1",
+          "allapot": "nincs"
+        }
+      ],
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:40:30"
+    },
+    "E1/4.3/ismert": {
+      "kerdes_id": "4.3",
+      "eset_id": "E1",
+      "allapot": "levezetve",
+      "modul": 4,
+      "megjegyzes": "Ismert szolgáltató (ingyenes fiók): a nyilvános feltételeket és dokumentációt az ügyvéd keresi meg.",
+      "idopont": "2026-12-06T12:40:31"
+    },
+    "E3/4.3": {
+      "kerdes_id": "4.3",
+      "eset_id": "E3",
+      "mezo": null,
+      "modul": 4,
+      "tipus": "iratok",
+      "pontosito": false,
+      "iratok": [
+        {
+          "megnevezes": "a szállító termékleírása vagy használati útmutatója",
+          "tipus": "termekleiras",
+          "allapot": "atadando"
+        }
+      ],
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:40:39"
+    },
+    "5.1": {
+      "kerdes_id": "5.1",
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "jogi_kerdesek",
+      "pontosito": false,
+      "allapot": "megvalaszolt",
+      "kesz": true,
+      "idopont": "2026-12-06T12:40:47"
+    },
+    "5.2": {
+      "kerdes_id": "5.2",
+      "eset_id": null,
+      "mezo": "tanacsadas_formaja",
+      "modul": 5,
+      "tipus": "zart",
+      "pontosito": false,
+      "ertek": "online",
+      "ugyfel_valasza": "online",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:40:54"
+    },
+    "5.3": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "osszefoglalo",
+      "pontosito": false,
+      "ertek": true,
+      "ugyfel_valasza": "Rendben",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:41:01"
+    },
+    "5.4": {
+      "kerdes_id": null,
+      "eset_id": null,
+      "mezo": null,
+      "modul": 5,
+      "tipus": "lezaras",
+      "pontosito": false,
+      "ertek": "lezarva",
+      "allapot": "megvalaszolt",
+      "idopont": "2026-12-06T12:41:08"
+    }
+  },
+  "ertelmezes": {
+    "hatarido_kerdes": true,
+    "termekes_tevekenyseg": false,
+    "E1/cel_konkret": true,
+    "E1/kimenet_a_celbol": [
+      "nyilvanos"
+    ],
+    "E1/nyilvanos_felulet": false,
+    "E1/jel_4": false,
+    "E1/magatol_kommunikal": false,
+    "E2/cel_konkret": true,
+    "E2/nyilvanos_felulet": false,
+    "E2/jel_4": false,
+    "E2/magatol_kommunikal": false,
+    "E1/szallito_a_nevbol": true,
+    "E3/szallito_a_nevbol": false,
+    "E3/jel_4": true,
+    "E3/elemzest_mar_elmondta": true,
+    "E3/cel_tartalomkeszites": false,
+    "E3/magatol_kommunikal": false,
+    "E3/erintettek_a_celbol": [
+      "allaspalyazok"
+    ]
+  },
+  "modell_naplo": [
+    {
+      "idopont": "2026-12-06T12:36:44",
+      "kulcs": "1.1",
+      "ugyfel_valasza": "Az egyik partnercégünk megkérdezte, hogy használunk-e mesterséges intelligenciát a jelöltek kiválasztásánál. Nem tudtunk biztosan válaszolni, ezért szeretnénk tisztán látni.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Partnercég kérdezett; konkrét irat nem szerepel.",
+        "tenyek": {
+          "hatarido_kerdes": true,
+          "megkereses_irat": null
+        }
+      },
+      "hibak": [],
+      "megjegyzes": "Partnercég kérdezett; konkrét irat nem szerepel.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 485,
+        "kimenet": 277,
+        "gyorsitotar_olvasas": 0,
+        "gyorsitotar_iras": 5875
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:36:54",
+      "kulcs": "1.1/hatarido",
+      "ugyfel_valasza": "Nem tudom",
+      "ervenyes": true,
+      "szandek": "nem_tudom",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:36:58",
+      "kulcs": "1.2",
+      "ugyfel_valasza": "kft., bt., kkt., zrt., nyrt.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "gazdasagi_tarsasag",
+        "megjegyzes": "Az ügyfél a gazdasági társaságot jelölő felsorolást ismételte meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél a gazdasági társaságot jelölő felsorolást ismételte meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 455,
+        "kimenet": 146,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:04",
+      "kulcs": "1.3",
+      "ugyfel_valasza": "10–49",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "10-49",
+        "megjegyzes": "Az ügyfél közvetlenül a 10–49 sávot nevezte meg.",
+        "pontositas": null
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél közvetlenül a 10–49 sávot nevezte meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 502,
+        "kimenet": 206,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:10",
+      "kulcs": "1.4",
+      "ugyfel_valasza": "kb. 800 millió – 4 milliárd Ft",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "2-10_millio_euro",
+        "megjegyzes": "Az ügyfél szó szerint a második sávot nevezte meg, nem határon van.",
+        "pontositas": null
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szó szerint a második sávot nevezte meg, nem határon van.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 552,
+        "kimenet": 166,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:16",
+      "kulcs": "1.5",
+      "ugyfel_valasza": "nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "megjegyzes": "Egyértelmű \"nem\" válasz a részesedési kérdésre."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű \"nem\" válasz a részesedési kérdésre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 404,
+        "kimenet": 177,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:23",
+      "kulcs": "1.6",
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "pontositas": 0,
+        "tenyek": {
+          "termekes_tevekenyseg": null
+        },
+        "megjegyzes": "Munkaerő-kölcsönzés és -közvetítés; termékekre nem tért ki, pontosítás kell."
+      },
+      "hibak": [],
+      "megjegyzes": "Munkaerő-kölcsönzés és -közvetítés; termékekre nem tért ki, pontosítás kell.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 715,
+        "kimenet": 318,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:32",
+      "kulcs": "1.6",
+      "ugyfel_valasza": "Munkaerő-kölcsönzéssel és munkaerő-közvetítéssel foglalkozunk, az ügyfeleink vállalkozások. [pontosítás: „Gyártanak, forgalmaznak, szállítanak vagy raktároznak termékeket, vagy más szolgáltatást nyújtanak?”] Szolgáltatást nyújtunk: munkaerőt kölcsönzünk és közvetítünk.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "tenyek": {
+          "termekes_tevekenyseg": false
+        },
+        "megjegyzes": "Munkaerő-kölcsönzés és -közvetítés szolgáltatás; termékkel kapcsolatos tevékenységet nem említett."
+      },
+      "hibak": [],
+      "megjegyzes": "Munkaerő-kölcsönzés és -közvetítés szolgáltatás; termékkel kapcsolatos tevékenységet nem említett.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 760,
+        "kimenet": 217,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:39",
+      "kulcs": "1.7",
+      "ugyfel_valasza": "vállalkozások",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "vallalkozasok"
+        ],
+        "megjegyzes": "Az ügyfél kifejezetten csak vállalkozásokat nevezett meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél kifejezetten csak vállalkozásokat nevezett meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 595,
+        "kimenet": 143,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:45",
+      "kulcs": "2.2",
+      "ugyfel_valasza": "Igen, a ChatGPT-t használjuk, ingyenes fiókokkal. Azzal írjuk az álláshirdetéseket és az ügyfeleknek szóló ajánlatokat.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "adatok": {
+          "ertek": "igen",
+          "programok": [
+            {
+              "program": "ChatGPT",
+              "cel": "álláshirdetések írása",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": "nyilvanos",
+              "erintettek_a_celbol": "a nyilvánosság",
+              "nyilvanos_felulet": false,
+              "tartalom_fajtaja": "szöveg",
+              "jel_4": false,
+              "magatol_kommunikal": false
+            },
+            {
+              "program": "ChatGPT",
+              "cel": "ügyfeleknek szóló ajánlatok írása",
+              "meglevo_eset": null,
+              "cel_konkret": true,
+              "kimenet_a_celbol": "ugyfelhez",
+              "erintettek_a_celbol": "ügyfelek",
+              "nyilvanos_felulet": false,
+              "tartalom_fajtaja": "szöveg",
+              "jel_4": false,
+              "magatol_kommunikal": false
+            }
+          ]
+        },
+        "uj_programok": [
+          {
+            "program": "ChatGPT",
+            "cel": "álláshirdetések írása"
+          },
+          {
+            "program": "ChatGPT",
+            "cel": "ügyfeleknek szóló ajánlatok írása"
+          }
+        ],
+        "tenyek": {
+          "hozzaferes": "ingyenes_fiok"
+        },
+        "megjegyzes": "Igen; ChatGPT két célra, ingyenes fiókkal; csak tartalomkészítés."
+      },
+      "hibak": [
+        "nem kitölthető tény: hozzaferes"
+      ],
+      "megjegyzes": "Igen; ChatGPT két célra, ingyenes fiókkal; csak tartalomkészítés.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 767,
+        "kimenet": 660,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:37:55",
+      "kulcs": "2.2/programok",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "programok": [],
+          "kesz": true
+        },
+        "megjegyzes": "A „Nem” válasz szerint nincs több program, a felvétel kész."
+      },
+      "hibak": [],
+      "megjegyzes": "A „Nem” válasz szerint nincs több program, a felvétel kész.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1148,
+        "kimenet": 175,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:03",
+      "kulcs": "E1/2.E.1",
+      "ugyfel_valasza": "ChatGPT, ingyenes fiókokkal, ahogy mondtam.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "ingyenes_fiok",
+        "adatok": {
+          "program": "ChatGPT",
+          "csomag": "ingyenes fiók",
+          "hozzaferes": "ingyenes_fiok"
+        },
+        "tenyek": {
+          "szallito_a_nevbol": true
+        },
+        "megjegyzes": "ChatGPT ingyenes fiókokkal; szállítója közismert (OpenAI)."
+      },
+      "hibak": [],
+      "megjegyzes": "ChatGPT ingyenes fiókokkal; szállítója közismert (OpenAI).",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 980,
+        "kimenet": 249,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:10",
+      "kulcs": "2.3",
+      "ugyfel_valasza": "Csak az álláshirdetéseket, azokat a ChatGPT-vel írjuk, ahogy mondtam. Más programot erre nem használunk.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "adatok": {
+          "ertek": "igen",
+          "programok": [
+            {
+              "program": "ChatGPT",
+              "cel": "álláshirdetések írása",
+              "meglevo_eset": "E1"
+            }
+          ]
+        },
+        "megjegyzes": "Csak az már felírt E1 esetet említi; más programot nem használnak erre."
+      },
+      "hibak": [],
+      "megjegyzes": "Csak az már felírt E1 esetet említi; más programot nem használnak erre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 816,
+        "kimenet": 294,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:20",
+      "kulcs": "2.4",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem: programok nem válaszolnak az ügyfeleknek."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem: programok nem válaszolnak az ügyfeleknek.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 758,
+        "kimenet": 168,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:27",
+      "kulcs": "2.5",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem, program nem került megnevezésre."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem, program nem került megnevezésre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 749,
+        "kimenet": 197,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:35",
+      "kulcs": "2.6",
+      "ugyfel_valasza": "Nem, a jelentkezőket mi nézzük át.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem: a jelentkezőket emberek nézik át, program nincs megnevezve."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem: a jelentkezőket emberek nézik át, program nincs megnevezve.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 885,
+        "kimenet": 194,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:42",
+      "kulcs": "2.7",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem válasz a kamerás, beléptető kérdésre."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem válasz a kamerás, beléptető kérdésre.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 739,
+        "kimenet": 164,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:47",
+      "kulcs": "2.8",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nemleges válasz, program nincs megnevezve."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nemleges válasz, program nincs megnevezve.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 769,
+        "kimenet": 163,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:38:54",
+      "kulcs": "2.1",
+      "ugyfel_valasza": "Nem, amiről tudom, hogy mesterséges intelligencia, az csak a ChatGPT.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Csak a már felírt ChatGPT-t említi, más programot nem; válasz: nem."
+      },
+      "hibak": [],
+      "megjegyzes": "Csak a már felírt ChatGPT-t említi, más programot nem; válasz: nem.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 792,
+        "kimenet": 225,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:01",
+      "kulcs": "2.10",
+      "ugyfel_valasza": "Nem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "nem",
+        "adatok": {
+          "ertek": "nem"
+        },
+        "megjegyzes": "Egyértelmű nem, nincs tervezett bevezetés."
+      },
+      "hibak": [],
+      "megjegyzes": "Egyértelmű nem, nincs tervezett bevezetés.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 664,
+        "kimenet": 203,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:08",
+      "kulcs": "2.11",
+      "ugyfel_valasza": "Igen, teljes a lista",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "rendben"
+        },
+        "megjegyzes": "Az ügyfél megerősítette, hogy a lista jó és teljes."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél megerősítette, hogy a lista jó és teljes.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 833,
+        "kimenet": 142,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:15",
+      "kulcs": "E1/3.7",
+      "ugyfel_valasza": "Az álláshirdetést bárki láthatja, főleg az állásra jelentkezők.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "nyilvanossag",
+          "allaspalyazok"
+        ],
+        "megjegyzes": "Bárki látja (nyilvánosság), főleg jelentkezők; ügyfelet nem említett."
+      },
+      "hibak": [],
+      "megjegyzes": "Bárki látja (nyilvánosság), főleg jelentkezők; ügyfelet nem említett.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1053,
+        "kimenet": 251,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:22",
+      "kulcs": "E1/3.10.0",
+      "ugyfel_valasza": "szöveg",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "szoveg"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen csak szöveget nevezett meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 895,
+        "kimenet": 136,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:29",
+      "kulcs": "E2/3.7",
+      "ugyfel_valasza": "ügyfelek",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "ugyfelek"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen az ügyfeleket nevezte meg érintettként."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen az ügyfeleket nevezte meg érintettként.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1026,
+        "kimenet": 144,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:36",
+      "kulcs": "E2/3.10.0",
+      "ugyfel_valasza": "szöveg",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": [
+          "szoveg"
+        ],
+        "megjegyzes": "Az ügyfél egyértelműen szöveget jelölt meg."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen szöveget jelölt meg.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 868,
+        "kimenet": 134,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:43",
+      "kulcs": "3.12",
+      "ugyfel_valasza": "Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "megjegyzes": "A toborzószoftver rangsorolja a jelentkezőket; az ügyfél szerint csak szűrő, nem MI.",
+        "uj_programok": [
+          {
+            "program": "toborzószoftver",
+            "cel": "jelentkezők sorba rakása, szűrése"
+          }
+        ]
+      },
+      "hibak": [],
+      "megjegyzes": "A toborzószoftver rangsorolja a jelentkezőket; az ügyfél szerint csak szűrő, nem MI.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 622,
+        "kimenet": 333,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:52",
+      "kulcs": "E3/2.E.1",
+      "ugyfel_valasza": "TalentRank a neve, céges előfizetésünk van rá, és van szolgáltatói szerződésünk is. Hogy melyik cég gyártja, azt most nem tudom.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Program TalentRank, céges előfizetés; szállító a névből nem derül ki, az ügyfél sem tudja.",
+        "adatok": {
+          "program": "TalentRank",
+          "csomag": "céges előfizetés",
+          "hozzaferes": "ceges_elofizetes"
+        },
+        "tenyek": {
+          "szallito_a_nevbol": false
+        }
+      },
+      "hibak": [],
+      "megjegyzes": "Program TalentRank, céges előfizetés; szállító a névből nem derül ki, az ügyfél sem tudja.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 972,
+        "kimenet": 225,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:39:59",
+      "kulcs": "E3/2.E.3",
+      "ugyfel_valasza": "Nem tudom",
+      "ervenyes": true,
+      "szandek": "nem_tudom",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:40:03",
+      "kulcs": "E3/3.1",
+      "ugyfel_valasza": "Előszűri a jelentkezőket: sorba rakja őket aszerint, mennyire illenek az álláshoz.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "jelentkezők előszűrése, sorba rakása",
+        "tenyek": {
+          "jel_4": true,
+          "elemzest_mar_elmondta": true,
+          "cel_tartalomkeszites": false,
+          "magatol_kommunikal": false,
+          "erintettek_a_celbol": [
+            "allaspalyazok"
+          ]
+        },
+        "elore": [
+          {
+            "mezo": "erintett_szemelyek",
+            "ertek": "allaspalyazok",
+            "idezet": "Előszűri a jelentkezőket"
+          }
+        ],
+        "megjegyzes": "Jelentkezőket rangsorol az álláshoz illeszkedés szerint; emberekről szóló adat, elemzés."
+      },
+      "hibak": [],
+      "megjegyzes": "Jelentkezőket rangsorol az álláshoz illeszkedés szerint; emberekről szóló adat, elemzés.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 2033,
+        "kimenet": 340,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:40:11",
+      "kulcs": "3.13",
+      "ugyfel_valasza": "Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "igen",
+        "megjegyzes": "Részben igen: a TalentRank lista végét senki nem nézi át, interjúdöntés a lista alapján.",
+        "tenyek": {
+          "program": "TalentRank",
+          "emberi_atnezes_hianyzik_reszben": true
+        }
+      },
+      "hibak": [
+        "nem kitölthető tény: program",
+        "nem kitölthető tény: emberi_atnezes_hianyzik_reszben"
+      ],
+      "megjegyzes": "Részben igen: a TalentRank lista végét senki nem nézi át, interjúdöntés a lista alapján.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 660,
+        "kimenet": 278,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:40:21",
+      "kulcs": "4.1",
+      "ugyfel_valasza": "Nem, még semmit.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "megjegyzes": "Az ügyfél szerint még semmilyen intézkedés nem történt, így nincs mit pontosítani.",
+        "adatok": {
+          "intezkedesek": []
+        },
+        "ertek": "nem"
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szerint még semmilyen intézkedés nem történt, így nincs mit pontosítani.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 703,
+        "kimenet": 232,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:40:30",
+      "kulcs": "4.1/iratok",
+      "ugyfel_valasza": "Nincs",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {},
+      "hibak": [],
+      "megjegyzes": "gomb, modellhívás nélkül",
+      "hasznalat": {}
+    },
+    {
+      "idopont": "2026-12-06T12:40:39",
+      "kulcs": "E3/4.3",
+      "ugyfel_valasza": "A szolgáltatói szerződés megvan, a termékleírást meg kell keresnem.",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "a szállító termékleírása vagy használati útmutatója": "atadando"
+        },
+        "megjegyzes": "Termékleírást meg kell keresnie, tehát létezik; 20. szabály szerint atadando."
+      },
+      "hibak": [],
+      "megjegyzes": "Termékleírást meg kell keresnie, tehát létezik; 20. szabály szerint atadando.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 761,
+        "kimenet": 302,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:40:47",
+      "kulcs": "5.1",
+      "ugyfel_valasza": "Nincs több kérdésem",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "kesz": true,
+          "jogi_kerdesek": []
+        },
+        "jogi_kerdesek": [],
+        "megjegyzes": "Az ügyfél szerint nincs több kérdése, ezért kesz."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél szerint nincs több kérdése, ezért kesz.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 570,
+        "kimenet": 209,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:40:54",
+      "kulcs": "5.2",
+      "ugyfel_valasza": "online",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "ertek": "online",
+        "megjegyzes": "Az ügyfél egyértelműen az online találkozót választotta."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél egyértelműen az online találkozót választotta.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 545,
+        "kimenet": 127,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:41:01",
+      "kulcs": "5.3",
+      "ugyfel_valasza": "Rendben",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "rendben"
+        },
+        "megjegyzes": "Az ügyfél jóváhagyta az összefoglalót, javítást nem kért."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél jóváhagyta az összefoglalót, javítást nem kért.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 1927,
+        "kimenet": 146,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    },
+    {
+      "idopont": "2026-12-06T12:41:08",
+      "kulcs": "5.4",
+      "ugyfel_valasza": "Igen, lezárhatja",
+      "ervenyes": true,
+      "szandek": "valasz",
+      "kimenet": {
+        "szandek": "valasz",
+        "adatok": {
+          "muvelet": "lezar"
+        },
+        "megjegyzes": "Az ügyfél kifejezetten engedélyezte a lezárást, nem említett új programot."
+      },
+      "hibak": [],
+      "megjegyzes": "Az ügyfél kifejezetten engedélyezte a lezárást, nem említett új programot.",
+      "hasznalat": {
+        "modell": "claude-sonnet-5-5",
+        "bemenet": 607,
+        "kimenet": 183,
+        "gyorsitotar_olvasas": 5875,
+        "gyorsitotar_iras": 0
+      }
+    }
+  ],
+  "beszelgetes": {
+    "elore": {
+      "E3/erintett_szemelyek": {
+        "eset_id": "E3",
+        "mezo": "erintett_szemelyek",
+        "ertek": "allaspalyazok",
+        "idezet": "Előszűri a jelentkezőket"
+      }
+    }
+  },
+  "jelzesek": [],
+  "ugyvedi_megjegyzes": null
+}
