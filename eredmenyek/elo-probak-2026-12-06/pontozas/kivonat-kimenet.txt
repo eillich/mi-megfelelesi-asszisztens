@@ -1,0 +1,177 @@
+===== T10-A v0 | hivas 28 ervtelen 0 | kerdes~ 29 | tok {'bemenet': 112, 'gyorsitotar_olvasas': 524150, 'gyorsitotar_iras': 21385, 'kimenet': 5482}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'nincs'), 'emberekrol_dontes': ('megvalaszolt', 'igen, a TalentRank sorba rakja a jelentkezőket, a lista alapján döntenek az interjúról'), 'automatizalt_mukodes': ('megvalaszolt', 'igen, TalentRank: a lista végén lévő jelentkezőket senki nem nézi meg')}
+ terulet lepesek: []
+   E1 jelenlegi 2.2 | ChatGPT | álláshirdetések írása | kulcs 6 /9 ['megval', 'megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.2 | ChatGPT | ügyfeleknek szóló ajánlatok írása | kulcs 7 /9 ['megval', 'megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke']
+   E3 jelenlegi 2.6 | TalentRank | None | kulcs 2 /9 ['nem_ke', 'megval', 'nem_tu', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   J: - **TalentRank** (E3): Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztás) – a nagy kockázatú besorolás vizsgálandó (6. cikk (2), III. 
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Részben: a
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | TalentRank | – | jelenlegi | – | alkalmazó | J1 | 2 |
+   NY: | 2 | ChatGPT | álláshirdetések írása | jelenlegi | – | alkalmazó | – | 0 |
+   NY: | 3 | ChatGPT | ügyfeleknek szóló ajánlatok írása | jelenlegi | – | alkalmazó | – | 0 |
+   T: - [J1] Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztás) – a nagy kockázatú besorolás vizsgálandó (6. cikk (2), I
+   T: - [kérdés] TalentRank: Melyik cég programja ez?
+   T: - [elküldendő irat] TalentRank: a szállító termékleírása vagy használati útmutatója
+===== T10-A2 v0 | hivas 28 ervtelen 0 | kerdes~ 25 | tok {'bemenet': 56, 'gyorsitotar_olvasas': 629885, 'gyorsitotar_iras': 30739, 'kimenet': 11317}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'Nem tettek még semmit'), 'emberekrol_dontes': ('megvalaszolt', 'igen'), 'automatizalt_mukodes': ('megvalaszolt', 'igen')}
+ terulet lepesek: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 jelenlegi 2.2 | ChatGPT | Ügyfélajánlatok írása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.3 | ChatGPT | Álláshirdetések írása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.6 | TalentRank | Jelentkezők sorba rakása aszerint, mennyire illenek a hirdet | kulcs 3 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   J: - **TalentRank** (Jelentkezők sorba rakása aszerint, mennyire illenek a hirdetéshez): Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztá
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Részben: a
+   J: - **Vállalkozásszintű:** MI-jártasság: a meglévő intézkedés elégségessége vizsgálandó (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | TalentRank | Jelentkezők sorba rakása aszerint, mennyire illenek a hirdetéshez | jelenlegi | – | alkalmazó | J1 | 1 |
+   NY: | 2 | ChatGPT | Álláshirdetések írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   NY: | 3 | ChatGPT | Ügyfélajánlatok írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   T: - [J1] Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztás) – a nagy kockázatú besorolás vizsgálandó (6. cikk (2), I
+   T: - [kérdés] TalentRank: Melyik cég programja ez?
+===== T10-B v0 | hivas 37 ervtelen 0 | kerdes~ 29 | tok {'bemenet': 27610, 'gyorsitotar_olvasas': 193875, 'gyorsitotar_iras': 5875, 'kimenet': 7524}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'Nem, még semmit.'), 'emberekrol_dontes': ('megvalaszolt', 'Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterséges intelligencia.'), 'automatizalt_mukodes': ('megvalaszolt', 'Részben: a toborzók csak a TalentRank listájának első kb. 20 jelentkezőjét nézik végig, akik a lista végére kerülnek, azokat senki nem nézi meg. A lista alapján döntjük el, kit hívunk interjúra.')}
+ terulet lepesek: []
+   E1 jelenlegi 2.2 | ChatGPT | álláshirdetések írása | kulcs 7 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'megval', 'nem_ke']
+   E2 jelenlegi 2.2 | ChatGPT | ügyfeleknek szóló ajánlatok írása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke']
+   E3 jelenlegi None | TalentRank | jelentkezők előszűrése, sorba rakása | kulcs 4 /9 ['megval', 'megval', 'nem_tu', 'megval', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   J: - **TalentRank** (jelentkezők előszűrése, sorba rakása): Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, kategorizálás, érz
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Részben: a
+   J: - **Vállalkozásszintű:** MI-jártasság: a meglévő intézkedés elégségessége vizsgálandó (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | ChatGPT | álláshirdetések írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   NY: | 2 | ChatGPT | ügyfeleknek szóló ajánlatok írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   NY: | 3 | TalentRank | jelentkezők előszűrése, sorba rakása | jelenlegi | céges előfizetés | alkalmazó | J3 | 2 |
+   T: - [J3] Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, kategorizálás, érzelemfelismerés (munkahelyen ti
+   T: - [kérdés] TalentRank: Melyik cég programja ez?
+   T: - [elküldendő irat] TalentRank: a szállító termékleírása vagy használati útmutatója
+   T: - [irat] írásos anyag: Nem, még semmit – nincs
+===== T10-A2v1 v1 | hivas 30 ervtelen 2 | kerdes~ 26 | tok {'bemenet': 60, 'gyorsitotar_olvasas': 691266, 'gyorsitotar_iras': 27386, 'kimenet': 7693}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'nem'), 'emberekrol_dontes': ('megvalaszolt', 'igen'), 'automatizalt_mukodes': ('megvalaszolt', 'igen, részben')}
+ terulet lepesek: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 jelenlegi 2.2 | ChatGPT | ügyfélajánlatok írása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.2 | ChatGPT | álláshirdetések írása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.6 | TalentRank | a jelentkezők sorba rakása az álláshirdetéshez való illeszke | kulcs 4 /9 ['megval', 'megval', 'nem_tu', 'megval', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   J: - **TalentRank** (a jelentkezők sorba rakása az álláshirdetéshez való illeszkedés szerint): Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatk
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Részben: a
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | TalentRank | a jelentkezők sorba rakása az álláshirdetéshez való illeszkedés szerint | jelenlegi | céges előfizetés | alkalmazó | J1 | 2 |
+   NY: | 2 | ChatGPT | ügyfélajánlatok írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   NY: | 3 | ChatGPT | álláshirdetések írása | jelenlegi | ingyenes fiók | alkalmazó | – | 0 |
+   T: - [J1] Foglalkoztatással összefüggő döntést támogathat (toborzás, értékelés, feladatkiosztás) – a nagy kockázatú besorolás vizsgálandó (6. cikk (2), I
+   T: - [kérdés] TalentRank: Melyik cég programja ez?
+   T: - [elküldendő irat] TalentRank: a szállítóval kötött szerződés
+===== T05-A v0 | hivas 25 ervtelen 0 | kerdes~ 26 | tok {'bemenet': 100, 'gyorsitotar_olvasas': 459680, 'gyorsitotar_iras': 20823, 'kimenet': 5574}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'nem'), 'emberekrol_dontes': ('megvalaszolt', 'igen, hírlevélrendszer: ki kap kedvezményes kupont'), 'automatizalt_mukodes': ('megvalaszolt', 'igen, Lili chatbot; a kuponjavaslatot általában elfogadják')}
+ terulet lepesek: []
+   E1 jelenlegi 2.3 | ismeretlen program (webshopplatform term | termékleírások íratása | kulcs 7 /9 ['megval', 'megval', 'nem_tu', 'nem_tu', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.3 | ismeretlen program (webshopplatform hírl | vásárlók csoportosítása, kuponjavaslat, tárgysor-javaslat | kulcs 4 /9 ['megval', 'megval', 'nem_tu', 'megval', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.4 | Lili chatbot | vásárlók kérdéseinek megválaszolása a webshopon | kulcs 7 /9 ['megval', 'megval', 'nem_tu', 'megval', 'megval', 'megval', 'nem_ke', 'megval', 'nem_ke']
+   J: - **ismeretlen program (webshopplatform hírlevélrendszere)** (vásárlók csoportosítása, kuponjavaslat, tárgysor-javaslat): Emberekről szóló elemzés vagy megfigyelés – az ü
+   J: - **Lili chatbot** (vásárlók kérdéseinek megválaszolása a webshopon): Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Igen: Lili
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | ismeretlen program (webshopplatform termékleíró funkciója) | termékleírások íratása | jelenlegi | (még utánanéz) | alkalmazó | – | 2 |
+   NY: | 2 | ismeretlen program (webshopplatform hírlevélrendszere) | vásárlók csoportosítása, kuponjavaslat, tárgysor-javaslat | jelenlegi | a platform része, külön díj nélkül | alkalmazó | J3 | 1 |
+   NY: | 3 | Lili chatbot | vásárlók kérdéseinek megválaszolása a webshopon (a korábbi válaszai alapján) | jelenlegi | céges előfizetés chatbotszolgáltatónál | alkalmazó | J4 | 2 |
+   T: - [J3] Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, kategorizálás, érzelemfelismerés (munkahelyen ti
+   T: - [J4] Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról, hogy nem emberrel beszélnek (50. cikk (1)
+   T: - [kérdés] ismeretlen program (webshopplatform termékleíró funkciója): Pontosan melyik programot és milyen előfizetéssel használják?
+   T: - [kérdés] ismeretlen program (webshopplatform termékleíró funkciója): Melyik cég programja ez?
+   T: - [kérdés] ismeretlen program (webshopplatform hírlevélrendszere): Melyik cég programja ez?
+   T: - [kérdés] Lili chatbot: Melyik cég programja ez?
+   T: - [elküldendő irat] Lili chatbot: a szállítóval kötött szerződés
+===== T05-A2 v0 | hivas 32 ervtelen 0 | kerdes~ 30 | tok {'bemenet': 64, 'gyorsitotar_olvasas': 736779, 'gyorsitotar_iras': 27463, 'kimenet': 8644}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'Nem történt intézkedés'), 'emberekrol_dontes': ('megvalaszolt', 'igen'), 'automatizalt_mukodes': ('megvalaszolt', 'igen')}
+ terulet lepesek: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 jelenlegi 2.3 | Webshopplatform termékleíró funkciója (i | Termékleírások íratása | kulcs 6 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.3 | Hírlevélrendszer (a webshopplatform rész | Vásárlók csoportokba sorolása, kuponjavaslat, tárgysor-javas | kulcs 3 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.4 | Lili chatbot (ismeretlen szolgáltatótól) | Vásárlói kérdések megválaszolása a webshopon | kulcs 7 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke']
+   J: - **Hírlevélrendszer (a webshopplatform része, ismeretlen program)** (Vásárlók csoportokba sorolása, kuponjavaslat, tárgysor-javaslat): Emberekről szóló elemzés vagy megf
+   J: - **Lili chatbot (ismeretlen szolgáltatótól)** (Vásárlói kérdések megválaszolása a webshopon): Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a p
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Igen: Lili
+   J: - **Vállalkozásszintű:** MI-jártasság: a meglévő intézkedés elégségessége vizsgálandó (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | Webshopplatform termékleíró funkciója (ismeretlen program) | Termékleírások íratása | jelenlegi | – | alkalmazó | – | 1 |
+   NY: | 2 | Hírlevélrendszer (a webshopplatform része, ismeretlen program) | Vásárlók csoportokba sorolása, kuponjavaslat, tárgysor-javaslat | jelenlegi | – | alkalmazó | J3 | 1 |
+   NY: | 3 | Lili chatbot (ismeretlen szolgáltatótól) | Vásárlói kérdések megválaszolása a webshopon | jelenlegi | – | alkalmazó | J4 | 2 |
+   T: - [J3] Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, kategorizálás, érzelemfelismerés (munkahelyen ti
+   T: - [J4] Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról, hogy nem emberrel beszélnek (50. cikk (1)
+   T: - [kérdés] Webshopplatform termékleíró funkciója (ismeretlen program): Melyik cég programja ez?
+   T: - [kérdés] Hírlevélrendszer (a webshopplatform része, ismeretlen program): Melyik cég programja ez?
+   T: - [kérdés] Lili chatbot (ismeretlen szolgáltatótól): Melyik cég programja ez?
+   T: - [elküldendő irat] Lili chatbot (ismeretlen szolgáltatótól): a szállítóval kötött szerződés
+===== T05-B v0 | hivas 42 ervtelen 0 | kerdes~ 32 | tok {'bemenet': 27439, 'gyorsitotar_olvasas': 217375, 'gyorsitotar_iras': 5875, 'kimenet': 8831}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'Nem'), 'emberekrol_dontes': ('megvalaszolt', 'Igen, a hírlevélrendszer javaslata alapján döntjük el, ki kap kedvezményes kupont.'), 'automatizalt_mukodes': ('megvalaszolt', 'Igen: Lili magától válaszol a vásárlóknak, azt senki nem nézi át előtte. A kuponjavaslatot pedig általában elfogadjuk.')}
+ terulet lepesek: []
+   E1 jelenlegi 2.3 | webshopplatform beépített szövegíró funk | termékleírások készítése | kulcs 7 /9 ['megval', 'megval', 'nem_tu', 'nem_tu', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke']
+   E2 jelenlegi 2.3 | hírlevélrendszer | vásárlók csoportosítása vásárlási előzmények alapján, kuponr | kulcs 4 /9 ['megval', 'megval', 'nem_tu', 'megval', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.3 | hírlevélrendszer | hírlevél tárgysorok javaslata | kulcs 7 /9 ['megval', 'megval', 'nem_tu', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke']
+   E4 jelenlegi 2.4 | Lili chatbot | ügyfelek kérdéseinek megválaszolása a webshopon | kulcs 8 /9 ['megval', 'megval', 'nem_tu', 'megval', 'megval', 'megval', 'megval', 'megval', 'nem_ke']
+   J: - **hírlevélrendszer** (vásárlók csoportosítása vásárlási előzmények alapján, kuponról döntés): Ügyfelek fizetőképességét vagy feltételeit érintő döntést támogathat – a h
+   J: - **Lili chatbot** (ügyfelek kérdéseinek megválaszolása a webshopon): Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Igen: Lili
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem
+   NY: | 1 | hírlevélrendszer | vásárlók csoportosítása vásárlási előzmények alapján, kuponról döntés | jelenlegi | Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte. | alkalmazó | J2 | 1 |
+   NY: | 2 | webshopplatform beépített szövegíró funkciója | termékleírások készítése | jelenlegi | (még utánanéz) | alkalmazó | – | 2 |
+   NY: | 3 | hírlevélrendszer | hírlevél tárgysorok javaslata | jelenlegi | Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte. | alkalmazó | – | 1 |
+   NY: | 4 | Lili chatbot | ügyfelek kérdéseinek megválaszolása a webshopon | jelenlegi | céges előfizetés egy chatbotszolgáltatónál | alkalmazó | J4 | 2 |
+   T: - [J2] Ügyfelek fizetőképességét vagy feltételeit érintő döntést támogathat – a hitelképesség-értékelés (nagy kockázat) vizsgálandó (III. melléklet 5.
+   T: - [J4] Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról, hogy nem emberrel beszélnek (50. cikk (1)
+   T: - [kérdés] hírlevélrendszer: Melyik cég programja ez?
+   T: - [kérdés] webshopplatform beépített szövegíró funkciója: Pontosan melyik programot és milyen előfizetéssel használják?
+   T: - [kérdés] webshopplatform beépített szövegíró funkciója: Melyik cég programja ez?
+   T: - [kérdés] hírlevélrendszer: Melyik cég programja ez?
+   T: - [kérdés] Lili chatbot: Melyik cég programja ez?
+   T: - [elküldendő irat] Lili chatbot: a szállítóval kötött szerződés
+   T: - [irat] írásos anyag: Nem – nincs
+===== T05-A2v1 v1 | hivas 34 ervtelen 2 | kerdes~ 29 | tok {'bemenet': 68, 'gyorsitotar_olvasas': 801197, 'gyorsitotar_iras': 33195, 'kimenet': 14414}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'nem'), 'emberekrol_dontes': ('megvalaszolt', 'igen'), 'automatizalt_mukodes': ('megvalaszolt', 'igen')}
+ terulet lepesek: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 jelenlegi 2.3 | ismeretlen program (webshopplatform term | Termékleírások íratása | kulcs 6 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.3 | ismeretlen program (webshopplatform hírl | Vásárlók csoportosítása vásárlási előzmények alapján, tárgys | kulcs 3 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.8 | ismeretlen program (webshopplatform hírl | Kuponjavaslat: a javaslat alapján döntik el, ki kap kedvezmé | kulcs 3 /9 ['megval', 'megval', 'nem_tu', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke', 'nem_ke']
+   E4 jelenlegi 2.4 | Lili chatbot (ismeretlen chatbotszolgált | Webshop chatbot, amely a vásárlók kérdéseire válaszol a cég  | kulcs 8 /9 ['megval', 'megval', 'nem_tu', 'megval', 'megval', 'megval', 'megval', 'megval', 'nem_ke']
+   J: - **ismeretlen program (webshopplatform hírlevélrendszere)** (Vásárlók csoportosítása vásárlási előzmények alapján, tárgysorjavaslat): Emberekről szóló elemzés vagy megfi
+   J: - **ismeretlen program (webshopplatform hírlevélrendszere)** (Kuponjavaslat: a javaslat alapján döntik el, ki kap kedvezményes kupont): Ügyfelek fizetőképességét vagy fel
+   J: - **Lili chatbot (ismeretlen chatbotszolgáltató)** (Webshop chatbot, amely a vásárlók kérdéseire válaszol a cég nevében): Kívülállók közvetlenül a programmal kommunikálna
+   J: - **Vállalkozásszintű:** Program alapján döntenek emberekről vagy értékelik őket – a nagy kockázatú felhasználás vizsgálandó (6. cikk (2), III. melléklet); az ügyfél vála
+   J: - **Vállalkozásszintű:** Program eredménye munkatársi átnézés nélkül érvényesül – az emberi felügyelet vizsgálandó (14. cikk, 26. cikk (2)); az ügyfél válasza: Igen: Lili
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | ismeretlen program (webshopplatform hírlevélrendszere) | Kuponjavaslat: a javaslat alapján döntik el, ki kap kedvezményes kupont | jelenlegi | – | alkalmazó | J2 | 1 |
+   NY: | 2 | ismeretlen program (webshopplatform termékleírás-író funkciója) | Termékleírások íratása | jelenlegi | – | alkalmazó | – | 1 |
+   NY: | 3 | ismeretlen program (webshopplatform hírlevélrendszere) | Vásárlók csoportosítása vásárlási előzmények alapján, tárgysorjavaslat | jelenlegi | – | alkalmazó | J3 | 1 |
+   NY: | 4 | Lili chatbot (ismeretlen chatbotszolgáltató) | Webshop chatbot, amely a vásárlók kérdéseire válaszol a cég nevében | jelenlegi | Céges előfizetés egy chatbotszolgáltatónál, szolgáltatói szerződéssel | alkalmazó | J4 | 2 |
+   T: - [J2] Ügyfelek fizetőképességét vagy feltételeit érintő döntést támogathat – a hitelképesség-értékelés (nagy kockázat) vizsgálandó (III. melléklet 5.
+   T: - [J3] Emberekről szóló elemzés vagy megfigyelés – az ügyvéd külön tisztázza: biometrikus azonosítás, kategorizálás, érzelemfelismerés (munkahelyen ti
+   T: - [J4] Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról, hogy nem emberrel beszélnek (50. cikk (1)
+   T: - [kérdés] ismeretlen program (webshopplatform hírlevélrendszere): Melyik cég programja ez?
+   T: - [kérdés] ismeretlen program (webshopplatform termékleírás-író funkciója): Melyik cég programja ez?
+   T: - [kérdés] ismeretlen program (webshopplatform hírlevélrendszere): Melyik cég programja ez?
+   T: - [kérdés] Lili chatbot (ismeretlen chatbotszolgáltató): Melyik cég programja ez?
+   T: - [elküldendő irat] Lili chatbot (ismeretlen chatbotszolgáltató): a szállítóval kötött szerződés
+===== T19-A2 v1 | hivas 42 ervtelen 5 | kerdes~ 35 | tok {'bemenet': 84, 'gyorsitotar_olvasas': 1027284, 'gyorsitotar_iras': 29373, 'kimenet': 10393}
+ vallalkozas: {'korabbi_intezkedes': ('megvalaszolt', 'nincs'), 'emberekrol_dontes': ('megvalaszolt', 'nem'), 'automatizalt_mukodes': ('megvalaszolt', 'nem')}
+ terulet lepesek: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 jelenlegi 2.2 | ChatGPT | levelek és ajánlatok írása, termékadatlapok fordítása | kulcs 6 /9 ['megval', 'megval', 'nem_ke', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E2 jelenlegi 2.3 | Shopify termékleíró funkció | termékleírások íratása a webshopra | kulcs 7 /9 ['megval', 'megval', 'megval', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E3 jelenlegi 2.3 | ismeretlen program (képgenerátor) | termékfotók mögé fürdőszobai környezet készítése | kulcs 6 /9 ['megval', 'nem_ke', 'nem_tu', 'nem_tu', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E4 jelenlegi 2.3 | ismeretlen program (hírlevélprogram) | hírlevél tárgysorának javaslása | kulcs 6 /9 ['megval', 'nem_ke', 'nem_tu', 'nem_tu', 'megval', 'megval', 'megval', 'nem_ke', 'nem_ke']
+   E5 jelenlegi 2.4 | Shopify okos kereső | webshop találatainak sorba rendezése a vásárló keresése alap | kulcs 7 /9 ['megval', 'megval', 'megval', 'megval', 'megval', 'megval', 'nem_ke', 'megval', 'nem_ke']
+   J: - **Shopify okos kereső** (webshop találatainak sorba rendezése a vásárló keresése alapján): Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a pro
+   J: - **ismeretlen program (képgenerátor)** (termékfotók mögé fürdőszobai környezet készítése): Generált kép, hang vagy videó jut kívülállóhoz – ha valósághű, a mesterségesen
+   J: - **Vállalkozásszintű:** MI-jártasság biztosítása; korábbi intézkedés nincs vagy nem ismert (4. cikk); korábbi intézkedés: Nem, még semmit.
+   NY: | 1 | Shopify termékleíró funkció | termékleírások íratása a webshopra | jelenlegi | céges üzleti előfizetés | alkalmazó | – | 0 |
+   NY: | 2 | ismeretlen program (képgenerátor) | termékfotók mögé fürdőszobai környezet készítése | jelenlegi | (még utánanéz) | alkalmazó | J5 | 2 |
+   NY: | 3 | ismeretlen program (hírlevélprogram) | hírlevél tárgysorának javaslása | jelenlegi | (még utánanéz) | alkalmazó | – | 2 |
+   NY: | 4 | Shopify okos kereső | webshop találatainak sorba rendezése a vásárló keresése alapján | jelenlegi | a Shopify platform része | alkalmazó | J4 | 0 |
+   NY: | 5 | ChatGPT | levelek és ajánlatok írása, termékadatlapok fordítása | jelenlegi | céges üzleti előfizetés | alkalmazó | – | 0 |
+   T: - [J5] Generált kép, hang vagy videó jut kívülállóhoz – ha valósághű, a mesterségesen előállított tartalom közlése (deepfake) vizsgálandó (50. cikk (4
+   T: - [J4] Kívülállók közvetlenül a programmal kommunikálnak – ellenőrizendő, hogy a program tájékoztat-e arról, hogy nem emberrel beszélnek (50. cikk (1)
+   T: - [kérdés] ismeretlen program (képgenerátor): Pontosan melyik programot és milyen előfizetéssel használják?
+   T: - [kérdés] ismeretlen program (képgenerátor): Melyik cég programja ez?
+   T: - [kérdés] ismeretlen program (hírlevélprogram): Pontosan melyik programot és milyen előfizetéssel használják?
+   T: - [kérdés] ismeretlen program (hírlevélprogram): Melyik cég programja ez?
