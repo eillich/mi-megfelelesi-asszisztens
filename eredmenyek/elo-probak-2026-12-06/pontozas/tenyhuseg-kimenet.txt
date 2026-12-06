@@ -1,0 +1,41 @@
+== T10-A 1
+    ('V.emberekrol_dontes', 'Hát, a toborzószoftverünk sorba rakja a jelentkezőket, de az csak egy szűrő, nem mesterség')
+== T10-A2 2
+    ('V.emberekrol_dontes', 'TalentRank: a program sorrendje alapján döntik el, kit hívnak interjúra; a toborzók csak a')
+    ('V.automatizalt_mukodes', 'TalentRank: a lista végére kerülő jelentkezőket senki nem nézi meg')
+== T10-B 2
+    ('E3.hozzaferes_modja', 'a cég által fizetett üzleti előfizetés')
+    ('E3.elofizetesi_konstrukcio', 'céges előfizetés')
+== T10-A2v1 2
+    ('V.emberekrol_dontes', 'TalentRank: a program sorrendje alapján döntik el, kit hívnak interjúra')
+    ('V.automatizalt_mukodes', 'TalentRank: a lista végére kerülő jelentkezőket senki nem nézi meg')
+== T05-A 3
+    ('E1.eszkoz_neve', 'ismeretlen program (webshopplatform termékleíró funkciója)')
+    ('E2.eszkoz_neve', 'ismeretlen program (webshopplatform hírlevélrendszere)')
+    ('E3.eszkoz_neve', 'Lili chatbot')
+== T05-A2 5
+    ('V.emberekrol_dontes', 'Hírlevélrendszer: a javaslata alapján döntik el, ki kap kedvezményes kupont')
+    ('V.automatizalt_mukodes', 'Lili chatbot: magától válaszol a vásárlóknak, senki nem nézi át; hírlevélrendszer kuponjav')
+    ('E1.eszkoz_neve', 'Webshopplatform termékleíró funkciója (ismeretlen program)')
+    ('E2.eszkoz_neve', 'Hírlevélrendszer (a webshopplatform része, ismeretlen program)')
+    ('E3.eszkoz_neve', 'Lili chatbot (ismeretlen szolgáltatótól)')
+== T05-B 7
+    ('E1.hozzaferes_modja', 'egy másik program része')
+    ('E2.hozzaferes_modja', 'egy másik program része')
+    ('E2.elofizetesi_konstrukcio', 'Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.')
+    ('E3.hozzaferes_modja', 'egy másik program része')
+    ('E3.elofizetesi_konstrukcio', 'Ahogy mondtam, ez is a webshopplatform része, külön nem fizetünk érte.')
+    ('E4.hozzaferes_modja', 'a cég által fizetett üzleti előfizetés')
+    ('E4.elofizetesi_konstrukcio', 'céges előfizetés egy chatbotszolgáltatónál')
+== T05-A2v1 6
+    ('V.emberekrol_dontes', 'Hírlevélrendszer: a javaslata alapján döntenek, ki kap kedvezményes kupont')
+    ('V.automatizalt_mukodes', 'Lili chatbot magától válaszol a vásárlóknak, senki nem nézi át; a hírlevélrendszer kuponja')
+    ('E1.eszkoz_neve', 'ismeretlen program (webshopplatform termékleírás-író funkciója)')
+    ('E2.eszkoz_neve', 'ismeretlen program (webshopplatform hírlevélrendszere)')
+    ('E3.eszkoz_neve', 'ismeretlen program (webshopplatform hírlevélrendszere)')
+    ('E4.eszkoz_neve', 'Lili chatbot (ismeretlen chatbotszolgáltató)')
+== T19-A2 4
+    ('E2.eszkoz_neve', 'Shopify termékleíró funkció')
+    ('E3.eszkoz_neve', 'ismeretlen program (képgenerátor)')
+    ('E4.eszkoz_neve', 'ismeretlen program (hírlevélprogram)')
+    ('E5.eszkoz_neve', 'Shopify okos kereső')
