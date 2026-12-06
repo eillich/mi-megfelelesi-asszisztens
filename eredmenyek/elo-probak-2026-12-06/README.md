@@ -14,3 +14,16 @@ Előállítás: `python eszkozok/munkaanyag_mentett_ugybol.py eredmenyek/elo-pro
 
 Ügyszámok: T10 = munkaerő-kölcsönző (HR-program), T05 = webshop (csevegő, hírlevél); A, A2, B = a változat.
 A T10-A2 az „A2” első élő (füst)próbája volt.
+
+## T19-A2 – Éva saját próbája az „A2” v1-en (2026. december 6., 16:46–17:00)
+
+Az ügyfelet Éva játszotta (a projekt `claude/T19-A2-utmutato.md` útmutatója szerint), a #29 egyesítése után élő
+kóddal (`e303cd6`). Kitalált tesztadat (Minta Épületgépészet Kft.).
+
+- `ugyek/T19-A2.json` – a mentett ügy, ahogy az alkalmazás letöltés gombja adta.
+- `v1/munkaanyag-T19-A2.md`, `v1/tennivalok-T19-A2.md` – a mentett ügyből, a fenti eszközzel (`e303cd6`, az élő kód).
+- `ugyfelnezet/T19-A2-ugyfelnezet.docx` – az ügyfélnézet teljes oldala Éva mentésében (tennivalólista és beszélgetés).
+- `ugyfelnezet/tennivalok_T19-A2-alkalmazasbol.md` – a tennivalólista az alkalmazás letöltés gombjából. Az eszközzel
+  előállítottól csak a záró mondatban tér el (az alkalmazás az iroda e-mail-címét a beállításokból veszi).
+- `ugyfelnezet/munkaanyag_T19-A2-alkalmazasbol.md` – a munkaanyag az alkalmazás letöltés gombjából (Éva, 2026-12-06).
+  Szövege azonos a `v1/munkaanyag-T19-A2.md`-vel (az eszköz fejlécsorát nem számítva).
