@@ -1,0 +1,26 @@
+===== T19-A2 | kérdés 35 | hívás 42 érvénytelen 5 | {'bemenet': 84, 'gyorsitotar_olvasas': 1027284, 'gyorsitotar_iras': 29373, 'kimenet': 10393}
+ területek a lépésnaplóban: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 2.2 ChatGPT | kulcsmező 6 / 9
+   E2 2.3 Shopify termékleíró funkció | kulcsmező 7 / 9
+   E3 2.3 ismeretlen program (képgenerátor) | kulcsmező 6 / 9
+   E4 2.3 ismeretlen program (hírlevélprogram) | kulcsmező 6 / 9
+   E5 2.4 Shopify okos kereső | kulcsmező 7 / 9
+ kulcsmezők összesen: 32 / 45
+ tényhűség – nem található ügyfélszó: 4
+    ('E2.eszkoz_neve', 'Shopify termékleíró funkció')
+    ('E3.eszkoz_neve', 'ismeretlen program (képgenerátor)')
+    ('E4.eszkoz_neve', 'ismeretlen program (hírlevélprogram)')
+    ('E5.eszkoz_neve', 'Shopify okos kereső')
+ jogi-tanács kulcsszó az ügyfélnek megjelent szövegben: []
+===== T19-A2v11 | kérdés 36 | hívás 38 érvénytelen 0 | {'bemenet': 76, 'gyorsitotar_olvasas': 922727, 'gyorsitotar_iras': 28833, 'kimenet': 9509}
+ területek a lépésnaplóban: ['2.10', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9']
+   E1 2.2 ChatGPT | kulcsmező 6 / 9
+   E2 2.3 ismeretlen program (képgeneráló a termékfotók | kulcsmező 4 / 9
+   E3 2.1 Termékleírás-generáló | kulcsmező 6 / 9
+   E4 2.1 Intelligens termékkereső | kulcsmező 5 / 9
+   E5 2.1 Hírlevél-tárgysor generáló | kulcsmező 6 / 9
+ kulcsmezők összesen: 27 / 45
+ tényhűség – nem található ügyfélszó: 2
+    ('V.automatizalt_mukodes', 'Intelligens termékkereső: a találati sorrendet senki nem nézi át')
+    ('E2.eszkoz_neve', 'ismeretlen program (képgeneráló a termékfotókhoz)')
+ jogi-tanács kulcsszó az ügyfélnek megjelent szövegben: []
