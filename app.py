@@ -33,6 +33,7 @@ from asszisztens.a2_valtozat import statisztika as a2_statisztika
 from asszisztens.a_valtozat import ABeszelgetes, AnthropicBeszelgeto, statisztika, tennivalolista
 from asszisztens.adatmodell import ESET_MEZOK, VALLALKOZAS_MEZOK
 from asszisztens.bemutato_ertelmezo import bemutato_kliens
+from asszisztens.docx_kimenet import DOCX_MIME, markdown_docx
 from asszisztens.beszelgetes import Beszelgetes
 from asszisztens.ertelmezo import MODELL, AnthropicKliens, Ertelmezo
 from asszisztens.munkaanyag import munkaanyag
@@ -89,6 +90,7 @@ ss.setdefault("befejezve", None)    # a zárás vagy a pótlás végén kiírt s
 ss.setdefault("magyarazat", None)   # a „Nem értem” gomb után megjelenő magyarázat (lépéskulcs)
 ss.setdefault("szamlalo", 0)        # a beviteli elemek kulcsához: minden válasz után új elemek
 ss.setdefault("esemenyek", [])
+ss.setdefault("fuggo_valasz", None)  # a feldolgozásra váró válasz (v1.1: közben a gombok tiltva)
 ss.setdefault("felulet", "Beszélgetés")
 ss.setdefault("nezet", "Ügyfél")
 ss.setdefault("ertelmezo", None)
@@ -387,8 +389,11 @@ def ugyfelnezet():
             st.success("A felmérés lezárult. Alább olvashatja, mire kell még válaszolnia, és hová küldje az iratokat.")
         with st.expander("Tennivalólista", expanded=lezarva):
             st.markdown(lista)
-        st.download_button("A tennivalólista letöltése", lista, file_name=f"tennivalok_{ugy.ugy_azonosito}.md",
-                           mime="text/markdown", key=kulcs("tennivalo_le"))
+        # v1.1 (D9, 2026-12-06): Word-fájl az ügyfélnek, mindhárom változatban
+        st.download_button("A tennivalólista letöltése (Word)",
+                           markdown_docx(lista, f"Tennivalólista – {ugy.ugy_azonosito}"),
+                           file_name=f"tennivalok_{ugy.ugy_azonosito}.docx", mime=DOCX_MIME,
+                           key=kulcs("tennivalo_le"))
         if lezarva:
             st.caption("Tesztelőnek: az ügyvédi munkaanyag elkészült; a tesztelői panelen a „Nézet: Ügyvédi "
                        "munkaanyag” választással nyitható meg.")
@@ -449,6 +454,15 @@ def beszelgetes_nezet(ugy, b=None):
         ss.befejezve = f.uzenetek[-1]
         ss.szamlalo += 1
         st.rerun()
+    # v1.1 (T05-A2v1, 2026-12-06): a válasz feldolgozása külön futásban, a régi kérdés és aktív gombjai nélkül;
+    # a záró rögzítés kb. egy percig tart, és közben az ügyfél a régi gombokra kattinthatott
+    fuggo = ss.get("fuggo_valasz")
+    if fuggo and fuggo.get("ugy_id") == ss.ugy_id and fuggo.get("lepes") == f.lepes.kulcs:
+        valasz_feldolgozasa(ugy, b, f, fuggo["szoveg"], a_valtozat)
+        return
+    ss.fuggo_valasz = None
+    if ss.get("feldolgozasi_hiba"):
+        st.error(ss.pop("feldolgozasi_hiba"))
     with st.chat_message("assistant"):
         for u in f.uzenetek:
             st.markdown(u)
@@ -479,16 +493,33 @@ def beszelgetes_nezet(ugy, b=None):
     ss.naplo_hossz.setdefault(ss.ugy_id, []).append(len(naplo()))
     naplo().append(("assistant", "\n\n".join(f.uzenetek)))
     naplo().append(("user", szoveg))
+    ss.fuggo_valasz = {"ugy_id": ss.ugy_id, "lepes": f.lepes.kulcs, "szoveg": szoveg}
+    st.rerun()
+
+
+ZARO_LEPESEK = ("lezaras", "a2_javitas")
+
+
+def valasz_feldolgozasa(ugy, b, f, szoveg: str, a_valtozat: bool):
+    """A függő válasz feldolgozása: a gombok és a beviteli mező tiltva, felirattal (v1.1, mindhárom változat)."""
+    zaro = f.lepes.kerdes_id == "5.2" or f.lepes.tipus in ZARO_LEPESEK
+    felirat = ("Az összefoglaló készül… Ez egy percig is eltarthat, kérem, várjon." if zaro else "Rögzítem…")
+    st.info(felirat)
+    st.chat_input("Írja be a válaszát…", key=kulcs("chat"), disabled=True)
     try:
-        with st.spinner("Rögzítem…"):
+        with st.spinner("Kérem, várjon…"):
             uzenetek = b.valasz(ugy, szoveg, most())
     except (LezartKerdes, NincsHozzaferes) as hiba:
-        st.error(str(hiba))
-        return
+        ss.fuggo_valasz = None
+        ss.feldolgozasi_hiba = str(hiba)
+        st.rerun()
     except Exception as hiba:  # noqa: BLE001 – a váratlan hiba ne vesszen el (ELO-4: egy válasz nyom nélkül eltűnt)
         hibas_valasz_naplozasa(ugy, f.lepes, szoveg, hiba)
-        st.error("A válasz rögzítése nem sikerült, kérem, válaszoljon újra. (A hiba a modellnaplóban látszik.)")
-        return
+        ss.fuggo_valasz = None
+        ss.feldolgozasi_hiba = ("A válasz rögzítése nem sikerült, kérem, válaszoljon újra. (A hiba a modellnaplóban "
+                                "látszik.)")
+        st.rerun()
+    ss.fuggo_valasz = None
     for u in uzenetek:
         naplo().append(("assistant", u))
     # a lezárás és a pótlás vége után a beszélgetés megáll; a pótlás az „Új belépés ügyfélként”-tel indul,
@@ -877,8 +908,10 @@ def ugyvedi_nezet():
         return
     ugy = kezelo.tarolo.betoltes(ss.ugy_id)
     szoveg = munkaanyag(vezerlo, ugy)
-    st.download_button("A munkaanyag letöltése", szoveg, file_name=f"munkaanyag_{ugy.ugy_azonosito}.md",
-                       mime="text/markdown", key=kulcs("munkaanyag_le"))
+    st.download_button("A munkaanyag letöltése (Word)",
+                       markdown_docx(szoveg, f"Ügyvédi munkaanyag – {ugy.ugy_azonosito}"),
+                       file_name=f"munkaanyag_{ugy.ugy_azonosito}.docx", mime=DOCX_MIME,
+                       key=kulcs("munkaanyag_le"))
     st.markdown(szoveg)
 
 
