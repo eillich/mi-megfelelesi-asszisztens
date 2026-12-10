@@ -393,3 +393,72 @@ def test_masodszor_is_belso_jeloles_akkor_kimegy_es_naplozza(tmp_path):
     f.mond("Kezdhetjük")
     assert f.kerdes().uzenetek == ["Nehéz eset. Mi a program neve?"]
     assert any("belső jelölés maradt" in h for x in f.ugy.modell_naplo for h in x.get("hibak") or [])
+
+
+# --- v1.1 (a T19-A2, a T10-A2v1 és a T05-A2v1 tanulságai) ------------------------------------------
+
+def test_v1_1_a_kerdes_melletti_szoveg_nem_jut_az_ugyfelhez(tmp_path):
+    f = Futtato(tmp_path, [{"elotte": "Ez a program nevét nem mondta meg. Először a nevét kérdezem.",
+                            "kerdes": "Hogy hívják ezt a programot?"}])
+    f.mond("Kezdhetjük")
+    assert f.kerdes().uzenetek == ["Hogy hívják ezt a programot?"]
+    utolso = f.b.uzenetek(f.ugy)[-1]
+    assert utolso["rejtett_szoveg"].startswith("Ez a program nevét")          # a mentett ügyben megmarad
+    assert any((x.get("kimenet") or {}).get("rejtett_szoveg") for x in f.ugy.modell_naplo)
+    # a modell a saját szövegét továbbra is látja (az API-üzenetben benne marad)
+    assert utolso["content"][0]["type"] == "text"
+
+
+def test_v1_1_eszkoz_nelkuli_szoveg_tovabbra_is_megjelenik(tmp_path):
+    f = Futtato(tmp_path, ["Köszönöm."])
+    f.mond("Kezdhetjük")
+    assert f.kerdes().uzenetek == ["Köszönöm."]
+
+
+def test_v1_1_igen_nem_gomb_az_eldontendo_kerdeseknel(tmp_path):
+    bank = Futtato(tmp_path, []).v.bank
+    for kid in ("1.5", "4.1", "4.2", "5.1"):
+        assert gombok(bank, kid) == ["Igen", "Nem", "Nem tudom"], kid
+    for kid in ("3.9.0", "3.9.1"):                                         # esetszintű: „Nem vonatkozik” is
+        assert gombok(bank, kid) == ["Igen", "Nem", "Nem tudom", "Nem vonatkozik"], kid
+    assert gombok(bank, "3.10.1") == ["Nem tudom", "Nem vonatkozik"]       # vagylagos kérdés: nincs Igen/Nem
+    # a modell által eldöntendőnek jelölt, azonosító nélküli kérdés (például „Teljes ez a lista?”)
+    assert gombok(bank, None, eldontendo=True) == ["Igen", "Nem", "Nem tudom"]
+    # zárt válaszlehetőségű kérdésnél a jelölés nem írja felül a kérdésbank gombjait
+    assert gombok(bank, "2.E.1", eldontendo=True)[0] == "ingyenes fiók"
+
+
+def test_v1_1_eldontendo_jeloles_a_feluletig_er(tmp_path):
+    f = Futtato(tmp_path, [{"kerdes": "Teljes ez a lista?", "eldontendo": True}])
+    f.mond("Kezdhetjük")
+    assert f.kerdes().gombok == ["Igen", "Nem", "Nem tudom"]
+
+
+def test_v1_1_a_2_4_esetnel_kotelezo_a_kozvetlen_kapcsolat():
+    e = teljes_eredmeny()
+    shopbot = next(x for x in e["esetek"] if x["terulet"] == "2.4")
+    del shopbot["mezok"]["kozvetlen_interakcio"]
+    h = ellenorzes(e)
+    assert any("Shopbot" in x and "kozvetlen_interakcio" in x for x in h)
+    shopbot["mezok"]["kozvetlen_interakcio"] = {"allapot": "nem_tudja", "ugyfel_valasza": "nem tudom"}
+    assert ellenorzes(e) == []
+    shopbot["hasznalat_allapota"] = "tervezett"                              # tervezett esetnél nem kell
+    del shopbot["mezok"]["kozvetlen_interakcio"]
+    assert not any("kozvetlen_interakcio" in x for x in ellenorzes(e))
+
+
+def test_v1_1_a_feluleten_a_valasz_kulon_futasban_dolgozodik_fel_hibanal_ujra_kerdez(tmp_path, monkeypatch):
+    """A gombra kattintás után a válasz függő lesz; a feldolgozó futásban a régi kérdés és gombjai nem jelennek
+    meg. Hibánál a függő válasz törlődik, a hibaüzenet és a kérdés gombjai újra látszanak."""
+    import asszisztens.a2_valtozat as a2
+
+    valaszok = [{"kerdes": "Hányan dolgoznak a vállalkozásnál?", "id": "1.3"}, RuntimeError("API-hiba"),
+                RuntimeError("API-hiba")]
+    monkeypatch.setattr(a2, "AnthropicA2Beszelgeto", lambda kulcs: RogzitettA2Beszelgeto(valaszok))
+    app = _app(tmp_path, monkeypatch)
+    next(b for b in app.button if b.label == "Kezdhetjük").click().run()
+    next(b for b in app.button if b.label == "10–49").click().run()
+    assert not app.exception
+    assert app.session_state["fuggo_valasz"] is None
+    assert any("nem sikerült" in e.value for e in app.error)
+    assert "10–49" in [b.label for b in app.button]                       # újra válaszolhat
