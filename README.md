@@ -8,6 +8,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon, ugyan
 
 - **„A” változat:** egyetlen nagy rendszerprompt a kérdésbank kivonatával; a modell vezeti a beszélgetést, és a végén eszközhívással rögzíti az eredményt.
 - **„B” változat:** a kérdések sorrendjét, feltételeit és a rövid utat a program vezérli (`asszisztens/vezerlo.py`); a modell csak az ügyfél szabad válaszát alakítja adattá (`asszisztens/ertelmezo.py`).
+- **„A2” változat (2026. december):** az „A” továbbfejlesztése (`asszisztens/a2_valtozat.py`, `forras/promptok/a2_rendszerprompt.md`): a modell kérdező eszközzel kérdez, a program a kérdésbank válaszlehetőségeit gombként mutatja, a lezárás előtt kódban ellenőrzi a kötelező területeket és eseteket, és az ügyfél megerősíti az összefoglalót. A végleges állapot a v1.1 (#33); az élő próbák nyers adatai: `eredmenyek/`.
 
 > A kódtár kizárólag kitalált tesztadatokat tartalmaz. Valós ügyféladat nem kerülhet bele. Az API-kulcs és az iroda e-mail-címe nem a kódtárban, hanem az alkalmazás titkos beállításai között van.
 
@@ -24,7 +25,7 @@ A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon, ugyan
 | 7 | Szimulált ügyfél és 20 tesztesetes értékelés | fejlesztési irány |
 | 8 | Közzététel (tartós tárolás, valódi belépés, e-mailes emlékeztetők) | fejlesztési irány |
 
-Automatikus ellenőrzés: 189 teszt (API-kulcs nélkül, rögzített modellkimenetekkel), GitHub Actionsben minden feltöltésnél.
+Automatikus ellenőrzés: 243 teszt (API-kulcs nélkül, rögzített modellkimenetekkel), GitHub Actionsben minden feltöltésnél.
 
 ## A két változat egy-egy élő próbán (kitalált ügy; az ELO-8 az ELO-7 cégéből kiindulva, részben eltérő válaszokkal)
 
@@ -97,6 +98,16 @@ Telepítés nélküli kipróbálás (Streamlit Community Cloud), a két változa
 - A kérdezés további szűkítése kockázat szerint; „nem vonatkozik” jellegű válaszlehetőségek.
 - A zárás láthatósága (mondat a nyitásban, a nézet az összefoglalóra ugrik); PDF-letöltés; az iratok állapotának jelölése az irodában.
 - Tartós adatbázis, belépés, e-mailes emlékeztetők; valós ügyféladathoz adatfeldolgozási és titoktartási feltételek.
+
+### Az „A2” változat (a v1.1 ellenőrző próbája, T19-A2v11, 2026-12-10 után)
+
+- Ismeretlen nevű programnál a név, a csomag és a szállító ne vesszen el: a záró ellenőrzés minden jelenlegi esetnél kérje a hozzáférés módját (vagy „nem tudja”), és az „ismeretlen program…” nevű eset kerüljön a tennivalólistára („Hogy hívják a programot?”).
+- Területi „Igen” után a modell kérje az összes programot („Ha több is van, sorolja fel mindet”), hogy a programok a saját területükön kerüljenek elő, ne csak a 2.1 gyűjtő kérdésnél.
+- Eldöntendő kérdés tisztán eldöntendő formában (a „…, vagy …?” alak Igen/Nem gombbal félreérthető, gomb nélkül pedig gépelést kér).
+- A 2.E.1 kérdésbanki szövege („melyik programot és milyen előfizetéssel”) a név külön megkérdezése után is így jelenik meg: az „A2”-ben csak az előfizetésre kérdezzen.
+- A modell a kérdés mellé továbbra is ír belső gondolatmenetet; a program elrejti, de a promptszabály betartása csökkentené a kimenetet és a kockázatot.
+- A tennivalólista az iratküldésről akkor is szól, ha nincs elküldendő irat.
+- Korábbi próbákból (T05, T10, 2026-12-06): a közös jelzéskatalógusban nincs szabály a saját néven és arculattal futó programra; a 2.8-as ellenőrzés a kuponjavaslatot külön esetté teszi (fölösleges J2); az iratkérdés gombfelirata („Iratonként: megvan”).
 
 ## MI-használat
 
