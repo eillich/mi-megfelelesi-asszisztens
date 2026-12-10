@@ -462,3 +462,14 @@ def test_v1_1_a_feluleten_a_valasz_kulon_futasban_dolgozodik_fel_hibanal_ujra_ke
     assert app.session_state["fuggo_valasz"] is None
     assert any("nem sikerült" in e.value for e in app.error)
     assert "10–49" in [b.label for b in app.button]                       # újra válaszolhat
+
+
+def test_v1_1_a_prompt_es_a_kerdes_eszkoz(tmp_path):
+    p = rendszerprompt(Futtato(tmp_path, []).v.bank)
+    assert "két külön kérdésben" in p and "az egy kérdés lehet" not in p              # P1
+    assert "Az ügyfél válaszát nem minősíted." in p                                    # P2
+    assert "A keresőmező, a termékajánló vagy a találati sorrend nem beszélgetés." in p  # P3
+    assert "`eldontendo`" in p                                                         # P4
+    kerdes = next(e for e in ESZKOZOK if e["name"] == "kerdes")
+    assert kerdes["input_schema"]["properties"]["eldontendo"]["type"] == "boolean"
+    assert kerdes["input_schema"]["required"] == ["szoveg"]

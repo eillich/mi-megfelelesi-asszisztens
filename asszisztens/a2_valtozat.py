@@ -117,6 +117,9 @@ KERDES_SEMA = {
         "szoveg": {"type": "string", "description": "a kérdés az ügyfélnek, magázva, egy kérdés"},
         "kerdes_id": {"type": "string", "enum": AKTIV_KERDESEK,
                       "description": "a kérdésbank kérdésének azonosítója, ha ahhoz tartozik"},
+        "eldontendo": {"type": "boolean",
+                       "description": "igaz, ha a kérdésre igennel vagy nemmel lehet felelni; a program ilyenkor "
+                                      "Igen és Nem gombot mutat"},
     },
     "required": ["szoveg"],
 }
