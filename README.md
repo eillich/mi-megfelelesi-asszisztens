@@ -4,7 +4,7 @@ Szakdolgozati projekt (PPKE ITK, Mesterséges Intelligencia Alkalmazásai; szerz
 
 Az asszisztens beszélgetésben feltérképezi egy vállalkozás MI-használatát. A végén az ügyfél összefoglalót és tennivalólistát kap (hiányzó válaszok, elküldendő iratok), az ügyvéd pedig munkaanyagot (MI-nyilvántartás, esetlapok, vizsgálandó jelzések jogszabályhellyel). **Jogi tanácsot nem ad; a minősítés az ügyvéd feladata.**
 
-A dolgozat két felépítést hasonlít össze ugyanazon a kérdésbankon, ugyanazzal a modellel (Claude Sonnet 5.5) és ugyanazzal a kimenettel:
+A dolgozat három felépítést hasonlít össze ugyanazon a kérdésbankon, ugyanazzal a modellel (Claude Sonnet 5.5) és ugyanazzal a kimenettel:
 
 - **„A” változat:** egyetlen nagy rendszerprompt a kérdésbank kivonatával; a modell vezeti a beszélgetést, és a végén eszközhívással rögzíti az eredményt.
 - **„B” változat:** a kérdések sorrendjét, feltételeit és a rövid utat a program vezérli (`asszisztens/vezerlo.py`); a modell csak az ügyfél szabad válaszát alakítja adattá (`asszisztens/ertelmezo.py`).
@@ -44,7 +44,7 @@ Következtetés (egy-egy próba alapján megfigyelés, nem mérés): az „A” 
 
 | Mappa, fájl | Tartalom |
 |---|---|
-| `forras/kerdesek.md` | a jóváhagyott kérdésbank (v21); ez az irányadó, minden kérdésszöveg innen jön |
+| `forras/kerdesek.md` | a jóváhagyott kérdésbank (v22); ez az irányadó, minden kérdésszöveg innen jön |
 | `forras/adatszerkezet.md` | az adatszerkezet (v14) |
 | `forras/promptok/b_ertelmezo.md` | a „B” értelmező utasítása (v8) |
 | `forras/promptok/a_rendszerprompt.md` | az „A” rendszerpromptja |
